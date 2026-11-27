@@ -18,7 +18,14 @@
 - Committed and pushed to `origin` (private repository `cv-project`).
 
 ### Running
-- Nothing.
+- Inria download then extraction, started 20:07, separate window.
+  Log: `results/logs/inria_download.log`. Check:
+  `Get-Content C:\work\gainnet\results\logs\inria_download.log -Tail 5`
+  Restart after any interruption (it resumes):
+  `.venv\Scripts\python scripts\launch.py inria_download scripts\download_inria.py --sevenzip C:\work\tools\7zip\extra\x64\7za.exe`
+- Portable 7-Zip 26.06 is in `C:\work\tools\7zip`.
+- When the log reports 180 images and 180 masks: ask before deleting
+  `data/inria_archive`, then install CUDA PyTorch.
 
 ### Not done
 - Backup destination for checkpoints and gain tables not chosen.
