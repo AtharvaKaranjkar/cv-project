@@ -1,0 +1,12 @@
+# Official files (project.inria.fr/aerialimagelabeling/files); sizes read from the
+# server on 2026-11-27.
+base_url: https://files.inria.fr/aerialimagelabeling/
+parts:
+  aerialimagelabeling.7z.001: 4294967296
+  aerialimagelabeling.7z.002: 4294967296
+  aerialimagelabeling.7z.003: 4294967296
+  aerialimagelabeling.7z.004: 4294967296
+  aerialimagelabeling.7z.005: 3777396691
+archive_dir: data/inria_archive
+output_dir: data/inria
+min_free_gib_to_extract: 15
