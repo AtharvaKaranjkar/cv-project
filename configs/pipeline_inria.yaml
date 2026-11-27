@@ -1,0 +1,47 @@
+# Inria stages (PLAN.md Sections 5-9). The final thumbnail size is NOT set here:
+# it is configs/datasets.yaml -> inria.thumbnail_long_side, filled in after Gate 0.
+dataset: inria
+data_dir: data/inria
+
+training:                     # Section 7.1
+  seed: 0
+  batch_size: 8
+  encoder_lr: 6.0e-5
+  decoder_lr: 6.0e-4
+  weight_decay: 0.01
+  warmup_iterations: 1500
+  poly_power: 1.0
+  colour_jitter: 0.2
+  positive_fraction: 0.5
+  context_dropout: 0.3
+  context_noise: 0.05
+  checkpoint_every: 1000
+  metric: building
+
+iterations:
+  coarse: 20000
+  refiner: 30000
+
+gate0:
+  sizes: [640, 1024, 1280]
+  coarse_iterations: 8000
+  refiner_iterations: 30000   # context-free refiner, also used in E9
+
+pilot:                        # Section 6: finds bugs only, nothing is reported
+  thumbnail_long_side: 640
+  iterations: 500
+  checkpoint_every: 250
+  train: {ids: [austin11, austin12, austin13, austin14, austin15,
+                chicago11, chicago12, chicago13, chicago14, chicago15,
+                kitsap11, kitsap12, kitsap13, kitsap14, kitsap15]}
+  val: {ids: [austin1, austin2, chicago1, chicago2, kitsap1]}
+  selector_steps: 50
+
+tables:
+  batch_size: 8
+  temperature_pixels_per_image: 20000
+
+gate1:
+  budgets: [0.05, 0.1, 0.2, 0.3, 0.5]
+  random_draws: 100
+  seed: 0

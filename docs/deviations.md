@@ -7,6 +7,24 @@
 | 2026-11-27 | Development started with a CPU-only PyTorch build; CUDA build still to be installed | Limited disk space on the lab PC |
 | 2026-11-27 | Work started before the datasets (Day 1 order is Inria download first) | About 48 GB free; the plan asks for about 80 GB |
 
+## Schedule
+
+2026-11-27: the team asked to drop the day-by-day schedule and run the steps back to
+back. Gates and the test-run freeze still need confirmation.
+
+## Training and table choices (2026-11-27)
+
+| Area | Choice |
+|---|---|
+| Data loading | Images held in RAM, no DataLoader workers (CLAUDE.md suggests 4), so batches depend only on (seed, iteration) |
+| Image reading | Pillow instead of rasterio / tifffile |
+| Coarse prediction | argmax of bilinearly upsampled logits, everywhere |
+| Gate 0 refiner | 30,000 iterations (the plan gives no number for it) |
+| Checkpoint selection | Both pairs use the val split |
+| Temperature | Fit on 20,000 sampled pixels per val image |
+| Buildings | 4-connected; predicted components formed within the tile core |
+| Gate 1 gain oracle | Top-k by true gain like the other signals; the positive-gain-only version is also reported |
+
 ## Open questions: the team must decide before selector training
 
 1. **Gain bins (3.7).** The plan names the bins strong damage ... strong help but also

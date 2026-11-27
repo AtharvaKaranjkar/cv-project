@@ -17,6 +17,15 @@
 - `splits/inria.json`; hardware and packages in `results/env/`.
 - Committed and pushed to `origin` (private repository `cv-project`).
 
+### Added after the download started
+- Segmenter models, training, gain-table builder, pilot, Gate 0, Gate 1 and throughput
+  stages (`scripts/run.py`). 51 tests pass on CPU with tiny made-up data; nothing has
+  run on the GPU or on real images.
+- After extraction: install CUDA PyTorch, then
+  `scripts\launch.py stages1 scripts\run.py throughput pilot gate0`.
+- Still to write: selector training and experiments E1-E12, cost and timing, figures,
+  DeepGlobe.
+
 ### Running
 - Inria download then extraction, started 20:07, separate window.
   Log: `results/logs/inria_download.log`. Check:

@@ -1,0 +1,123 @@
+"""The whole stage chain on tiny made-up images with tiny untrained SegFormers (CPU)."""
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+import torch
+from PIL import Image
+from transformers import SegformerConfig
+
+from gainnet.data.images import resolve_ids, sample_region
+from gainnet.evaluation.gates import gate0_decision, gate1_decision
+from gainnet.models.segmenter import Segmenter
+from gainnet.pipeline import Pipeline
+from gainnet.tables.builder import building_counts
+from gainnet.train.segmentation import context_dropout, lr_factor
+from gainnet.utils import ROOT, load_config
+
+
+def tiny():
+    return {"pretrained": None, "config": SegformerConfig(
+        hidden_sizes=[8, 16, 24, 32], decoder_hidden_size=256, depths=[1, 1, 1, 1],
+        num_attention_heads=[1, 2, 3, 4])}
+
+
+def test_gate_rules():
+    assert gate0_decision({640: 25, 1024: 19, 1280: 10}) == {"chosen": 1024, "report_to_team": False}
+    assert gate0_decision({640: 40, 1024: 30, 1280: 21})["chosen"] == 1280
+    assert gate0_decision({640: 6, 1024: 5, 1280: 4}) == {"chosen": 640, "report_to_team": True}
+    assert gate1_decision(1.0) == "Full plan"
+    assert "emphasis" in gate1_decision(0.3) and "Re-frame" in gate1_decision(0.29)
+
+
+def test_test_images_are_refused():
+    splits = ROOT / "splits" / "inria.json"
+    assert len(resolve_ids(["fold1", "fold2"], splits)) == 78
+    for spec in ["test-seen", "test-unseen", {"ids": ["vienna1"]}]:
+        with pytest.raises(PermissionError):
+            resolve_ids(spec, splits)
+
+
+def test_sample_region_matches_interpolation():
+    maps = torch.rand(2, 8, 8)
+    full = torch.nn.functional.interpolate(maps[None], size=(64, 64), mode="bilinear",
+                                           align_corners=False)[0]
+    assert torch.allclose(sample_region(maps, (16, 32, 48, 64), 64, 32),
+                          full[:, 16:48, 32:64], atol=1e-5)
+
+
+def test_context_starts_with_no_effect():
+    torch.manual_seed(0)
+    model = Segmenter(2, True, **tiny()).eval()
+    x = torch.rand(1, 3, 96, 96)
+    with torch.no_grad():
+        a, features = model(x, torch.rand(1, 2, 24, 24))
+        b, _ = model(x)
+    assert torch.equal(a, b) and features.shape == (1, 256, 24, 24)
+
+
+def test_schedule_and_context_dropout():
+    assert lr_factor(0, 100, 10) == pytest.approx(0.1)
+    assert lr_factor(10, 100, 10) == 1 and lr_factor(100, 100, 10) == 0
+    context = torch.tensor([0.9, 0.1])[:, None, None].expand(2, 4, 4)
+    assert torch.allclose(context_dropout(np.random.default_rng(0), context, 1.0, 0.05),
+                          torch.full((2, 4, 4), 0.5))
+    noisy = context_dropout(np.random.default_rng(0), context, 0.0, 0.05)
+    assert torch.allclose(noisy.sum(0), torch.ones(4, 4))
+
+
+def test_building_counts():
+    label = np.zeros((40, 40), np.uint8)
+    label[2:7, 2:7] = 1          # 25 px, inside tile 0
+    label[18:23, 5:10] = 1       # crosses two tiles: not counted
+    label[22:34, 22:34] = 1      # 144 px, inside tile 3
+    boxes = [(r, c, r * 20, c * 20, (r + 1) * 20, (c + 1) * 20) for r in range(2) for c in range(2)]
+    perfect = [label[b[2]:b[4], b[3]:b[5]] for b in boxes]
+    nothing = [np.zeros((20, 20), np.uint8)] * 4
+    total, found = building_counts(label, boxes, {"a": perfect, "b": nothing})
+    assert total.tolist() == [[1, 0, 0, 0], [0] * 4, [0] * 4, [0, 1, 0, 0]]
+    assert np.array_equal(found["a"], total) and not found["b"].any()
+
+
+def test_pipeline_end_to_end(tmp_path):
+    rng = np.random.default_rng(0)
+    splits = {"fold1": ["austin11", "austin12"], "fold2": ["austin13", "austin14"],
+              "val": ["austin1", "austin2"], "test-seen": ["austin6"]}
+    (tmp_path / "splits").mkdir()
+    (tmp_path / "splits" / "inria.json").write_text(json.dumps(splits))
+    for folder in ("images", "gt"):
+        (tmp_path / "data" / folder).mkdir(parents=True)
+    for image_id in splits["fold1"] + splits["fold2"] + splits["val"]:
+        mask = np.zeros((256, 256), np.uint8)
+        for y, x in rng.integers(0, 230, (25, 2)):
+            mask[y:y + 12, x:x + 12] = 255
+        rgb = np.clip(rng.normal(80, 20, (256, 256, 3)) + mask[..., None] * 0.5, 0, 255)
+        Image.fromarray(rgb.astype(np.uint8)).save(tmp_path / "data" / "images" / f"{image_id}.tif")
+        Image.fromarray(mask).save(tmp_path / "data" / "gt" / f"{image_id}.tif")
+
+    cfg = load_config(ROOT / "configs" / "pipeline_inria.yaml")
+    cfg["data_dir"] = "data"
+    cfg["geometry"] = {"image_size": 256, "tile_core": 64, "border": 16,
+                       "thumbnail_long_side": 128}
+    cfg["training"].update(batch_size=2, checkpoint_every=2, warmup_iterations=1)
+    cfg["iterations"] = {"coarse": 3, "refiner": 3}
+    cfg["gate0"] = {"sizes": [128, 160, 1280], "coarse_iterations": 2, "refiner_iterations": 2}
+    cfg["pilot"] = {"thumbnail_long_side": 128, "iterations": 3, "checkpoint_every": 2,
+                    "train": {"ids": ["austin11", "austin12"]},
+                    "val": {"ids": ["austin1", "austin2"]}, "selector_steps": 3}
+    cfg["tables"] = {"batch_size": 4, "temperature_pixels_per_image": 320}
+    cfg["gate1"].update(random_draws=3)
+    pipeline = Pipeline(cfg, root=tmp_path, model_args=tiny())
+
+    pipeline.pilot()                 # includes the simulator test on real predictions
+    pipeline.pilot()                 # rerun: finished work is skipped
+    pipeline.gate0()
+    assert "Gate 0" in (tmp_path / "docs" / "gates.md").read_text(encoding="utf-8")
+    pipeline.segmenters()
+    pipeline.gate1()
+    assert "H(0.2)" in (tmp_path / "docs" / "gates.md").read_text(encoding="utf-8")
+    runs = pd.read_csv(tmp_path / "results" / "runs.csv")
+    assert (runs["status"] == "complete").all() and runs["run_id"].is_unique
+    cfg["gate0"]["sizes"] = [128]
+    assert len(pipeline.throughput(iterations=1)) == 2
