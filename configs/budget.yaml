@@ -1,0 +1,5 @@
+# C4 streaming budget controller (PLAN.md Section 3.9)
+controller:
+  eta: 0.1
+  k_max_fraction: 0.6
+targets: [0.1, 0.2, 0.3]

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# large artefacts
+/data/
+/checkpoints/
+/gain_tables/
+results/tmp/
+results/logs/*.log
+
+# credentials: never commit
+kaggle.json
+.env
+*.env

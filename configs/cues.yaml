@@ -1,0 +1,6 @@
+# C1 sampling-residual cue (PLAN.md Section 3.6)
+residual:
+  cell_grid: 16
+  tensor_sigma: 2.0
+  orientation_bins: 8
+  eps: 1.0e-6

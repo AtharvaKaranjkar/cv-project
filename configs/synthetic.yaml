@@ -1,0 +1,17 @@
+# Synthetic gain table for developing selector code (PLAN.md Section 17).
+# Nothing produced from it is ever reported.
+seed: 0
+dataset: synthetic
+split: train
+n_images: 40
+tiles_per_side: 10
+tile_core: 500
+n_classes: 2
+feature_channels: 256
+damage_fraction: 0.10
+neutral_fraction: 0.20
+entropy_weight: 1.0
+residual_weight: 1.0
+noise_weight: 0.8
+class_weights: [0.7, 1.3]
+output_dir: gain_tables/synthetic

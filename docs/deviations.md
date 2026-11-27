@@ -1,0 +1,31 @@
+# Deviations and implementation choices
+
+## Deviations from PLAN.md
+
+| Date | Deviation | Reason |
+|---|---|---|
+| 2026-11-27 | Development started with a CPU-only PyTorch build; CUDA build still to be installed | Limited disk space on the lab PC |
+| 2026-11-27 | Work started before the datasets (Day 1 order is Inria download first) | About 48 GB free; the plan asks for about 80 GB |
+
+## Choices where PLAN.md does not specify (team to confirm before real tables are built)
+
+| Area | Choice |
+|---|---|
+| Thumbnail | Antialiased bicubic downsample; values clamped to [0, 1] |
+| C1 filters | Sobel (divided by 8) and Gaussian run on the whole residual with replicate padding, then cut into tiles |
+| C1 coherence | "Energy-weighted" means weighted by residual energy R^2 per pixel |
+| C1 histogram | Unsigned orientation [0, pi), normalised to sum 1 |
+| C1 cells | Adaptive average pooling, since 500 / 16 and 272 / 16 need not give equal cells |
+| DeepGlobe masks | "Corrected" pixel = any pixel not exactly matching a listed colour |
+| Boundary mask | Computed on the full-image label (distance <= 3 px); edges against ignored pixels do not count |
+| Damage metrics | net_damaged_pct = sum of -g * valid pixels over refined damaged tiles, divided by all valid pixels, x 100 |
+| C3 | mu+ and mu- passed through softplus so they are non-negative |
+| C4 | Running mean starts with the validation value as one observation and is updated after each image; balance D uses earlier images only; halves round up |
+| A1, A5 | Skip tiles with U <= 0, as A3 does |
+| A2 | Threshold never below 0 |
+| A6 | Exact dynamic programme over per-image counts with total <= round(rho * N); no k_max cap (upper bound) |
+| Checkpoints | Only the two newest periodic checkpoints and `best.pt` are kept; older periodic ones are deleted automatically (requested by the team, 2026-11-27) |
+| Resume | Data-loader position is not saved, so training data order must depend only on (seed, iteration) |
+
+A1 and A2 are applied to U_t here. Baseline signals in E1 that are not utilities
+(entropy and so on) use `select_top_k` without the positivity rule.

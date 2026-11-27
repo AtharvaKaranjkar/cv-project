@@ -1,0 +1,34 @@
+# Geometry and split rules (PLAN.md Sections 3.2 and 4)
+inria:
+  image_size: 5000
+  thumbnail_long_side: null   # 640, 1024 or 1280: fixed at Gate 0
+  tile_core: 500
+  border: 70
+  ignore_index: 255
+  classes: [background, building]
+  seen_cities: [austin, chicago, kitsap]
+  unseen_cities: [tyrol-w, vienna]
+  images_per_city: 36
+  splits:                     # image numbers (inclusive) within each seen city
+    val: [1, 5]
+    test-seen: [6, 10]
+    fold1: [11, 23]
+    fold2: [24, 36]
+
+deepglobe:
+  image_size: 2448
+  thumbnail_long_side: 612
+  tile_core: 272
+  border: 56
+  ignore_index: 255
+  classes: [urban, agriculture, rangeland, forest, water, barren]
+  colours:                    # RGB, same order as classes
+    - [0, 255, 255]
+    - [255, 255, 0]
+    - [255, 0, 255]
+    - [0, 255, 0]
+    - [0, 0, 255]
+    - [255, 255, 255]
+  unknown_colour: [0, 0, 0]
+  split_seed: 0
+  split_sizes: {val: 100, test: 183, fold1: 260, fold2: 260}

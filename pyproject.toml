@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gainnet"
+version = "0.1.0"
+description = "Gain-aware selective refinement for UHR remote sensing segmentation"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "torch", "numpy", "scipy", "pandas", "pyarrow", "pyyaml", "pillow",
+]
+
+[project.optional-dependencies]
+train = ["transformers", "timm", "scikit-learn", "opencv-python", "rasterio", "matplotlib", "tqdm", "fvcore"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["gainnet*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
