@@ -12,13 +12,9 @@
 - CUDA PyTorch 2.14.1; throughput in `results/env/throughput.csv`.
 - Pilot passed on 2026-11-27 after fixing one bug (see `docs/deviations.md`).
 
-### Running
-- Gate 0 training, started 21:37: coarse at 640, 1024, 1280 (8,000 iterations each), then
-  the context-free refiner (30,000). Estimated 6 to 7 hours.
-  Check: `Get-Content C:\work\gainnet\results\logs\gate0.log -Tail 5`
-  Resume after an interruption:
-  `.venv\Scripts\python scripts\launch.py gate0 scripts\run.py gate0`
-- Result goes to `docs/gates.md`.
+### Gate 0 (finished 2026-11-28 03:28, awaiting team confirmation)
+- G(640) = 25.39, G(1024) = 15.15, G(1280) = 11.65 points; the rule gives **1024**.
+  Details in `docs/gates.md`. Nothing is running.
 
 ### Next
 1. Team confirms Gate 0, then set `inria.thumbnail_long_side` in `configs/datasets.yaml`.
