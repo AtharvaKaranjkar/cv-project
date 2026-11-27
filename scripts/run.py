@@ -7,7 +7,9 @@ Long runs: python scripts/launch.py <run_id> scripts/run.py <stages>
 Every stage resumes if rerun.
 """
 import argparse
+import traceback
 
+from gainnet.notify import send
 from gainnet.pipeline import Pipeline
 from gainnet.utils import ROOT, load_config
 
@@ -25,7 +27,15 @@ def main():
     pipeline = Pipeline(load_config(args.config))
     for stage in args.stages:
         pipeline.say(f"=== stage {stage}")
-        getattr(pipeline, stage)()
+        try:
+            getattr(pipeline, stage)()
+        except BaseException as exc:
+            send(f"stage {stage} STOPPED",
+                 f"{traceback.format_exc()[-3000:]}\nRerun the same command to resume.")
+            raise
+        waiting = " Waiting for your confirmation (docs/gates.md)." if stage in (
+            "gate0", "gate1") else ""
+        send(f"stage {stage} finished", f"Stage {stage} finished.{waiting}")
 
 
 if __name__ == "__main__":
