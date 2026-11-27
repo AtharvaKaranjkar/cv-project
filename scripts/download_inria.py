@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from gainnet.utils import ROOT, load_config, log_line
 
@@ -24,8 +25,8 @@ def download(url: str, path, expected: int) -> None:
         raise SystemExit(f"{path} is larger than expected; inspect it before continuing")
     while size_of(path) < expected:
         log_line(f"{path.name}: {size_of(path) / GIB:.2f} of {expected / GIB:.2f} GiB")
+        # no curl --retry: this loop restarts curl, which re-reads the size on disk
         job = subprocess.Popen(["curl", "--silent", "--show-error", "--fail", "--location",
-                                "--retry", "20", "--retry-delay", "10",
                                 "--speed-limit", "1000", "--speed-time", "120",
                                 "--continue-at", "-", "--output", str(path), url])
         last = time.time()
@@ -56,8 +57,11 @@ def main():
     log_line(f"to download {missing / GIB:.2f} GiB, free {free / GIB:.2f} GiB")
     if missing > free - 2 * GIB:
         raise SystemExit("not enough free disk space for the download")
-    for name, expected in cfg["parts"].items():
-        download(cfg["base_url"] + name, archive / name, expected)
+    with ThreadPoolExecutor(cfg.get("connections", 1)) as pool:
+        jobs = [pool.submit(download, cfg["base_url"] + name, archive / name, expected)
+                for name, expected in cfg["parts"].items()]
+        for job in jobs:
+            job.result()        # raise if any part failed
 
     free = shutil.disk_usage(archive).free / GIB
     out = ROOT / cfg["output_dir"]
