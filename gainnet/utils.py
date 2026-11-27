@@ -67,7 +67,9 @@ def git_commit(root: Path = ROOT) -> str:
     head = run("rev-parse", "HEAD")
     if head.returncode != 0:
         return "none"
-    dirty = "-dirty" if run("status", "--porcelain").stdout.strip() else ""
+    # only code and configs: result files written by earlier runs do not count
+    changed = run("status", "--porcelain", "--", "gainnet", "scripts", "configs", "pyproject.toml")
+    dirty = "-dirty" if changed.stdout.strip() else ""
     return head.stdout.strip() + dirty
 
 
