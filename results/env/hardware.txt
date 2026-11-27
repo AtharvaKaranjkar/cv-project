@@ -1,7 +1,7 @@
 OS: Windows-10-10.0.26200-SP0
 CPU: AMD Ryzen Threadripper PRO 7995WX 96-Cores (192 threads)
 RAM GB: 255.3
-Free disk GB: 38.2
+Free disk GB: 24.0
 Python: 3.11.9
 
 name, memory.total [MiB], driver_version
