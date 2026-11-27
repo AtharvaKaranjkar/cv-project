@@ -23,6 +23,19 @@ def coarse_forward(model, thumbnail):
     return logits[0].float(), features[0].float()
 
 
+@contextlib.contextmanager
+def evaluating(*models):
+    """Run every given model in eval mode, then restore the mode it had."""
+    modes = [(m, m.training) for m in models if m is not None]
+    for model, _ in modes:
+        model.eval()
+    try:
+        yield
+    finally:
+        for model, mode in modes:
+            model.train(mode)
+
+
 def core_region(box):
     _, _, y0, x0, y1, x1 = box
     return y0, x0, y1, x1
@@ -67,15 +80,15 @@ def label_core(label, box):
 @torch.no_grad()
 def validate_coarse(model, store, ids, geometry, long_side, device) -> np.ndarray:
     """Summed full-resolution confusion matrix of the coarse model."""
-    model.eval()
     total = np.zeros((model.n_classes,) * 2, dtype=np.int64)
     boxes = tile_boxes(geometry["image_size"], geometry["tile_core"])
-    for image_id in ids:
-        logits, _ = coarse_forward(model, store.thumbnail(image_id, long_side, device))
-        for box in boxes:
-            pred = tile_logits(logits, box, geometry).argmax(0).cpu().numpy()
-            total += confusion(label_core(store.labels[image_id], box), pred, model.n_classes)
-    model.train()
+    with evaluating(model):
+        for image_id in ids:
+            logits, _ = coarse_forward(model, store.thumbnail(image_id, long_side, device))
+            for box in boxes:
+                pred = tile_logits(logits, box, geometry).argmax(0).cpu().numpy()
+                total += confusion(label_core(store.labels[image_id], box), pred,
+                                   model.n_classes)
     return total
 
 
@@ -83,17 +96,17 @@ def validate_coarse(model, store, ids, geometry, long_side, device) -> np.ndarra
 def validate_refiner(model, store, ids, geometry, device, coarse=None, long_side=None,
                      batch_size: int = 8) -> np.ndarray:
     """Summed confusion matrix when every tile is refined."""
-    model.eval()
     total = np.zeros((model.n_classes,) * 2, dtype=np.int64)
     boxes = tile_boxes(geometry["image_size"], geometry["tile_core"])
-    for image_id in ids:
-        probs = None
-        if model.use_context:
-            logits, _ = coarse_forward(coarse, store.thumbnail(image_id, long_side, device))
-            probs = logits.softmax(0)
-        for box, out in refine_tiles(model, store.images[image_id], boxes, probs, geometry,
-                                     device, batch_size):
-            total += confusion(label_core(store.labels[image_id], box),
-                               out.argmax(0).cpu().numpy(), model.n_classes)
-    model.train()
+    with evaluating(model, coarse):      # a coarse model in train mode would change the context
+        for image_id in ids:
+            probs = None
+            if model.use_context:
+                logits, _ = coarse_forward(coarse,
+                                           store.thumbnail(image_id, long_side, device))
+                probs = logits.softmax(0)
+            for box, out in refine_tiles(model, store.images[image_id], boxes, probs,
+                                         geometry, device, batch_size):
+                total += confusion(label_core(store.labels[image_id], box),
+                                   out.argmax(0).cpu().numpy(), model.n_classes)
     return total

@@ -1,0 +1,47 @@
+run_id: pilot_refiner
+phase: pilot
+dataset: inria
+data_dir: data/inria
+kind: refiner
+context: true
+coarse_run: pilot_coarse
+train:
+  ids:
+  - austin11
+  - austin12
+  - austin13
+  - austin14
+  - austin15
+  - chicago11
+  - chicago12
+  - chicago13
+  - chicago14
+  - chicago15
+  - kitsap11
+  - kitsap12
+  - kitsap13
+  - kitsap14
+  - kitsap15
+val:
+  ids:
+  - austin1
+  - austin2
+  - chicago1
+  - chicago2
+  - kitsap1
+training:
+  seed: 0
+  batch_size: 8
+  encoder_lr: 6.0e-05
+  decoder_lr: 0.0006
+  weight_decay: 0.01
+  warmup_iterations: 1500
+  poly_power: 1.0
+  colour_jitter: 0.2
+  positive_fraction: 0.5
+  context_dropout: 0.3
+  context_noise: 0.05
+  checkpoint_every: 250
+  metric: building
+  iterations: 500
+  thumbnail_long_side: 640

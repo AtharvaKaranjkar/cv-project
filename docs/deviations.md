@@ -65,3 +65,9 @@ back. Gates and the test-run freeze still need confirmation.
 
 A1 and A2 are applied to U_t here. Baseline signals in E1 that are not utilities
 (entropy and so on) use `select_top_k` without the positivity rule.
+
+## Bugs found and fixed
+
+| Date | Found by | Bug | Effect |
+|---|---|---|---|
+| 2026-11-27 | Pilot simulator test (0.0315 IoU points, limit 0.01) | Validation left models in training mode, so the reference refine-all result used a coarse model in the wrong mode | Gain tables and saved checkpoints were not affected. After the fix the difference was 0.0018 points |

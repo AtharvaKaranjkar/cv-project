@@ -10,6 +10,7 @@ from transformers import SegformerConfig
 
 from gainnet.data.images import resolve_ids, sample_region
 from gainnet.evaluation.gates import gate0_decision, gate1_decision
+from gainnet.evaluation.segment import validate_coarse, validate_refiner
 from gainnet.models.segmenter import Segmenter
 from gainnet.pipeline import Pipeline
 from gainnet.tables.builder import building_counts
@@ -121,3 +122,29 @@ def test_pipeline_end_to_end(tmp_path):
     assert (runs["status"] == "complete").all() and runs["run_id"].is_unique
     cfg["gate0"]["sizes"] = [128]
     assert len(pipeline.throughput(iterations=1)) == 2
+
+
+def test_validation_keeps_model_modes_and_ignores_coarse_mode():
+    """Regression: a coarse model left in train mode gave different refine-all results."""
+    torch.manual_seed(0)
+    coarse, refiner = Segmenter(2, False, **tiny()), Segmenter(2, True, **tiny())
+    rng = np.random.default_rng(0)
+
+    class Store:
+        images = {"a": rng.integers(0, 256, (128, 128, 3), dtype=np.uint8)}
+        labels = {"a": rng.integers(0, 2, (128, 128), dtype=np.uint8)}
+
+        def thumbnail(self, image_id, long_side, device):
+            x = torch.from_numpy(self.images[image_id]).permute(2, 0, 1).float() / 255
+            return torch.nn.functional.interpolate(x[None], size=(64, 64), mode="bilinear")[0]
+
+    geometry = {"image_size": 128, "tile_core": 64, "border": 16}
+    seen = []
+    handle = coarse.register_forward_pre_hook(lambda module, _: seen.append(module.training))
+    coarse.train()
+    refiner.eval()
+    validate_refiner(refiner, Store(), ["a"], geometry, "cpu", coarse, 64)
+    validate_coarse(coarse, Store(), ["a"], geometry, 64, "cpu")
+    handle.remove()
+    assert seen == [False, False]
+    assert coarse.training and not refiner.training
