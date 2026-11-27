@@ -7,6 +7,24 @@
 | 2026-11-27 | Development started with a CPU-only PyTorch build; CUDA build still to be installed | Limited disk space on the lab PC |
 | 2026-11-27 | Work started before the datasets (Day 1 order is Inria download first) | About 48 GB free; the plan asks for about 80 GB |
 
+## Open questions: the team must decide before selector training
+
+1. **Gain bins (3.7).** The plan names the bins strong damage ... strong help but also
+   says "quantiles of g_t". With about 10 percent damage, equal quintiles would put
+   neutral tiles in the damage bins. The code follows "quantiles" literally.
+2. **Dense map targets (3.5, 3.7).** Class-weighted cell fractions can exceed 1, which
+   binary cross-entropy cannot take. The code clips them to 1.
+
+## Further choices
+
+| Area | Choice |
+|---|---|
+| Entropy | Divided by log C, so the hard-negative threshold 0.05 is on a [0, 1] scale |
+| C2 | The 4 x 4 feature vector joins after global pooling; the 16 x 16 maps are fused before it |
+| RUE-style | Mean entropy x mean squared Laplacian of tile luminance |
+| Bootstrap | Two-sided p from the share of resampled differences on each side of zero |
+| Inria unpacking | Only train images and masks are extracted, straight from the .7z stream |
+
 ## Choices where PLAN.md does not specify (team to confirm before real tables are built)
 
 | Area | Choice |

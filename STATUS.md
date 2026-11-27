@@ -9,6 +9,11 @@
 - C3 utility heads and losses; C4 controller and allocation A1-A6.
 - Shutdown safeguards: atomic checkpoints with resume, resumable gain-table shards,
   separate-window launcher, backup script.
+- C2 encoder, map and contrastive losses, stratified sampler; baseline signals;
+  paired bootstrap and Holm (44 tests passing).
+- `scripts/extract_inria.py` unpacks training files without storing the inner zip
+  (tested on small synthetic zips only, not on the real archive).
+- Freed temp files, pip cache and Recycle Bin: about 42 GB free.
 - `splits/inria.json`; hardware and packages in `results/env/`.
 - Committed and pushed to `origin` (private repository `cv-project`).
 
@@ -20,12 +25,15 @@
 - Not checked: whether a launched job survives closing the Claude Code session.
 - CUDA PyTorch and training dependencies (`.[train]`); throughput test.
 - Inria and DeepGlobe downloads; 7-Zip; DeepGlobe split file; data checks.
-- Segmenters and their training code, gain-table builder, C2 encoder, baselines, cost and
-  timing, statistics, figures, literature check.
+- Segmenters and their training code, gain-table builder, selector training script, cost
+  and timing, figures, literature check.
+- Open questions at the top of `docs/deviations.md` need a team decision.
+- Lab staff: ask about `C:\hiberfil.sys` (102 GB) and the Windows Update cache (15 GB).
 - The simulator test must also pass on real predictions before any experiment.
 - Team to confirm the choices listed in `docs/deviations.md`.
 
 ### Next three steps
-1. Download and unpack Inria (needs approval and 7-Zip), before the CUDA environment.
+1. Download Inria and unpack with `scripts/extract_inria.py` (needs approval and a
+   portable 7-Zip), before the CUDA environment.
 2. Install CUDA PyTorch and run the throughput test.
 3. Write the segmenter training code on `train_loop`, then run the pilot.
