@@ -9,7 +9,6 @@ description = "Gain-aware selective refinement for UHR remote sensing segmentati
 requires-python = ">=3.11,<3.12"
 dependencies = [
   "torch", "numpy", "scipy", "pandas", "pyarrow", "pyyaml", "pillow", "transformers",
-  "keyring",
 ]
 
 [project.optional-dependencies]
