@@ -19,7 +19,10 @@
 ### Gate 1 confirmed (2026-11-28)
 - New gain bins and unweighted dense maps in place; gain tables rebuilt (only the two map
   arrays changed). Diagnostics are in `docs/gates.md`. See `docs/deviations.md`.
-- Next: write selector training and baselines.
+- Selector training and baselines are written (60 tests passing) and run on val.
+- **Stopped for a team decision:** Section 11 step 1 does not pass (see
+  `docs/deviations.md`, "Findings that need a decision"). The hyperparameter search has
+  not been run.
 
 ### Final segmenters and Gate 1 (finished 2026-11-28 16:15)
 - Four models and the val / fold1 / fold2 gain tables are built. Hashes in

@@ -1,0 +1,97 @@
+kind,loss,seed,epoch,lambda,val_capture
+scalar,plan,0,1,0.0,0.4668154108776461
+scalar,plan,0,1,1.0,0.4759917944418252
+scalar,plan,0,5,0.0,0.5504340693831892
+scalar,plan,0,5,1.0,0.5713585574777164
+scalar,plan,0,20,0.0,0.7683241756814594
+scalar,plan,0,20,1.0,0.7720401638023615
+scalar,plan,0,60,0.0,0.7858914579014092
+scalar,plan,0,60,1.0,0.788595304091646
+scalar,plan,1,1,0.0,0.4883586853957304
+scalar,plan,1,1,1.0,0.3996486654811417
+scalar,plan,1,5,0.0,0.5781279370508884
+scalar,plan,1,5,1.0,0.6079253382863153
+scalar,plan,1,20,0.0,0.7501064805543257
+scalar,plan,1,20,1.0,0.7767617476552866
+scalar,plan,1,60,0.0,0.774189409718358
+scalar,plan,1,60,1.0,0.7787512294282283
+scalar,plan,2,1,0.0,0.49901012227047453
+scalar,plan,2,1,1.0,0.5856425471950059
+scalar,plan,2,5,0.0,0.5365290072674709
+scalar,plan,2,5,1.0,0.5780305084914746
+scalar,plan,2,20,0.0,0.7446607594545678
+scalar,plan,2,20,1.0,0.7679691613717443
+scalar,plan,2,60,0.0,0.7881804824718582
+scalar,plan,2,60,1.0,0.7901074971937265
+scalar,scaled magnitude loss,0,1,0.0,0.5097307851106571
+scalar,scaled magnitude loss,0,1,1.0,0.412646334163306
+scalar,scaled magnitude loss,0,5,0.0,0.6273550066008174
+scalar,scaled magnitude loss,0,5,1.0,0.6779079443664928
+scalar,scaled magnitude loss,0,20,0.0,0.8031894684546911
+scalar,scaled magnitude loss,0,20,1.0,0.7971020613422968
+scalar,scaled magnitude loss,0,60,0.0,0.8019026335000005
+scalar,scaled magnitude loss,0,60,1.0,0.7852113687003426
+scalar,scaled magnitude loss,1,1,0.0,0.5313046096196222
+scalar,scaled magnitude loss,1,1,1.0,0.4149804111691398
+scalar,scaled magnitude loss,1,5,0.0,0.6409665397898299
+scalar,scaled magnitude loss,1,5,1.0,0.6625371349113612
+scalar,scaled magnitude loss,1,20,0.0,0.8019807480068643
+scalar,scaled magnitude loss,1,20,1.0,0.7763222531789143
+scalar,scaled magnitude loss,1,60,0.0,0.8113477823482139
+scalar,scaled magnitude loss,1,60,1.0,0.8030657183030065
+scalar,scaled magnitude loss,2,1,0.0,0.5446009854610322
+scalar,scaled magnitude loss,2,1,1.0,0.40528554305820585
+scalar,scaled magnitude loss,2,5,0.0,0.5731084016834214
+scalar,scaled magnitude loss,2,5,1.0,0.5928000795789744
+scalar,scaled magnitude loss,2,20,0.0,0.7966047723212455
+scalar,scaled magnitude loss,2,20,1.0,0.7743636908654973
+scalar,scaled magnitude loss,2,60,0.0,0.8099043196176191
+scalar,scaled magnitude loss,2,60,1.0,0.7886897651360122
+semantic,plan,0,1,0.0,0.39468159893542193
+semantic,plan,0,1,1.0,0.5029748730548933
+semantic,plan,0,5,0.0,0.38403362910511607
+semantic,plan,0,5,1.0,0.37377617333435725
+semantic,plan,0,20,0.0,0.4534837633712043
+semantic,plan,0,20,1.0,0.4572936747354121
+semantic,plan,0,60,0.0,0.7217021248618877
+semantic,plan,0,60,1.0,0.7214672158133352
+semantic,plan,1,1,0.0,0.597039722403389
+semantic,plan,1,1,1.0,0.7278358293968544
+semantic,plan,1,5,0.0,0.43927934884221864
+semantic,plan,1,5,1.0,0.5479941685684323
+semantic,plan,1,20,0.0,0.5945424678100877
+semantic,plan,1,20,1.0,0.608822900243812
+semantic,plan,1,60,0.0,0.7171418182785257
+semantic,plan,1,60,1.0,0.7169855921776443
+semantic,plan,2,1,0.0,0.44575312477178874
+semantic,plan,2,1,1.0,0.6715003240548744
+semantic,plan,2,5,0.0,0.45239393542494577
+semantic,plan,2,5,1.0,0.4886455853085823
+semantic,plan,2,20,0.0,0.6895266086021659
+semantic,plan,2,20,1.0,0.6891220650681071
+semantic,plan,2,60,0.0,0.7622882792762132
+semantic,plan,2,60,1.0,0.7618835582335621
+semantic,scaled magnitude loss,0,1,0.0,0.7489182252521794
+semantic,scaled magnitude loss,0,1,1.0,0.0
+semantic,scaled magnitude loss,0,5,0.0,0.7455809438065875
+semantic,scaled magnitude loss,0,5,1.0,0.0
+semantic,scaled magnitude loss,0,20,0.0,0.7785107994241285
+semantic,scaled magnitude loss,0,20,1.0,0.7760512311677678
+semantic,scaled magnitude loss,0,60,0.0,0.760394831473445
+semantic,scaled magnitude loss,0,60,1.0,0.7595321173029906
+semantic,scaled magnitude loss,1,1,0.0,0.7396353471633891
+semantic,scaled magnitude loss,1,1,1.0,0.6743310741329182
+semantic,scaled magnitude loss,1,5,0.0,0.7418728945596937
+semantic,scaled magnitude loss,1,5,1.0,0.7382981088746167
+semantic,scaled magnitude loss,1,20,0.0,0.7777578504485988
+semantic,scaled magnitude loss,1,20,1.0,0.7778803957667738
+semantic,scaled magnitude loss,1,60,0.0,0.7543682770441883
+semantic,scaled magnitude loss,1,60,1.0,0.7531662504475106
+semantic,scaled magnitude loss,2,1,0.0,0.7373227769762115
+semantic,scaled magnitude loss,2,1,1.0,0.0
+semantic,scaled magnitude loss,2,5,0.0,0.7472513639381514
+semantic,scaled magnitude loss,2,5,1.0,0.7349075332297774
+semantic,scaled magnitude loss,2,20,0.0,0.7635395975185766
+semantic,scaled magnitude loss,2,20,1.0,0.762845606726173
+semantic,scaled magnitude loss,2,60,0.0,0.7598607890101926
+semantic,scaled magnitude loss,2,60,1.0,0.7592793146325659

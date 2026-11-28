@@ -88,6 +88,26 @@ A1 and A2 are applied to U_t here. Baseline signals in E1 that are not utilities
 | Val reporting | Early stopping and settings are chosen on val, so val numbers of learned methods are optimistic. Only test numbers are final |
 | Not yet built | Rank-N-Contrast variant (on the plan's cut list) |
 
+## Findings that need a decision (2026-11-28, val only)
+
+Mean oracle-gain capture over rho 0.1, 0.2, 0.3 (`results/selector/`):
+
+| Method | Capture |
+|---|---|
+| Calibrated entropy | 0.792 |
+| Predicted gain MLP | about 0.816 |
+| S0: C3 heads on scalar statistics (3 seeds) | 0.792 |
+| S1: semantic stream | about 0.725 |
+| S2 to S5 (detail, map head, contrastive, hard negatives) | 0.68 to 0.80 |
+
+- Section 11 step 1 asks that U_t rank at least as well as the gain MLP. It does not.
+- Zeroing the 256-channel coarse features raises val capture (0.72 to 0.78 on both folds
+  together), also when training only on fold 2, whose segmenter pair produced val.
+- In Eq. 3 training the two Huber terms are 30 to 800 times smaller than the two
+  cross-entropy terms after one epoch. Dividing the Huber terms by the training variance
+  of g_t raised capture in a diagnostic (scalar 0.786 to 0.808, semantic 0.733 to 0.773,
+  lambda 0 or 1, best of four fixed epochs). This changes nothing yet.
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |

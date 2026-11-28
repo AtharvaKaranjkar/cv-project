@@ -1,0 +1,8 @@
+model: selector
+kind: full
+learning_rate: 0.001
+alpha_map: 0.5
+alpha_contrast: 0.5
+temperature: 0.1
+gamma: 2.0
+seed: 0
