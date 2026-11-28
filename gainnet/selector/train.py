@@ -51,7 +51,7 @@ def subset(table, mask):
 class SelectorData:
     """Training-pool and val tensors, normalised with training-pool statistics."""
 
-    def __init__(self, train_table, val_table, device):
+    def __init__(self, train_table, val_table, device, building_class=1):
         (train_s, train_a), (val_s, val_a) = train_table, val_table
         self.device = device
         self.n_classes = train_a["class_histogram"].shape[1]
@@ -69,7 +69,7 @@ class SelectorData:
         self.bins = torch.from_numpy(gain_bins(train_s["gain"], self.bin_edges)).to(device)
         self.pos_weight = damage_pos_weight(self.gain)
         self.magnitude_weight = 1.0 / float(self.gain.var())     # team decision 2026-11-28
-        self.evaluator = Evaluator(val_s, val_a)
+        self.evaluator = Evaluator(val_s, val_a, building_class)
 
     def tensors(self, scalars, arrays):
         """Selector inputs of any table, normalised like the training pool."""

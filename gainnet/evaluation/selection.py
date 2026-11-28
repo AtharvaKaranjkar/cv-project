@@ -7,7 +7,10 @@ from gainnet.sim.simulator import (gain_capture, select_top_k, simulate,
 
 
 class Evaluator:
-    """Caches the coarse-only and gain-oracle scores of one split (building IoU, %)."""
+    """Caches the coarse-only and gain-oracle scores of one split (%).
+
+    The metric ("building_iou" below) is building IoU, or mIoU when building_class is None.
+    """
 
     def __init__(self, scalars, arrays, building_class: int = 1):
         self.scalars, self.arrays, self.building = scalars, arrays, building_class
@@ -19,7 +22,8 @@ class Evaluator:
 
     def score(self, selected) -> dict:
         out = simulate(self.scalars, self.arrays, selected, building_class=self.building)
-        out["building_iou"] *= 100
+        out["building_iou"] = 100 * (out["miou"] if self.building is None
+                                     else out["building_iou"])
         return out
 
     def select(self, scores, rho: float, utility: bool) -> np.ndarray:
@@ -51,5 +55,5 @@ class Evaluator:
                 "spearman": spearman, "damage_rate": out["damage_rate"],
                 "net_damaged_pct": out["net_damaged_pct"],
                 "boundary_iou": 100 * out["boundary_iou"],
-                "small_building_recall": out["small_building_recall"]})
+                "small_building_recall": out.get("small_building_recall", float("nan"))})
         return rows

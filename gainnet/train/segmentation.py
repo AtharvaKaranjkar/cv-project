@@ -63,6 +63,11 @@ class CoarseData:
             image, label = self.items[k]
             image = colour_jitter(rng, image.float() / 255, cfg["colour_jitter"])
             image, label = geometric(rng, image, label)
+            size = cfg.get("crop")
+            if size:
+                y = int(rng.integers(image.shape[-2] - size + 1))
+                x = int(rng.integers(image.shape[-1] - size + 1))
+                image, label = image[:, y:y + size, x:x + size], label[y:y + size, x:x + size]
             images.append(image)
             labels.append(label)
         return torch.stack(images), torch.stack(labels), None

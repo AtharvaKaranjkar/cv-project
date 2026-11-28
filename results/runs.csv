@@ -276,3 +276,4 @@ inria_freeze_signal,2026-11-28,round2,inria,configs/selector.yaml,e4bccd2cce8918
 inria_e6_val,2026-11-28,E6,inria,configs/budget.yaml,1dc65061a56eccb6af1e1b94d9a5401a94a1059b,"0,1,2",,2026-11-28T18:49:11,2026-11-28T18:49:12,complete,val; controller started from fold 2
 inria_e12_val,2026-11-28,E12,inria,configs/selector.yaml,16a5a6d16b0e5a76e71421016be2562f84fd8bd0,"0,1,2",,2026-11-28T18:49:42,2026-11-28T18:49:42,complete,val
 inria_e6_val,2026-11-28,E6,inria,configs/budget.yaml,93ea9f399b9de38eeb68e8586dc32a86daee8313,"0,1,2",,2026-11-28T18:50:01,2026-11-28T18:50:02,complete,val; controller started from fold 2
+deepglobe_coarse_A,2026-11-28,segmenters,deepglobe,results/run_configs/deepglobe_coarse_A.yaml,7af34cdfe3b49166b55ae62e7bc939151149833e-dirty,0,NVIDIA RTX 4500 Ada Generation,2026-11-28T18:24:42,2026-11-28T19:40:06,complete,

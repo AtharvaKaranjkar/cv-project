@@ -210,6 +210,19 @@ because starting them from val would be circular. A4 (image head, on the cut lis
 left out. "Best learned score" = the single trained design with the highest mean CV
 capture.
 
+## Pre-freeze work: definitions fixed before running (2026-11-28, team instruction)
+
+| Item | Definition |
+|---|---|
+| Leave-one-city-out diagnostic | rho 0.2, oracle-gain capture. "Seen": training-pool images of the two training cities (for the gain MLP: 3-fold held-out). "Unseen": training-pool images of the third city. Epoch chosen on val images of the two training cities only. Untrained signals are only scored |
+| DeepGlobe ranking signal | Best simple signal by capture on fold-2 images at matched cost, mean over rho 0.1, 0.2, 0.3, metric mIoU, as on Inria. MLPs are reported but not eligible (learned). No new selector variants |
+| A4 (in E6 again) | Image head without e_t (no learned encoder): ridge regression of G_i = mean max(g_t, 0) on the pooled coarse features and the 10-bin histogram of the score, trained on fold-2 images (pair A, as val), penalty chosen by leave-one-image-out |
+| "A2-entropy" | A2 (fixed threshold) applied to raw entropy, whatever the chosen signal is |
+| E6 on CV | Besides val: 3 folds of fold-2 images; controller start, thresholds and A4 come from the other two folds |
+| Budget-to-target | Not defined in the plan. Smallest rho (steps of 0.01) at which a method reaches coarse + f x (refine-all - coarse), f = 0.5, 0.75, 0.9; also given as GFLOPs per image. For streaming methods the realised rho is reported |
+| 2x dense baseline (E2) | B0 coarse model on fold 1 at 2048. Batch 8 at 2048 does not fit in 24 GB, so it trains on random 1024 x 1024 crops of the 2048 thumbnail; validation and inference use the whole thumbnail. 20,000 iterations |
+| Disk check for DeepGlobe tables | The queue was already running; checked by estimate (about 1 GB of tables, 19 GB free) rather than by a step inside the queue |
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |

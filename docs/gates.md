@@ -96,3 +96,11 @@ No further selector variants are run. In-image ranking is frozen to the best sim
 | residual energy | 0.572 | 0.613 |
 
 **Frozen ranking signal: entropy q90.** The differences among the cost-free signals are small; this is a choice for definiteness, not a shown advantage.
+
+## C5 not built (team decision, 2026-11-28)
+
+C5 will not be built. After the stop rule of the final selector round there is no learned
+encoder to apply it to: in-image ranking is a fixed, untrained signal. Gate 2's rule
+(build C5 if the relative drop is at least 10 percent) is therefore not applied. A
+leave-one-city-out comparison is still run as a diagnostic, and the controller's budget
+adherence on test-unseen stays in the test run.
