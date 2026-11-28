@@ -93,7 +93,9 @@ only because its second pass uses up the budget.
 | error oracle | 63.89 | 73.39 |
 | gain oracle | 64.41 | 75.37 |
 
-Against the chosen signal, no learned selector or other signal differs significantly.
+Against the chosen signal (paired bootstrap, Holm), no learned selector and no other
+uncertainty or frequency signal is significantly better. Only the oracles are better; on
+Inria, residual energy is significantly worse.
 
 ### Learned ranking: stop rule (CV capture, pass mark raw entropy + 0.02 = 0.773)
 (i) 0.748, (ii) 0.740, R+ 0.751, R- 0.751; raw entropy 0.753. None passes. C1 (R+ against R-)
