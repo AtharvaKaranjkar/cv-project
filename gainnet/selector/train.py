@@ -154,6 +154,7 @@ def train_selector(data, kind: str, params: dict, cfg: dict, seed: int):
     """Returns (model, info, val utility scores). lambda is chosen on val each epoch."""
     set_seed(seed)
     model = Selector(kind, data.n_classes, params.get("use_features", True)).to(data.device)
+    model.heads.start_sizes_at(float(data.gain.mean()))     # team decision 2026-11-28
     use_map = kind != "scalar" and params.get("alpha_map", 0) > 0
     use_contrast = kind != "scalar" and params.get("alpha_contrast", 0) > 0
     entropy = torch.from_numpy(data.entropy).to(data.device)

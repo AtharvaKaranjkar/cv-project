@@ -3,7 +3,8 @@ import numpy as np
 import pytest
 import torch
 
-from gainnet.selector.heads import utility_loss
+from gainnet.selector.heads import UtilityHeads, utility_loss
+from gainnet.selector.ranker import pairwise_loss, rank_features, train_ranker
 from gainnet.selector.train import (Selector, SelectorData, image_folds, load_splits, subset,
                                     train_predictor, train_selector)
 from gainnet.tables.synthetic import make_synthetic
@@ -90,3 +91,33 @@ def test_magnitude_weight_scales_only_the_size_terms():
     gain = torch.linspace(-0.1, 0.1, 20)
     values = [utility_loss(out, gain, 2.0, magnitude_weight=w) for w in (0.0, 1.0, 11.0)]
     assert values[2] - values[0] == pytest.approx(11 * float(values[1] - values[0]), rel=1e-4)
+
+
+def test_size_heads_start_at_the_mean_gain():
+    heads = UtilityHeads()
+    heads.start_sizes_at(0.03)
+    out = heads(torch.randn(5, 128))
+    assert torch.allclose(out["mu_plus"], torch.full((5,), 0.03), atol=1e-6)
+    assert torch.allclose(out["mu_minus"], torch.full((5,), 0.03), atol=1e-6)
+
+
+def test_pairwise_loss_prefers_the_right_order_within_an_image():
+    gain = torch.tensor([[0.0, 0.1, 0.5], [0.5, 0.1, 0.0]])
+    right = pairwise_loss(gain * 10, gain)
+    assert right < pairwise_loss(-gain * 10, gain)
+    # adding a constant per image changes nothing: images are never compared
+    assert pairwise_loss(gain * 10 + torch.tensor([[7.0], [-3.0]]), gain) == pytest.approx(
+        float(right), rel=1e-5)
+
+
+@pytest.mark.parametrize("residual", [True, False])
+def test_ranker_trains_and_beats_random(setup, residual):
+    data, cfg = setup
+    synthetic = load_config(ROOT / "configs" / "synthetic.yaml")
+    train = make_synthetic({**synthetic, "n_images": 8})
+    val = make_synthetic({**synthetic, "n_images": 4, "seed": 1})
+    cfg = {**cfg, "training": {**cfg["training"], "max_epochs": 30, "patience": 30}}
+    ranker, info, scores = train_ranker(train, val, residual, cfg, 0, "cpu")
+    assert rank_features(*val, residual).shape[1] == (9 if residual else 6)
+    assert info["capture"] > random_capture(data, cfg) and len(scores) == 400
+    assert np.allclose(ranker.score(val), scores)

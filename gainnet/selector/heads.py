@@ -1,4 +1,6 @@
 """C3: risk-aware utility heads and losses (PLAN.md Section 3.8)."""
+import math
+
 import torch
 import torch.nn.functional as F
 from torch import nn
@@ -15,6 +17,14 @@ class UtilityHeads(nn.Module):
         self.mu_plus = nn.Linear(embedding_dim, 1)
         self.p_damage = nn.Linear(embedding_dim, 1)
         self.mu_minus = nn.Linear(embedding_dim, 1)
+
+    def start_sizes_at(self, mean_gain: float) -> None:
+        """Make mu+ and mu- output the mean training gain before the first step."""
+        if mean_gain <= 0:
+            raise ValueError("mean gain must be positive for a softplus output")
+        for head in (self.mu_plus, self.mu_minus):
+            nn.init.zeros_(head.weight)
+            nn.init.constant_(head.bias, math.log(math.expm1(mean_gain)))
 
     def forward(self, e: torch.Tensor) -> dict:
         return {"help_logit": self.p_help(e).squeeze(-1),
