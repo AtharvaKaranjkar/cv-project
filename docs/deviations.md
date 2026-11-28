@@ -234,6 +234,13 @@ capture.
 | Leave-one-city-out budget | Pair A tables only (fold-2 and val images). Thresholds, isotonic estimate, running mean, image head and tau0 are calibrated on two cities; the third city's images are the stream, 5 random orders. Segmenters are not refitted, so this tests budget calibration under city shift only. K keeps its multiplier, with the sd taken from the two calibration cities. Reported: realised rho and |realised - target| over the whole stream, mean over 3 cities x 5 orders |
 | DeepGlobe | Same methods and matched comparison; no cities, so no leave-one-city-out. K chosen by its own CV. The proposed method is the one the Inria rule picks |
 
+**Property of A7 seen in testing (formula unchanged).** The correction is proportional to
+the average overspend so far, not accumulated, so a shifted threshold is only partly
+corrected and a gap from the target remains. The unit test checks that equilibrium.
+
+The unmatched tables (`*_e6.csv`, `*_e6_bootstrap_vs_a1_val.csv`) are kept for realised
+budgets; allocation comparisons use `*_matched_allocation.csv` and `*_matched_vs_a2.csv`.
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |

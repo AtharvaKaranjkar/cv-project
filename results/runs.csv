@@ -282,3 +282,8 @@ inria_prefreeze_e6,2026-11-28,prefreeze,inria,configs/selector.yaml,d8b0c48cb5a0
 inria_prefreeze_target,2026-11-28,prefreeze,inria,configs/selector.yaml,d8b0c48cb5a0d31ff0d16be0ab84b056fa09f651,"0,1,2",,2026-11-28T20:03:37,2026-11-28T20:03:40,complete,val / CV only
 inria_prefreeze_e12,2026-11-28,prefreeze,inria,configs/selector.yaml,d8b0c48cb5a0d31ff0d16be0ab84b056fa09f651,"0,1,2",,2026-11-28T20:03:40,2026-11-28T20:03:41,complete,val / CV only
 inria_prefreeze_loco,2026-11-28,prefreeze,inria,configs/selector.yaml,d8b0c48cb5a0d31ff0d16be0ab84b056fa09f651,"0,1,2",,2026-11-28T20:03:41,2026-11-28T20:06:14,complete,val / CV only
+inria_prefreeze_matched,2026-11-28,prefreeze,inria,configs/selector.yaml,a4b8a36d05221f1a2cd2e8db85c51f70b38c0f38,"0,1,2",,2026-11-28T20:35:34,2026-11-28T20:36:05,complete,val / CV only
+inria_prefreeze_locobudget,2026-11-28,prefreeze,inria,configs/selector.yaml,a4b8a36d05221f1a2cd2e8db85c51f70b38c0f38,"0,1,2",,2026-11-28T20:36:05,2026-11-28T20:36:06,complete,val / CV only
+inria_prefreeze_rule,2026-11-28,prefreeze,inria,configs/selector.yaml,a4b8a36d05221f1a2cd2e8db85c51f70b38c0f38,"0,1,2",,2026-11-28T20:36:06,2026-11-28T20:36:06,complete,val / CV only
+inria_prefreeze_e6,2026-11-28,prefreeze,inria,configs/selector.yaml,a4b8a36d05221f1a2cd2e8db85c51f70b38c0f38,"0,1,2",,2026-11-28T20:36:19,2026-11-28T20:36:22,complete,val / CV only
+inria_prefreeze_target,2026-11-28,prefreeze,inria,configs/selector.yaml,a4b8a36d05221f1a2cd2e8db85c51f70b38c0f38,"0,1,2",,2026-11-28T20:36:22,2026-11-28T20:36:27,complete,val / CV only

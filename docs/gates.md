@@ -113,3 +113,14 @@ Among **A3, A4 and A7**, keep those whose leave-one-city-out mean |realised - ta
 at most **0.02** at target 0.2. Of these, choose the one with the highest mean CV building
 IoU at matched realised rho = 0.2. If none qualifies, choose the one with the smallest
 deviation. **A2 stays a baseline in all cases.** The rule is applied on Inria.
+
+## Proposed allocation method (2026-11-28T20:36)
+
+| method | LOCO mean abs deviation at 0.2 | qualifies (<= 0.02) | CV IoU at matched 0.2 |
+|---|---|---|---|
+| A3 controller | 0.0095 | yes | 65.59 |
+| A4 controller, image head | 0.0039 | yes | 65.78 |
+| A7 self-adjusting threshold | 0.1140 | no | 65.80 |
+| A2 threshold (baseline) | 0.1546 | - | 65.80 |
+
+**Proposed method by the rule: A4 controller, image head.**
