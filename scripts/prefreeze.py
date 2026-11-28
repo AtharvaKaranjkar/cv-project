@@ -168,25 +168,34 @@ def baselines(ctx):
 # ------------------------------------------------------------------ allocation
 
 class Allocator:
-    """A1-A7 and A2-entropy on `score` tiles, calibrated on `init` tiles."""
+    """A1-A7 and A2-entropy on `score` tiles.
 
-    def __init__(self, ctx, score, init, pooled_score, pooled_init, sd=None, multiplier=None):
+    The isotonic estimate and A4's head are fitted on `init`. Thresholds, tau0 and the
+    running-mean start come from `calibration` = (table, pooled features), which is
+    `init` unless given (the test run passes val).
+    """
+
+    def __init__(self, ctx, score, init, pooled_score, pooled_init, sd=None, multiplier=None,
+                 calibration=None):
         column = ctx.chosen()["column"]
         self.cfg = ctx.budget["controller"]
         self.ids, self.gain = score[0]["image_id"].to_numpy(), score[0]["gain"].to_numpy()
         init_ids, init_gain = init[0]["image_id"].to_numpy(), init[0]["gain"].to_numpy()
         values = score[0][column].to_numpy(float)
         init_values = init[0][column].to_numpy(float)
-        self.values, self.init_values = values, init_values
+        cal_table, cal_pooled = (init, pooled_init) if calibration is None else calibration
+        cal_ids = cal_table[0]["image_id"].to_numpy()
+        cal_values = cal_table[0][column].to_numpy(float)
+        self.values, self.cal_values = values, cal_values
         sd = ctx.signal_sd() if sd is None else sd
         self.step = sd * (ctx.multiplier() if multiplier is None else multiplier)
         adapter = ScoreAdapter(init_values, init_gain, False)
         self.key, estimate = adapter(values)
-        self.init_key, init_estimate = adapter(init_values)
+        self.cal_key, cal_estimate = adapter(cal_values)
         self.estimates = image_estimates(self.ids, estimate)
-        self.start = float(np.mean(list(image_estimates(init_ids, init_estimate).values())))
+        self.start = float(np.mean(list(image_estimates(cal_ids, cal_estimate).values())))
         self.entropy = score[0]["entropy_mean"].to_numpy(float)
-        self.init_entropy = init[0]["entropy_mean"].to_numpy(float)
+        self.cal_entropy = cal_table[0]["entropy_mean"].to_numpy(float)
         # A4 image head
         edges = np.linspace(init_values.min(), init_values.max(), 11)
         x = image_inputs(pooled_init, init_ids, init_values, edges)
@@ -195,7 +204,10 @@ class Allocator:
         head = Ridge(x, target)
         predicted = np.maximum(head(image_inputs(pooled_score, self.ids, values, edges)), 0)
         self.head_estimates = dict(zip(dict.fromkeys(self.ids.tolist()), predicted.tolist()))
-        self.head_start = float(np.maximum(head.leave_one_out, 0).mean())
+        # on the fitting images themselves the start uses leave-one-out predictions
+        start = (head.leave_one_out if calibration is None
+                 else head(image_inputs(cal_pooled, cal_ids, cal_values, edges)))
+        self.head_start = float(np.maximum(start, 0).mean())
 
     def _orders(self):
         """Tile indices with the images in a random order, one per order seed."""
@@ -215,7 +227,7 @@ class Allocator:
         return out
 
     def _adaptive(self, rho):
-        tau0 = c4.threshold_from_validation(self.init_values, rho)
+        tau0 = c4.threshold_from_validation(self.cal_values, rho)
         out = []
         for order in self._orders():
             selected = np.zeros(len(self.ids), dtype=bool)
@@ -228,9 +240,9 @@ class Allocator:
         if method == "A1 fixed":
             return [c4.fixed(self.ids, self.key, rho)]
         if method == "A2 threshold":
-            return [c4.threshold(self.key, c4.threshold_from_validation(self.init_key, rho))]
+            return [c4.threshold(self.key, c4.threshold_from_validation(self.cal_key, rho))]
         if method == "A2 threshold on raw entropy":
-            tau = c4.threshold_from_validation(self.init_entropy, rho)
+            tau = c4.threshold_from_validation(self.cal_entropy, rho)
             return [c4.threshold(self.entropy, tau)]
         if method == "A3 controller":
             return self._stream(rho, self.estimates, self.start)
@@ -321,17 +333,24 @@ def e6(ctx):
 
 def target(ctx):
     """Smallest budget at which each method recovers a share of the refine-all gain."""
-    ev = ctx.evaluator(ctx.val)
+    frame, low, high = budget_to_target(ctx, ctx.val, _val_allocator(ctx))
+    ctx.save(frame, "budget_to_target_val")
+    print(f"coarse {low:.2f}, refine-all {high:.2f}")
+    print(frame.pivot(index="method", columns="fraction_of_refine_all_gain",
+                      values="rho_needed").round(3).to_string())
+
+
+def budget_to_target(ctx, table, allocator):
+    ev = ctx.evaluator(table)
     n = len(ev.ids)
     low = ev.coarse
     high = ev.score(np.ones(n, dtype=bool))["building_iou"]
-    allocator = _val_allocator(ctx)
     column = ctx.chosen()["column"]
     methods = {m: (lambda rho, m=m: allocator(m, rho), 0.0) for m in METHODS}
     for name, (signal_column, _) in SIGNALS.items():
         if signal_column == column:
             continue
-        scores = ctx.val[0][signal_column].to_numpy(float)
+        scores = table[0][signal_column].to_numpy(float)
         methods[f"A1 on {name}"] = (lambda rho, s=scores: [ev.select(s, rho, False)],
                                     ctx.extra_cost(name))
     grid = np.round(np.arange(0.01, 1.0001, 0.01), 2)
@@ -350,11 +369,7 @@ def target(ctx):
                          "target": goal, "rho_needed": used,
                          "gflops_per_image": ctx.costs["coarse pass"] + extra
                          + used * ev.tiles * ctx.costs["refiner, one tile"]})
-    frame = pd.DataFrame(rows)
-    ctx.save(frame, "budget_to_target_val")
-    print(f"coarse {low:.2f}, refine-all {high:.2f}")
-    print(frame.pivot(index="method", columns="fraction_of_refine_all_gain",
-                      values="rho_needed").round(3).to_string())
+    return pd.DataFrame(rows), low, high
 
 
 # ------------------------------------------------------------------ matched budget
@@ -531,11 +546,31 @@ def rule(ctx):
 
 # ------------------------------------------------------------------ E12
 
+def learned_scores(ctx, split):
+    """Utility of the best learned variant, (i) S1, per seed (Inria val / fold2)."""
+    out = []
+    for seed in ctx.cfg["seeds"]:
+        path = ROOT / "results/selector/round2/scores" / f"r2_d0_S1_s{seed}.npz"
+        with np.load(path) as data:
+            out.append(data[split])
+    return out
+
+
 def e12(ctx):
+    splits = [(split, table, learned_scores(ctx, split) if ctx.dataset == "inria" else None)
+              for split, table in (("val", ctx.val), ("fold2", ctx.fold2))]
+    rows, regions = e12_tables(ctx, splits)
+    ctx.save(rows, "e12")
+    ctx.save(regions, "e12_boundary_regions")
+    print(regions.round(2).to_string(index=False))
+
+
+def e12_tables(ctx, splits):
+    """splits: [(name, table, learned utilities per seed or None)]."""
     areas = ["<100 px", "100-400 px", "400-1600 px", ">1600 px"]
     column, name = ctx.chosen()["column"], ctx.chosen()["signal"]
     rows, regions = [], []
-    for split, table in (("val", ctx.val), ("fold2", ctx.fold2)):
+    for split, table, learned in splits:
         scalars, arrays = table
         ev = ctx.evaluator(table)
         gain = scalars["gain"].to_numpy()
@@ -544,13 +579,8 @@ def e12(ctx):
                      f"chosen: {name}": pick(column),
                      "cross-scale (extra pass)": pick("cross_scale"),
                      "residual energy": pick("residual_energy_mean")}
-        if ctx.dataset == "inria":
-            learned = []
-            for seed in ctx.cfg["seeds"]:
-                path = ROOT / "results/selector/round2/scores" / f"r2_d0_S1_s{seed}.npz"
-                with np.load(path) as data:
-                    learned.append(ev.select(data[split], 0.2, True))
-            selectors["best learned: (i) S1"] = learned
+        if learned is not None:
+            selectors["best learned: (i) S1"] = [ev.select(s, 0.2, True) for s in learned]
         oracle = selectors["gain oracle"][0]
         factors = {
             "residual energy decile": arrays["residual_energy"].reshape(len(gain), -1).mean(1),
@@ -586,9 +616,7 @@ def e12(ctx):
                             "coarse_error_pct": 100 * wrong_c / pixels,
                             "refined_error_pct": 100 * wrong_r / pixels,
                             "share_of_fixed_errors_pct": 100 * (wrong_c - wrong_r) / total_fixed})
-    ctx.save(pd.DataFrame(rows), "e12")
-    ctx.save(pd.DataFrame(regions), "e12_boundary_regions")
-    print(pd.DataFrame(regions).round(2).to_string(index=False))
+    return pd.DataFrame(rows), pd.DataFrame(regions)
 
 
 # ------------------------------------------------------------------ leave one city out

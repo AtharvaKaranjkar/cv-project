@@ -1,0 +1,26 @@
+[
+ {
+  "seed": 0,
+  "risk": 1.0,
+  "epoch": 10,
+  "max_abs_score_difference": 0.0,
+  "val_capture_stored": 0.8107321614185609,
+  "val_capture_retrained": 0.8107321614185609
+ },
+ {
+  "seed": 1,
+  "risk": 1.0,
+  "epoch": 2,
+  "max_abs_score_difference": 0.0,
+  "val_capture_stored": 0.8116037729743274,
+  "val_capture_retrained": 0.8116037729743274
+ },
+ {
+  "seed": 2,
+  "risk": 1.0,
+  "epoch": 2,
+  "max_abs_score_difference": 0.0,
+  "val_capture_stored": 0.8063491867639656,
+  "val_capture_retrained": 0.8063491867639656
+ }
+]

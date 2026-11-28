@@ -1,0 +1,301 @@
+split,factor,level,selector,tiles,mean_gain,capture
+val,residual energy decile,1,gain oracle,810,-0.0025772754442949645,1.0
+val,residual energy decile,1,raw entropy,810,-0.0025772754442949645,0.1254975279672739
+val,residual energy decile,1,chosen: entropy (raw),810,-0.0025772754442949645,0.1254975279672739
+val,residual energy decile,1,cross-scale (extra pass),810,-0.0025772754442949645,-0.10894310391663714
+val,residual energy decile,1,residual energy,810,-0.0025772754442949645,0.0
+val,residual energy decile,2,gain oracle,810,0.007104951608170138,1.0
+val,residual energy decile,2,raw entropy,810,0.007104951608170138,0.39779563887545455
+val,residual energy decile,2,chosen: entropy (raw),810,0.007104951608170138,0.39779563887545455
+val,residual energy decile,2,cross-scale (extra pass),810,0.007104951608170138,0.3660433203284083
+val,residual energy decile,2,residual energy,810,0.007104951608170138,0.006203986101188543
+val,residual energy decile,3,gain oracle,810,0.005151734449119914,1.0
+val,residual energy decile,3,raw entropy,810,0.005151734449119914,0.1764022435731942
+val,residual energy decile,3,chosen: entropy (raw),810,0.005151734449119914,0.1764022435731942
+val,residual energy decile,3,cross-scale (extra pass),810,0.005151734449119914,0.19260701308958503
+val,residual energy decile,3,residual energy,810,0.005151734449119914,0.021643727843931742
+val,residual energy decile,4,gain oracle,810,0.004787293192471916,1.0
+val,residual energy decile,4,raw entropy,810,0.004787293192471916,0.19040599069758754
+val,residual energy decile,4,chosen: entropy (raw),810,0.004787293192471916,0.19040599069758754
+val,residual energy decile,4,cross-scale (extra pass),810,0.004787293192471916,0.18100166504183177
+val,residual energy decile,4,residual energy,810,0.004787293192471916,0.04420814947009061
+val,residual energy decile,5,gain oracle,810,0.0028277203366272254,1.0
+val,residual energy decile,5,raw entropy,810,0.0028277203366272254,0.05689759995509412
+val,residual energy decile,5,chosen: entropy (raw),810,0.0028277203366272254,0.05689759995509412
+val,residual energy decile,5,cross-scale (extra pass),810,0.0028277203366272254,-0.06358918275497691
+val,residual energy decile,5,residual energy,810,0.0028277203366272254,0.1012566658975135
+val,residual energy decile,6,gain oracle,810,0.00957009082913251,1.0
+val,residual energy decile,6,raw entropy,810,0.00957009082913251,0.15272465125846074
+val,residual energy decile,6,chosen: entropy (raw),810,0.00957009082913251,0.15272465125846074
+val,residual energy decile,6,cross-scale (extra pass),810,0.00957009082913251,0.2728115336409571
+val,residual energy decile,6,residual energy,810,0.00957009082913251,-0.04382465839924236
+val,residual energy decile,7,gain oracle,810,0.009838023745695106,1.0
+val,residual energy decile,7,raw entropy,810,0.009838023745695106,0.44989618090596434
+val,residual energy decile,7,chosen: entropy (raw),810,0.009838023745695106,0.44989618090596434
+val,residual energy decile,7,cross-scale (extra pass),810,0.009838023745695106,0.1991604162703797
+val,residual energy decile,7,residual energy,810,0.009838023745695106,0.024021219726586225
+val,residual energy decile,8,gain oracle,810,0.01655439397515817,1.0
+val,residual energy decile,8,raw entropy,810,0.01655439397515817,0.4577541291180983
+val,residual energy decile,8,chosen: entropy (raw),810,0.01655439397515817,0.4577541291180983
+val,residual energy decile,8,cross-scale (extra pass),810,0.01655439397515817,0.41814077967677854
+val,residual energy decile,8,residual energy,810,0.01655439397515817,0.2952726864728906
+val,residual energy decile,9,gain oracle,810,0.014089203305714776,1.0
+val,residual energy decile,9,raw entropy,810,0.014089203305714776,0.45990405997168426
+val,residual energy decile,9,chosen: entropy (raw),810,0.014089203305714776,0.45990405997168426
+val,residual energy decile,9,cross-scale (extra pass),810,0.014089203305714776,0.5057894296183705
+val,residual energy decile,9,residual energy,810,0.014089203305714776,0.5127661510007588
+val,residual energy decile,10,gain oracle,810,0.008680254670801791,1.0
+val,residual energy decile,10,raw entropy,810,0.008680254670801791,-0.06999919180898406
+val,residual energy decile,10,chosen: entropy (raw),810,0.008680254670801791,-0.06999919180898406
+val,residual energy decile,10,cross-scale (extra pass),810,0.008680254670801791,0.1760516465301438
+val,residual energy decile,10,residual energy,810,0.008680254670801791,0.2541745746367239
+val,coherence decile,1,gain oracle,810,0.0011885331318763487,1.0
+val,coherence decile,1,raw entropy,810,0.0011885331318763487,0.07695269555446628
+val,coherence decile,1,chosen: entropy (raw),810,0.0011885331318763487,0.07695269555446628
+val,coherence decile,1,cross-scale (extra pass),810,0.0011885331318763487,0.05174004374517562
+val,coherence decile,1,residual energy,810,0.0011885331318763487,0.06451210198755217
+val,coherence decile,2,gain oracle,810,0.006324698477458343,1.0
+val,coherence decile,2,raw entropy,810,0.006324698477458343,0.22802858223709405
+val,coherence decile,2,chosen: entropy (raw),810,0.006324698477458343,0.22802858223709405
+val,coherence decile,2,cross-scale (extra pass),810,0.006324698477458343,0.29021498164490833
+val,coherence decile,2,residual energy,810,0.006324698477458343,-0.01978122206775794
+val,coherence decile,3,gain oracle,810,0.004468778488616209,1.0
+val,coherence decile,3,raw entropy,810,0.004468778488616209,0.09969945805224063
+val,coherence decile,3,chosen: entropy (raw),810,0.004468778488616209,0.09969945805224063
+val,coherence decile,3,cross-scale (extra pass),810,0.004468778488616209,0.10748460128815453
+val,coherence decile,3,residual energy,810,0.004468778488616209,-0.018717157478822053
+val,coherence decile,4,gain oracle,810,0.003688672007269182,1.0
+val,coherence decile,4,raw entropy,810,0.003688672007269182,0.0489412683556498
+val,coherence decile,4,chosen: entropy (raw),810,0.003688672007269182,0.0489412683556498
+val,coherence decile,4,cross-scale (extra pass),810,0.003688672007269182,-0.02032032090964585
+val,coherence decile,4,residual energy,810,0.003688672007269182,0.08399462892489122
+val,coherence decile,5,gain oracle,810,0.010348113760064717,1.0
+val,coherence decile,5,raw entropy,810,0.010348113760064717,0.2158160892304194
+val,coherence decile,5,chosen: entropy (raw),810,0.010348113760064717,0.2158160892304194
+val,coherence decile,5,cross-scale (extra pass),810,0.010348113760064717,0.15790843295171675
+val,coherence decile,5,residual energy,810,0.010348113760064717,0.13256617194839165
+val,coherence decile,6,gain oracle,810,0.007771125567826265,1.0
+val,coherence decile,6,raw entropy,810,0.007771125567826265,0.21463969561113183
+val,coherence decile,6,chosen: entropy (raw),810,0.007771125567826265,0.21463969561113183
+val,coherence decile,6,cross-scale (extra pass),810,0.007771125567826265,0.20608607717221913
+val,coherence decile,6,residual energy,810,0.007771125567826265,0.24363315700506838
+val,coherence decile,7,gain oracle,810,0.006941763706721909,1.0
+val,coherence decile,7,raw entropy,810,0.006941763706721909,0.09478233238842429
+val,coherence decile,7,chosen: entropy (raw),810,0.006941763706721909,0.09478233238842429
+val,coherence decile,7,cross-scale (extra pass),810,0.006941763706721909,0.2513929479547961
+val,coherence decile,7,residual energy,810,0.006941763706721909,0.17145400705194525
+val,coherence decile,8,gain oracle,810,0.010808143300050664,1.0
+val,coherence decile,8,raw entropy,810,0.010808143300050664,0.4013226498868728
+val,coherence decile,8,chosen: entropy (raw),810,0.010808143300050664,0.4013226498868728
+val,coherence decile,8,cross-scale (extra pass),810,0.010808143300050664,0.3544441707425246
+val,coherence decile,8,residual energy,810,0.010808143300050664,0.24779090891595146
+val,coherence decile,9,gain oracle,810,0.013675674165819862,1.0
+val,coherence decile,9,raw entropy,810,0.013675674165819862,0.6219599729982019
+val,coherence decile,9,chosen: entropy (raw),810,0.013675674165819862,0.6219599729982019
+val,coherence decile,9,cross-scale (extra pass),810,0.013675674165819862,0.49112300508588924
+val,coherence decile,9,residual energy,810,0.013675674165819862,0.1927052378609039
+val,coherence decile,10,gain oracle,810,0.010810888062893077,1.0
+val,coherence decile,10,raw entropy,810,0.010810888062893077,0.6746341860112747
+val,coherence decile,10,chosen: entropy (raw),810,0.010810888062893077,0.6746341860112747
+val,coherence decile,10,cross-scale (extra pass),810,0.010810888062893077,0.6358676493593949
+val,coherence decile,10,residual energy,810,0.010810888062893077,0.4815712838531015
+val,boundary pixel share decile,1,gain oracle,810,-0.006309271638788054,1.0
+val,boundary pixel share decile,1,raw entropy,810,-0.006309271638788054,-0.44094133923064255
+val,boundary pixel share decile,1,chosen: entropy (raw),810,-0.006309271638788054,-0.44094133923064255
+val,boundary pixel share decile,1,cross-scale (extra pass),810,-0.006309271638788054,-0.6468641332834922
+val,boundary pixel share decile,1,residual energy,810,-0.006309271638788054,-0.45790798081567413
+val,boundary pixel share decile,2,gain oracle,810,0.006610030367214815,1.0
+val,boundary pixel share decile,2,raw entropy,810,0.006610030367214815,0.11386309660101152
+val,boundary pixel share decile,2,chosen: entropy (raw),810,0.006610030367214815,0.11386309660101152
+val,boundary pixel share decile,2,cross-scale (extra pass),810,0.006610030367214815,0.1783643177693108
+val,boundary pixel share decile,2,residual energy,810,0.006610030367214815,0.18366130482315302
+val,boundary pixel share decile,3,gain oracle,810,-0.0033203453352137753,1.0
+val,boundary pixel share decile,3,raw entropy,810,-0.0033203453352137753,0.42673830825273307
+val,boundary pixel share decile,3,chosen: entropy (raw),810,-0.0033203453352137753,0.42673830825273307
+val,boundary pixel share decile,3,cross-scale (extra pass),810,-0.0033203453352137753,-0.49572963093131533
+val,boundary pixel share decile,3,residual energy,810,-0.0033203453352137753,-0.060971948215241614
+val,boundary pixel share decile,4,gain oracle,810,0.002571509011756538,1.0
+val,boundary pixel share decile,4,raw entropy,810,0.002571509011756538,0.04485088567092096
+val,boundary pixel share decile,4,chosen: entropy (raw),810,0.002571509011756538,0.04485088567092096
+val,boundary pixel share decile,4,cross-scale (extra pass),810,0.002571509011756538,0.017772652659188013
+val,boundary pixel share decile,4,residual energy,810,0.002571509011756538,0.021322420806093187
+val,boundary pixel share decile,5,gain oracle,810,0.013017981060304589,1.0
+val,boundary pixel share decile,5,raw entropy,810,0.013017981060304589,0.24832113050752685
+val,boundary pixel share decile,5,chosen: entropy (raw),810,0.013017981060304589,0.24832113050752685
+val,boundary pixel share decile,5,cross-scale (extra pass),810,0.013017981060304589,0.4231451815298452
+val,boundary pixel share decile,5,residual energy,810,0.013017981060304589,0.444091938957721
+val,boundary pixel share decile,6,gain oracle,810,5.853123213302659e-05,1.0
+val,boundary pixel share decile,6,raw entropy,810,5.853123213302659e-05,0.28886044616032114
+val,boundary pixel share decile,6,chosen: entropy (raw),810,5.853123213302659e-05,0.28886044616032114
+val,boundary pixel share decile,6,cross-scale (extra pass),810,5.853123213302659e-05,-0.03805049386948983
+val,boundary pixel share decile,6,residual energy,810,5.853123213302659e-05,0.22024237494672808
+val,boundary pixel share decile,7,gain oracle,810,0.010721170944237942,1.0
+val,boundary pixel share decile,7,raw entropy,810,0.010721170944237942,0.2872560158102923
+val,boundary pixel share decile,7,chosen: entropy (raw),810,0.010721170944237942,0.2872560158102923
+val,boundary pixel share decile,7,cross-scale (extra pass),810,0.010721170944237942,0.28185272933200656
+val,boundary pixel share decile,7,residual energy,810,0.010721170944237942,0.09026408908723146
+val,boundary pixel share decile,8,gain oracle,810,0.013931832129620797,1.0
+val,boundary pixel share decile,8,raw entropy,810,0.013931832129620797,0.20115184246811899
+val,boundary pixel share decile,8,chosen: entropy (raw),810,0.013931832129620797,0.20115184246811899
+val,boundary pixel share decile,8,cross-scale (extra pass),810,0.013931832129620797,0.3247538023270042
+val,boundary pixel share decile,8,residual energy,810,0.013931832129620797,0.17818588983836223
+val,boundary pixel share decile,9,gain oracle,810,0.011892717807528848,1.0
+val,boundary pixel share decile,9,raw entropy,810,0.011892717807528848,0.2784654633027177
+val,boundary pixel share decile,9,chosen: entropy (raw),810,0.011892717807528848,0.2784654633027177
+val,boundary pixel share decile,9,cross-scale (extra pass),810,0.011892717807528848,0.2828633196512658
+val,boundary pixel share decile,9,residual energy,810,0.011892717807528848,0.11733442812543007
+val,boundary pixel share decile,10,gain oracle,810,0.026852235089801845,1.0
+val,boundary pixel share decile,10,raw entropy,810,0.026852235089801845,0.45287345631835946
+val,boundary pixel share decile,10,chosen: entropy (raw),810,0.026852235089801845,0.45287345631835946
+val,boundary pixel share decile,10,cross-scale (extra pass),810,0.026852235089801845,0.40034821521276376
+val,boundary pixel share decile,10,residual energy,810,0.026852235089801845,0.2052864182487551
+fold2,residual energy decile,1,gain oracle,2106,0.007169671902445455,1.0
+fold2,residual energy decile,1,raw entropy,2106,0.007169671902445455,0.40214642158338665
+fold2,residual energy decile,1,chosen: entropy (raw),2106,0.007169671902445455,0.40214642158338665
+fold2,residual energy decile,1,cross-scale (extra pass),2106,0.007169671902445455,0.3453182392687825
+fold2,residual energy decile,1,residual energy,2106,0.007169671902445455,0.0
+fold2,residual energy decile,2,gain oracle,2106,0.006695200333129844,1.0
+fold2,residual energy decile,2,raw entropy,2106,0.006695200333129844,0.2183110228546514
+fold2,residual energy decile,2,chosen: entropy (raw),2106,0.006695200333129844,0.2183110228546514
+fold2,residual energy decile,2,cross-scale (extra pass),2106,0.006695200333129844,0.3344266142158358
+fold2,residual energy decile,2,residual energy,2106,0.006695200333129844,0.012149228721797665
+fold2,residual energy decile,3,gain oracle,2106,0.0078604140341634,1.0
+fold2,residual energy decile,3,raw entropy,2106,0.0078604140341634,0.3630714930056829
+fold2,residual energy decile,3,chosen: entropy (raw),2106,0.0078604140341634,0.3630714930056829
+fold2,residual energy decile,3,cross-scale (extra pass),2106,0.0078604140341634,0.350075929803724
+fold2,residual energy decile,3,residual energy,2106,0.0078604140341634,0.02456984956989561
+fold2,residual energy decile,4,gain oracle,2106,0.011068426607925822,1.0
+fold2,residual energy decile,4,raw entropy,2106,0.011068426607925822,0.3720143772420115
+fold2,residual energy decile,4,chosen: entropy (raw),2106,0.011068426607925822,0.3720143772420115
+fold2,residual energy decile,4,cross-scale (extra pass),2106,0.011068426607925822,0.3534019175484507
+fold2,residual energy decile,4,residual energy,2106,0.011068426607925822,0.04736812704771527
+fold2,residual energy decile,5,gain oracle,2106,0.009502208174522719,1.0
+fold2,residual energy decile,5,raw entropy,2106,0.009502208174522719,0.28040665289172373
+fold2,residual energy decile,5,chosen: entropy (raw),2106,0.009502208174522719,0.28040665289172373
+fold2,residual energy decile,5,cross-scale (extra pass),2106,0.009502208174522719,0.1783193578217474
+fold2,residual energy decile,5,residual energy,2106,0.009502208174522719,0.12709121990619018
+fold2,residual energy decile,6,gain oracle,2106,0.010788477164192126,1.0
+fold2,residual energy decile,6,raw entropy,2106,0.010788477164192126,0.33485937067695987
+fold2,residual energy decile,6,chosen: entropy (raw),2106,0.010788477164192126,0.33485937067695987
+fold2,residual energy decile,6,cross-scale (extra pass),2106,0.010788477164192126,0.23525346734565955
+fold2,residual energy decile,6,residual energy,2106,0.010788477164192126,0.14195627211139078
+fold2,residual energy decile,7,gain oracle,2106,0.010616614621904392,1.0
+fold2,residual energy decile,7,raw entropy,2106,0.010616614621904392,0.34084146773177915
+fold2,residual energy decile,7,chosen: entropy (raw),2106,0.010616614621904392,0.34084146773177915
+fold2,residual energy decile,7,cross-scale (extra pass),2106,0.010616614621904392,0.31997118761742965
+fold2,residual energy decile,7,residual energy,2106,0.010616614621904392,0.03606138758355225
+fold2,residual energy decile,8,gain oracle,2106,0.00877247141945649,1.0
+fold2,residual energy decile,8,raw entropy,2106,0.00877247141945649,0.33692857853402686
+fold2,residual energy decile,8,chosen: entropy (raw),2106,0.00877247141945649,0.33692857853402686
+fold2,residual energy decile,8,cross-scale (extra pass),2106,0.00877247141945649,0.2811779507687219
+fold2,residual energy decile,8,residual energy,2106,0.00877247141945649,0.15750757718553263
+fold2,residual energy decile,9,gain oracle,2106,0.01163560228495141,1.0
+fold2,residual energy decile,9,raw entropy,2106,0.01163560228495141,0.3313799091858572
+fold2,residual energy decile,9,chosen: entropy (raw),2106,0.01163560228495141,0.3313799091858572
+fold2,residual energy decile,9,cross-scale (extra pass),2106,0.01163560228495141,0.2769449970984137
+fold2,residual energy decile,9,residual energy,2106,0.01163560228495141,0.35806530608340426
+fold2,residual energy decile,10,gain oracle,2106,0.008329457872307525,1.0
+fold2,residual energy decile,10,raw entropy,2106,0.008329457872307525,0.3908274655362168
+fold2,residual energy decile,10,chosen: entropy (raw),2106,0.008329457872307525,0.3908274655362168
+fold2,residual energy decile,10,cross-scale (extra pass),2106,0.008329457872307525,0.39609843579037596
+fold2,residual energy decile,10,residual energy,2106,0.008329457872307525,0.4850424629548557
+fold2,coherence decile,1,gain oracle,2106,0.007379249978645355,1.0
+fold2,coherence decile,1,raw entropy,2106,0.007379249978645355,0.18496645554088706
+fold2,coherence decile,1,chosen: entropy (raw),2106,0.007379249978645355,0.18496645554088706
+fold2,coherence decile,1,cross-scale (extra pass),2106,0.007379249978645355,0.27109593164494744
+fold2,coherence decile,1,residual energy,2106,0.007379249978645355,0.05199836745888966
+fold2,coherence decile,2,gain oracle,2106,0.006814093905366179,1.0
+fold2,coherence decile,2,raw entropy,2106,0.006814093905366179,0.18279731446798173
+fold2,coherence decile,2,chosen: entropy (raw),2106,0.006814093905366179,0.18279731446798173
+fold2,coherence decile,2,cross-scale (extra pass),2106,0.006814093905366179,0.1443071696268904
+fold2,coherence decile,2,residual energy,2106,0.006814093905366179,0.08854325858519246
+fold2,coherence decile,3,gain oracle,2106,0.00884412090285632,1.0
+fold2,coherence decile,3,raw entropy,2106,0.00884412090285632,0.2540822528869385
+fold2,coherence decile,3,chosen: entropy (raw),2106,0.00884412090285632,0.2540822528869385
+fold2,coherence decile,3,cross-scale (extra pass),2106,0.00884412090285632,0.24635011157424921
+fold2,coherence decile,3,residual energy,2106,0.00884412090285632,0.11583513753506773
+fold2,coherence decile,4,gain oracle,2106,0.009324840169592135,1.0
+fold2,coherence decile,4,raw entropy,2106,0.009324840169592135,0.4179060302634682
+fold2,coherence decile,4,chosen: entropy (raw),2106,0.009324840169592135,0.4179060302634682
+fold2,coherence decile,4,cross-scale (extra pass),2106,0.009324840169592135,0.2976422156990779
+fold2,coherence decile,4,residual energy,2106,0.009324840169592135,0.05274370163895995
+fold2,coherence decile,5,gain oracle,2106,0.008435467049864585,1.0
+fold2,coherence decile,5,raw entropy,2106,0.008435467049864585,0.38473375102055796
+fold2,coherence decile,5,chosen: entropy (raw),2106,0.008435467049864585,0.38473375102055796
+fold2,coherence decile,5,cross-scale (extra pass),2106,0.008435467049864585,0.3456963197255035
+fold2,coherence decile,5,residual energy,2106,0.008435467049864585,0.11118985754269192
+fold2,coherence decile,6,gain oracle,2106,0.010620128324880863,1.0
+fold2,coherence decile,6,raw entropy,2106,0.010620128324880863,0.31462725218114534
+fold2,coherence decile,6,chosen: entropy (raw),2106,0.010620128324880863,0.31462725218114534
+fold2,coherence decile,6,cross-scale (extra pass),2106,0.010620128324880863,0.3217120116890192
+fold2,coherence decile,6,residual energy,2106,0.010620128324880863,0.1102866042456302
+fold2,coherence decile,7,gain oracle,2106,0.009756843430309593,1.0
+fold2,coherence decile,7,raw entropy,2106,0.009756843430309593,0.3768448844079093
+fold2,coherence decile,7,chosen: entropy (raw),2106,0.009756843430309593,0.3768448844079093
+fold2,coherence decile,7,cross-scale (extra pass),2106,0.009756843430309593,0.31799056865479614
+fold2,coherence decile,7,residual energy,2106,0.009756843430309593,0.16448247616991363
+fold2,coherence decile,8,gain oracle,2106,0.010520387225577079,1.0
+fold2,coherence decile,8,raw entropy,2106,0.010520387225577079,0.4057213220101686
+fold2,coherence decile,8,chosen: entropy (raw),2106,0.010520387225577079,0.4057213220101686
+fold2,coherence decile,8,cross-scale (extra pass),2106,0.010520387225577079,0.38155586841895484
+fold2,coherence decile,8,residual energy,2106,0.010520387225577079,0.2334928253317772
+fold2,coherence decile,9,gain oracle,2106,0.009423908181179469,1.0
+fold2,coherence decile,9,raw entropy,2106,0.009423908181179469,0.4959091539723542
+fold2,coherence decile,9,chosen: entropy (raw),2106,0.009423908181179469,0.4959091539723542
+fold2,coherence decile,9,cross-scale (extra pass),2106,0.009423908181179469,0.4056487190212613
+fold2,coherence decile,9,residual energy,2106,0.009423908181179469,0.23206977218350935
+fold2,coherence decile,10,gain oracle,2106,0.011319505246727608,1.0
+fold2,coherence decile,10,raw entropy,2106,0.011319505246727608,0.49060435021055754
+fold2,coherence decile,10,chosen: entropy (raw),2106,0.011319505246727608,0.49060435021055754
+fold2,coherence decile,10,cross-scale (extra pass),2106,0.011319505246727608,0.3587423856916703
+fold2,coherence decile,10,residual energy,2106,0.011319505246727608,0.38610926665782486
+fold2,boundary pixel share decile,1,gain oracle,2106,0.0013023926663210635,1.0
+fold2,boundary pixel share decile,1,raw entropy,2106,0.0013023926663210635,0.41228387578778986
+fold2,boundary pixel share decile,1,chosen: entropy (raw),2106,0.0013023926663210635,0.41228387578778986
+fold2,boundary pixel share decile,1,cross-scale (extra pass),2106,0.0013023926663210635,0.3024934012815741
+fold2,boundary pixel share decile,1,residual energy,2106,0.0013023926663210635,0.08025530033315757
+fold2,boundary pixel share decile,2,gain oracle,2106,0.006673268206694198,1.0
+fold2,boundary pixel share decile,2,raw entropy,2106,0.006673268206694198,0.5675035617456463
+fold2,boundary pixel share decile,2,chosen: entropy (raw),2106,0.006673268206694198,0.5675035617456463
+fold2,boundary pixel share decile,2,cross-scale (extra pass),2106,0.006673268206694198,0.46681855925321747
+fold2,boundary pixel share decile,2,residual energy,2106,0.006673268206694198,-0.013836789866597839
+fold2,boundary pixel share decile,3,gain oracle,2106,0.010808504290900153,1.0
+fold2,boundary pixel share decile,3,raw entropy,2106,0.010808504290900153,0.4494019562689328
+fold2,boundary pixel share decile,3,chosen: entropy (raw),2106,0.010808504290900153,0.4494019562689328
+fold2,boundary pixel share decile,3,cross-scale (extra pass),2106,0.010808504290900153,0.3715759284781365
+fold2,boundary pixel share decile,3,residual energy,2106,0.010808504290900153,0.1823206029048521
+fold2,boundary pixel share decile,4,gain oracle,2106,0.00022501160558528264,1.0
+fold2,boundary pixel share decile,4,raw entropy,2106,0.00022501160558528264,0.03870051031052832
+fold2,boundary pixel share decile,4,chosen: entropy (raw),2106,0.00022501160558528264,0.03870051031052832
+fold2,boundary pixel share decile,4,cross-scale (extra pass),2106,0.00022501160558528264,0.10233989080784847
+fold2,boundary pixel share decile,4,residual energy,2106,0.00022501160558528264,0.31571092465547296
+fold2,boundary pixel share decile,5,gain oracle,2106,0.012628448505593038,1.0
+fold2,boundary pixel share decile,5,raw entropy,2106,0.012628448505593038,0.3571314204077863
+fold2,boundary pixel share decile,5,chosen: entropy (raw),2106,0.012628448505593038,0.3571314204077863
+fold2,boundary pixel share decile,5,cross-scale (extra pass),2106,0.012628448505593038,0.4187122958068071
+fold2,boundary pixel share decile,5,residual energy,2106,0.012628448505593038,0.2520066389769234
+fold2,boundary pixel share decile,6,gain oracle,2106,0.004194458831866742,1.0
+fold2,boundary pixel share decile,6,raw entropy,2106,0.004194458831866742,0.18351564909622045
+fold2,boundary pixel share decile,6,chosen: entropy (raw),2106,0.004194458831866742,0.18351564909622045
+fold2,boundary pixel share decile,6,cross-scale (extra pass),2106,0.004194458831866742,0.2442973894488013
+fold2,boundary pixel share decile,6,residual energy,2106,0.004194458831866742,0.06315109105570357
+fold2,boundary pixel share decile,7,gain oracle,2106,0.012846313871827756,1.0
+fold2,boundary pixel share decile,7,raw entropy,2106,0.012846313871827756,0.37497016739247596
+fold2,boundary pixel share decile,7,chosen: entropy (raw),2106,0.012846313871827756,0.37497016739247596
+fold2,boundary pixel share decile,7,cross-scale (extra pass),2106,0.012846313871827756,0.2681680127207811
+fold2,boundary pixel share decile,7,residual energy,2106,0.012846313871827756,0.17030236816051253
+fold2,boundary pixel share decile,8,gain oracle,2106,0.007971281698707004,1.0
+fold2,boundary pixel share decile,8,raw entropy,2106,0.007971281698707004,0.19570728830570097
+fold2,boundary pixel share decile,8,chosen: entropy (raw),2106,0.007971281698707004,0.19570728830570097
+fold2,boundary pixel share decile,8,cross-scale (extra pass),2106,0.007971281698707004,0.2245899591343026
+fold2,boundary pixel share decile,8,residual energy,2106,0.007971281698707004,0.05740919826962657
+fold2,boundary pixel share decile,9,gain oracle,2106,0.01709082583333197,1.0
+fold2,boundary pixel share decile,9,raw entropy,2106,0.01709082583333197,0.3290304222245839
+fold2,boundary pixel share decile,9,chosen: entropy (raw),2106,0.01709082583333197,0.3290304222245839
+fold2,boundary pixel share decile,9,cross-scale (extra pass),2106,0.01709082583333197,0.34054666205679407
+fold2,boundary pixel share decile,9,residual energy,2106,0.01709082583333197,0.19486092837336416
+fold2,boundary pixel share decile,10,gain oracle,2106,0.018698038904171977,1.0
+fold2,boundary pixel share decile,10,raw entropy,2106,0.018698038904171977,0.43248208198534416
+fold2,boundary pixel share decile,10,chosen: entropy (raw),2106,0.018698038904171977,0.43248208198534416
+fold2,boundary pixel share decile,10,cross-scale (extra pass),2106,0.018698038904171977,0.30021281278514367
+fold2,boundary pixel share decile,10,residual energy,2106,0.018698038904171977,0.14150056480342754
