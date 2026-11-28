@@ -100,7 +100,7 @@ class Pipeline:
         settings = {"dataset": self.cfg["dataset"], "split": split, "fold": fold,
                     "thumbnail_long_side": long_side, "temperature": temperature,
                     "class_weights": weights, "batch_size": self.cfg["tables"]["batch_size"],
-                    "residual": self.cues}
+                    "residual": self.cues, "map_targets": "unweighted_fraction"}
         fingerprint = {**settings, "ids": ids, "geometry": self.geometry,
                        "coarse": file_hash(checkpoint_dir(coarse_run, self.root) / "best.pt"),
                        "refiner": file_hash(checkpoint_dir(refiner_run, self.root) / "best.pt")}

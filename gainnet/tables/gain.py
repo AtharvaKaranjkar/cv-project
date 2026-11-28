@@ -64,8 +64,9 @@ def tile_targets(label, coarse_pred, refined_pred, weights, ignore_index: int = 
     refined_error = float(w[refined_wrong].sum() / denom)
     gain = coarse_error - refined_error
 
-    fixed = w * (coarse_wrong & ~refined_wrong)
-    broken = w * (~coarse_wrong & refined_wrong)
+    # unweighted pixel flags: cell fractions stay in [0, 1]; class weights enter g_t only
+    fixed = coarse_wrong & ~refined_wrong
+    broken = ~coarse_wrong & refined_wrong & valid
     ys = np.linspace(0, label.shape[0], cell_grid + 1).round().astype(int)
     xs = np.linspace(0, label.shape[1], cell_grid + 1).round().astype(int)
     fix_map = np.zeros((cell_grid, cell_grid), dtype=np.float32)

@@ -70,8 +70,8 @@ def make_synthetic(cfg: dict):
     fix = np.maximum(gain, 0) + churn
     brk = np.maximum(-gain, 0) + churn
     pattern = rng.dirichlet(np.ones(256), size=n).reshape(n, 16, 16) * 256
-    fix_map = (fix[:, None, None] * pattern).astype(np.float32)
-    break_map = (brk[:, None, None] * pattern).astype(np.float32)
+    fix_map = np.clip(fix[:, None, None] * pattern, 0, 1).astype(np.float32)
+    break_map = np.clip(brk[:, None, None] * pattern, 0, 1).astype(np.float32)
 
     entropy_map = np.clip(_field(rng, entropy), 0, 1)
     p_building = np.clip(_field(rng, building / pixels), 0, 1)

@@ -25,13 +25,20 @@ back. Gates and the test-run freeze still need confirmation.
 | Buildings | 4-connected; predicted components formed within the tile core |
 | Gate 1 gain oracle | Top-k by true gain like the other signals; the positive-gain-only version is also reported |
 
-## Open questions: the team must decide before selector training
+## Team decisions (2026-11-28)
 
-1. **Gain bins (3.7).** The plan names the bins strong damage ... strong help but also
-   says "quantiles of g_t". With about 10 percent damage, equal quintiles would put
-   neutral tiles in the damage bins. The code follows "quantiles" literally.
-2. **Dense map targets (3.5, 3.7).** Class-weighted cell fractions can exceed 1, which
-   binary cross-entropy cannot take. The code clips them to 1.
+Gate 1 confirmed as written (H(0.2) = 0.98, band 0.3 to 1.0; see `docs/gates.md`).
+No Gate rule or threshold was changed.
+
+Both decisions below were made after seeing val and training-pool gain statistics and
+before any selector was trained. No test data was used.
+
+| Plan | Deviation | Reason |
+|---|---|---|
+| 3.7: five bins as quantiles of g_t (strong damage ... strong help) | One damage bin (g < -0.001), one neutral bin (abs(g) <= 0.001), three help bins split at the terciles of positive gains (g > 0.001) on the training pool. Edges: 0.01662, 0.04448. Pool counts: 232, 1156, 2137, 2137, 2138 | Damage is about 3 percent of training tiles, so quantile bins would put helped tiles in the damage bins |
+| 3.5: dense maps store the class-weighted fraction of fixed and broken pixels | Unweighted fractions per cell, always in [0, 1]. Class weights stay in g_t only. Gain tables rebuilt; nothing is clipped any more | Weighted fractions can exceed 1, which binary cross-entropy cannot take |
+
+The old tables are kept in `gain_tables/inria_weighted_maps/` (not in git).
 
 ## Further choices
 

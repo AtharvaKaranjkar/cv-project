@@ -25,7 +25,7 @@ def test_encoder_shapes_and_size(classes, use_detail):
                 torch.rand(4, scalar_dim(classes)), torch.rand(4, 2, 16, 16), torch.rand(4, 8))
     assert out["embedding"].shape == (4, 128) and out["map_logits"].shape == (4, 2, 16, 16)
     assert torch.allclose(out["projection"].norm(dim=1), torch.ones(4))
-    loss = map_loss(out["map_logits"], torch.full((4, 16, 16), 1.4), torch.zeros(4, 16, 16))
+    loss = map_loss(out["map_logits"], torch.full((4, 16, 16), 0.7), torch.zeros(4, 16, 16))
     loss.backward()
     assert torch.isfinite(loss)
 
@@ -42,8 +42,11 @@ def test_contrastive_loss():
 
 
 def test_bins_and_stratified_batches():
-    gain = np.linspace(-1, 1, 1000)
-    assert np.bincount(gain_bins(gain, gain_bin_edges(gain))).tolist() == [200] * 5
+    gain = np.concatenate([np.full(7, -0.2), [-0.001, 0.0, 0.001],
+                           np.linspace(0.01, 1, 300)])
+    edges = gain_bin_edges(gain)
+    assert np.bincount(gain_bins(gain, edges)).tolist() == [7, 3, 100, 100, 100]
+    gain = np.linspace(0, 1, 1000)
     entropy = np.random.default_rng(0).random(1000)
     batch = next(entropy_stratified_batches(entropy, 50, 1, seed=1))
     deciles = np.searchsorted(np.quantile(entropy, np.arange(1, 10) / 10), entropy[batch])

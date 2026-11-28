@@ -5,6 +5,7 @@ import pytest
 from gainnet.data.tiling import tile_boxes
 from gainnet.sim.simulator import (gain_capture, iou_per_class, select_top_k, simulate,
                                    within_image_spearman)
+from gainnet.evaluation.oracles import iou_greedy
 from gainnet.tables.gain import boundary_mask, class_weights, confusion, tile_targets
 
 
@@ -54,7 +55,9 @@ def test_gain_matches_hand_computation():
     assert t["valid_pixels"] == 3
     assert t["gain"] == pytest.approx((0.5 + 1.5 - 0.5) / 3)
     assert t["help"] and not t["damage"]
-    assert t["fix_map"][0, 0] - t["break_map"][0, 0] == pytest.approx(t["gain"])
+    # unweighted pixel fractions: two of three valid pixels fixed, one broken
+    assert t["fix_map"][0, 0] == pytest.approx(2 / 3)
+    assert t["break_map"][0, 0] == pytest.approx(1 / 3)
 
 
 def test_class_weights():
@@ -90,3 +93,16 @@ def test_damage_costs_and_small_buildings():
                  costs={"coarse": 10, "signal": 1, "refine": 3})
     assert r["damage_rate"] == 0.5 and r["damaged_weighted_pixels"] == pytest.approx(20)
     assert r["small_building_recall"] == 0.75 and r["gflops_per_image"] == 17
+
+
+def test_iou_greedy_respects_budgets_and_skips_harmful_tiles():
+    def matrix(tp, fp, fn):
+        return [[100, fp], [fn, tp]]
+
+    # image a: one tile that helps a lot, one that hurts; image b: two small helps
+    coarse = np.array([matrix(0, 0, 50), matrix(10, 0, 0), matrix(0, 0, 10), matrix(0, 0, 10)])
+    refined = np.array([matrix(50, 0, 0), matrix(0, 0, 10), matrix(5, 0, 5), matrix(4, 0, 6)])
+    ids = ["a", "a", "b", "b"]
+    assert iou_greedy(ids, coarse, refined, 0.5, per_image=True).tolist() == [1, 0, 1, 0]
+    assert iou_greedy(ids, coarse, refined, 0.5, per_image=False).tolist() == [1, 0, 1, 0]
+    assert iou_greedy(ids, coarse, refined, 1.0, per_image=False).tolist() == [1, 0, 1, 1]

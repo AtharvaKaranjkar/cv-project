@@ -28,3 +28,12 @@ H(0.2) = 0.98 IoU points -> **Full plan, emphasis on C3, C4, E12 and transfer**
 Gain oracle minus error oracle at 0.2: 0.53
 (Gain oracle restricted to positive gains: 64.41)
 Waiting for confirmation.
+
+**Confirmed by the team on 2026-11-28, as written:** H(0.2) = 0.98, band 0.3 to 1.0,
+"Full plan, with the paper's emphasis on C3 (damage), C4 (budget adherence), E12 and
+transfer".
+
+E0 settings, checked on 2026-11-28: the `entropy_calibrated` column is the mean
+temperature-calibrated entropy (T = 1.597, pair A), and every row used a fixed per-image
+budget of round(rho x 100) tiles. Rerunning the entropy, error-oracle and gain-oracle
+columns through A1 gives identical values, so nothing was recomputed.

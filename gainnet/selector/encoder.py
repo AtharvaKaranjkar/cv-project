@@ -43,6 +43,6 @@ class TileEncoder(nn.Module):
 
 
 def map_loss(map_logits, fix_map, break_map):
-    """BCE against cell fractions. Weighted fractions can exceed 1, so they are clipped."""
-    target = torch.stack([fix_map, break_map], dim=1).clamp(0, 1)
+    """BCE against the unweighted fractions of fixed and broken pixels per cell."""
+    target = torch.stack([fix_map, break_map], dim=1)
     return F.binary_cross_entropy_with_logits(map_logits, target)

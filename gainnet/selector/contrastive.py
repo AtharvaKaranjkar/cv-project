@@ -2,14 +2,26 @@
 import numpy as np
 import torch
 
+from gainnet.tables.gain import EPSILON
 
-def gain_bin_edges(train_gain, n_bins: int = 5) -> np.ndarray:
-    """Quantile edges of g_t over the training pool (the plan's literal wording)."""
-    return np.quantile(np.asarray(train_gain, dtype=float), np.arange(1, n_bins) / n_bins)
+
+def gain_bin_edges(train_gain) -> np.ndarray:
+    """Terciles of the positive gains (g > epsilon) on the training pool.
+
+    Team decision of 2026-11-28, replacing five quantile bins (docs/deviations.md).
+    """
+    gain = np.asarray(train_gain, dtype=float)
+    positive = gain[gain > EPSILON]
+    if not len(positive):
+        raise ValueError("the training pool has no tile with positive gain")
+    return np.quantile(positive, [1 / 3, 2 / 3])
 
 
 def gain_bins(gain, edges) -> np.ndarray:
-    return np.searchsorted(edges, np.asarray(gain, dtype=float), side="right")
+    """0 damage (g < -eps), 1 neutral (|g| <= eps), 2-4 help split at `edges`."""
+    gain = np.asarray(gain, dtype=float)
+    helps = 2 + np.searchsorted(edges, gain, side="right")
+    return np.where(gain < -EPSILON, 0, np.where(gain > EPSILON, helps, 1))
 
 
 def contrastive_loss(projection, bins, entropy, temperature: float = 0.1,
