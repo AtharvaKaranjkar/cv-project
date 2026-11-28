@@ -11,3 +11,5 @@ Refine-all (context-free) building IoU on val: 74.05
 
 Rule gives thumbnail long side **1024**.
 Waiting for confirmation: set `inria.thumbnail_long_side` in `configs/datasets.yaml`.
+
+Confirmed by the team on 2026-11-28: thumbnail long side 1024.
