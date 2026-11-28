@@ -223,6 +223,17 @@ capture.
 | 2x dense baseline (E2) | B0 coarse model on fold 1 at 2048. Batch 8 at 2048 does not fit in 24 GB, so it trains on random 1024 x 1024 crops of the 2048 thumbnail; validation and inference use the whole thumbnail. 20,000 iterations |
 | Disk check for DeepGlobe tables | The queue was already running; checked by estimate (about 1 GB of tables, 19 GB free) rather than by a step inside the queue |
 
+## Allocation comparison and A7: fixed before computing (2026-11-28, team instruction)
+
+| Item | Definition |
+|---|---|
+| Matched comparison | Each method is run at targets 0.01 to 1.00 in steps of 0.01. Building IoU at realised rho 0.1, 0.2, 0.3 is linearly interpolated on its (realised rho, IoU) curve; with image orders, per order and then averaged. These numbers are used for all allocation comparisons (A1 to A7 and A2 on raw entropy) |
+| A7 (new, not in the plan) | Self-adjusting threshold on the chosen signal. tau starts at the A2 threshold tau0 (calibration tiles). Per image: refine tiles with signal > tau, at most k_max = ceil(0.6 x tiles), highest first. Then tau = tau0 + K x e, e = (tiles spent - target x tiles seen) / tiles seen, counted over all images so far |
+| K | One of {0.5, 1, 2} x the sd of the signal on the training pool; the multiplier with the highest CV IoU at matched rho, mean over 0.1, 0.2, 0.3. Choosing it on CV makes A7's CV number slightly optimistic |
+| Calibration on val / CV | As in E6: val is scored after calibrating on fold-2 tiles; CV is 3 folds of fold-2 images |
+| Leave-one-city-out budget | Pair A tables only (fold-2 and val images). Thresholds, isotonic estimate, running mean, image head and tau0 are calibrated on two cities; the third city's images are the stream, 5 random orders. Segmenters are not refitted, so this tests budget calibration under city shift only. K keeps its multiplier, with the sd taken from the two calibration cities. Reported: realised rho and |realised - target| over the whole stream, mean over 3 cities x 5 orders |
+| DeepGlobe | Same methods and matched comparison; no cities, so no leave-one-city-out. K chosen by its own CV. The proposed method is the one the Inria rule picks |
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |

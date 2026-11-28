@@ -104,3 +104,12 @@ encoder to apply it to: in-image ranking is a fixed, untrained signal. Gate 2's 
 (build C5 if the relative drop is at least 10 percent) is therefore not applied. A
 leave-one-city-out comparison is still run as a diagnostic, and the controller's budget
 adherence on test-unseen stays in the test run.
+
+## Rule for the proposed allocation method (fixed before A7 was computed, 2026-11-28)
+
+Written after the val / CV results of A1 to A6 had been seen, and before A7 existed.
+
+Among **A3, A4 and A7**, keep those whose leave-one-city-out mean |realised - target| is
+at most **0.02** at target 0.2. Of these, choose the one with the highest mean CV building
+IoU at matched realised rho = 0.2. If none qualifies, choose the one with the smallest
+deviation. **A2 stays a baseline in all cases.** The rule is applied on Inria.
