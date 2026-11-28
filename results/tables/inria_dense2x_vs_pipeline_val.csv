@@ -1,0 +1,7 @@
+model,val_building_iou,gflops_per_image
+2x dense B0 (one pass at 2048),68.52,376
+"pipeline, A2 threshold, same cost (rho 0.251)",65.90,376
+"pipeline, A4 (proposed), same cost",65.61,376
+"pipeline, A1 fixed, same cost",64.34,376
+"pipeline, oracle allocation A6 (entropy ranking), same cost",66.29,376
+"pipeline, gain oracle per image, same cost",65.34,376

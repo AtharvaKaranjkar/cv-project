@@ -104,3 +104,8 @@ seeds:
 - 0
 - 1
 - 2
+dense_baseline_2x:
+  run_id: inria_dense2x_coarse
+  thumbnail_long_side: 2048
+  path: checkpoints/inria_dense2x_coarse/best.pt
+  sha256: 73d6bd9897d07714e27c8654e5664ea6d1e133069ddc4f4384f04912ab8b8d9a

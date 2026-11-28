@@ -305,3 +305,5 @@ inria_prefreeze_e6,2026-11-29,prefreeze,inria,configs/selector.yaml,eeb02fd869c7
 inria_prefreeze_target,2026-11-29,prefreeze,inria,configs/selector.yaml,eeb02fd869c7207be945494a0cedb850758f47ef,"0,1,2",,2026-11-29T00:01:53,2026-11-29T00:01:59,complete,val / CV only
 inria_prefreeze_e12,2026-11-29,prefreeze,inria,configs/selector.yaml,eeb02fd869c7207be945494a0cedb850758f47ef,"0,1,2",,2026-11-29T00:01:59,2026-11-29T00:01:59,complete,val / CV only
 inria_val_dryrun,2026-11-29,dryrun,inria,results/final_configs/inria.yaml,eeb02fd869c7207be945494a0cedb850758f47ef-dirty,"0,1,2",,2026-11-29T00:04:21,2026-11-29T00:04:38,complete,
+inria_dense2x_coarse,2026-11-29,E2,inria,results/run_configs/inria_dense2x_coarse.yaml,f10b8130428ae7d30932f24207360fbebd005369,0,NVIDIA RTX 4500 Ada Generation,2026-11-28T23:43:52,2026-11-29T03:12:13,complete,
+inria_val_dryrun,2026-11-29,dryrun,inria,results/final_configs/inria.yaml,0d1c853470fee437c01b55787122f2abf1b3427f,"0,1,2",,2026-11-29T03:13:32,2026-11-29T03:13:56,complete,

@@ -6,6 +6,10 @@ DeepGlobe images.
 
 ## Verdict in plain words
 
+- **READ FIRST: on Inria val, a single dense pass at 2x beats the whole pipeline at equal
+  compute** (68.52 against 65.90 building IoU at 376 GFLOPs; section 5). The pipeline needs
+  about 1.5 times the compute to match it. Decide how the paper handles this before
+  confirming.
 - **Against A2 (fixed threshold) at matched budget: the proposed method does NOT beat it.**
   A4 minus A2 at 20% budget: Inria val -0.23, CV -0.03; DeepGlobe val -0.14, CV +0.13.
   No difference is significant after Holm.
@@ -15,8 +19,9 @@ DeepGlobe images.
   10 / 20 / 30%, significant after Holm. DeepGlobe val: +0.19 / +0.10 / +0.16, not significant.
 - Learned in-image ranking (GainNet C2 / C3, pairwise ranker) does not beat simple signals.
 
-Supportable claim: *about the same accuracy as a fixed threshold, with reliable budget
-control when the city changes.* Not supportable: "more accurate than a threshold".
+Supportable claim: *within coarse-select-refine, about the same accuracy as a fixed
+threshold, with reliable budget control when the city changes.* Not supportable: "more
+accurate than a threshold", or "more efficient than a dense model" (section 5).
 
 ## 1. Proposed method: A4, streaming controller with image head
 
@@ -47,7 +52,7 @@ Splits: Inria test-unseen (primary) and test-seen; DeepGlobe test.
   residual energy. **References:** random, error oracle, gain oracle, coarse only, refine all.
 - **Learned:** predicted error MLP, predicted gain MLP (3 seeds); Inria also the best
   learned GainNet variant, **(i) S1** (3 seeds, retrained; val scores identical to the round's).
-- **Dense baseline:** Inria B0 coarse at 2048 (fold 1).
+- **Dense baseline:** Inria B0 coarse at 2048 (fold 1), `inria_dense2x_coarse`.
 - **Ranking budgets:** 0.1, 0.2, 0.3, 0.5 per image; also at matched total GFLOPs (0.1-0.3).
 - **Allocation:** A1, A2, A2 on raw entropy, A3, **A4**, A5, A6, A7 at 0.1, 0.2, 0.3. Matched
   budget IoU, and realised budget at the nominal target (including controller budget
@@ -155,9 +160,32 @@ above raw entropy at 20% (Inria 0.9 building IoU points above q90).
 - A7's K was chosen on CV, so its CV number is slightly optimistic.
 - On test, thresholds are set on val; the val numbers above used fold-2 tiles instead.
 
-## 5. 2x dense baseline (val)
+## 5. 2x dense baseline (E2), Inria val
 
-PENDING: still training.
+SegFormer-B0 coarse model, fold 1, whole 2048 thumbnail at inference (trained on 1024 crops
+of it, 20,000 iterations). Costs are model GFLOPs per image.
+
+| model | val building IoU | GFLOPs |
+|---|---|---|
+| coarse only (1024) | 59.44 | 44 |
+| **2x dense** | **68.52** | **376** |
+| pipeline, A2 threshold, rho 0.251 | 65.90 | 376 |
+| pipeline, A4 (proposed), rho 0.251 | 65.61 | 376 |
+| pipeline, A1 fixed, rho 0.251 | 64.34 | 376 |
+| pipeline, A6 oracle allocation, rho 0.251 | 66.29 | 376 |
+| pipeline, gain oracle per image, rho 0.251 | 65.34 | 376 |
+| refine all (full resolution) | 72.71 | 1366 |
+
+Cost for the pipeline to reach 68.52: A2 546-552 GFLOPs (rho 0.385), A4 594 (rho 0.416),
+A1 744 (rho 0.530), A6 oracle allocation 520 (rho 0.360).
+
+- At the budgets in this study (rho up to about 0.35), **the pipeline is less accurate than
+  simply running the coarse architecture at twice the size**, even with oracle allocation.
+- The pipeline still reaches higher accuracy than the dense model at larger budgets (refine
+  all: 72.71).
+- Limits: one training run; 15 val images; the dense checkpoint was picked on val (the last
+  checkpoint, 68.34, gives the same conclusion); GFLOPs, not wall-clock time or memory; no
+  DeepGlobe counterpart was trained.
 
 ## 6. To confirm
 

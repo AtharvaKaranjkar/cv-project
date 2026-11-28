@@ -9,8 +9,8 @@ not been used.
   threshold at matched budget; it holds the budget far better under city shift.
 - DeepGlobe segmenters, gain tables and val / CV analysis done. Ranking signal: raw entropy.
 - Test script rehearsed on val: `scripts/test_run.py`, settings in `results/final_configs/`.
-- Running: Inria 2x dense baseline (`results/logs/dense2x.log`), val only. Resume with
-  `.venv\Scripts\python scripts\launch.py dense2x scripts\queue_dense_2x.py`
+- Inria 2x dense baseline done: val 68.52 at 376 GFLOPs, **above the pipeline at equal cost**
+  (65.90). See `FREEZE_SUMMARY.md` section 5. Nothing is running.
 
 ### Needs the team
 1. Confirm the freeze (`FREEZE_SUMMARY.md`, section 6) before the test run.
