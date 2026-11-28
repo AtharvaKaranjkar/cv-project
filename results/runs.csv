@@ -277,3 +277,8 @@ inria_e6_val,2026-11-28,E6,inria,configs/budget.yaml,1dc65061a56eccb6af1e1b94d9a
 inria_e12_val,2026-11-28,E12,inria,configs/selector.yaml,16a5a6d16b0e5a76e71421016be2562f84fd8bd0,"0,1,2",,2026-11-28T18:49:42,2026-11-28T18:49:42,complete,val
 inria_e6_val,2026-11-28,E6,inria,configs/budget.yaml,93ea9f399b9de38eeb68e8586dc32a86daee8313,"0,1,2",,2026-11-28T18:50:01,2026-11-28T18:50:02,complete,val; controller started from fold 2
 deepglobe_coarse_A,2026-11-28,segmenters,deepglobe,results/run_configs/deepglobe_coarse_A.yaml,7af34cdfe3b49166b55ae62e7bc939151149833e-dirty,0,NVIDIA RTX 4500 Ada Generation,2026-11-28T18:24:42,2026-11-28T19:40:06,complete,
+inria_prefreeze_signal,2026-11-28,prefreeze,inria,configs/selector.yaml,d8b0c48cb5a0d31ff0d16be0ab84b056fa09f651,"0,1,2",,2026-11-28T20:03:35,2026-11-28T20:03:35,complete,val / CV only
+inria_prefreeze_e6,2026-11-28,prefreeze,inria,configs/selector.yaml,d8b0c48cb5a0d31ff0d16be0ab84b056fa09f651,"0,1,2",,2026-11-28T20:03:36,2026-11-28T20:03:37,complete,val / CV only
+inria_prefreeze_target,2026-11-28,prefreeze,inria,configs/selector.yaml,d8b0c48cb5a0d31ff0d16be0ab84b056fa09f651,"0,1,2",,2026-11-28T20:03:37,2026-11-28T20:03:40,complete,val / CV only
+inria_prefreeze_e12,2026-11-28,prefreeze,inria,configs/selector.yaml,d8b0c48cb5a0d31ff0d16be0ab84b056fa09f651,"0,1,2",,2026-11-28T20:03:40,2026-11-28T20:03:41,complete,val / CV only
+inria_prefreeze_loco,2026-11-28,prefreeze,inria,configs/selector.yaml,d8b0c48cb5a0d31ff0d16be0ab84b056fa09f651,"0,1,2",,2026-11-28T20:03:41,2026-11-28T20:06:14,complete,val / CV only
