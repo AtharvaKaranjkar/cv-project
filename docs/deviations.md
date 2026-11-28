@@ -139,6 +139,28 @@ initialisation is unchanged. Unit tests of the training loop use the unscaled lo
 **Cross-validation capture** (not defined in the plan): 3 folds of whole training images,
 spread over cities. Val picks epoch and lambda; the held-out fold is scored once.
 
+## Result of the two variants (2026-11-28, val and training pool only)
+
+Mean over S1 to S5 and 3 seeds (`results/selector/v2_*.csv`):
+
+| Variant | Val capture | CV capture, fold-2 images |
+|---|---|---|
+| (i) model-agnostic, folds 1+2 | 0.807 | 0.641 |
+| (ii) raw features, fold 2 only | 0.792 | 0.689 |
+
+The two measures disagree, so under the rule above **the team decides; (i) was not
+adopted and the search was not run.**
+
+- Reference, raw entropy / margin capture: val 0.807 / 0.808, fold-2 images 0.753 / 0.757.
+  No variant is clearly above these.
+- C1 detail stream (S2 - S1): (i) val -0.002, CV +0.029; (ii) val +0.011, CV +0.010. The
+  CV seed sd of (i) is 0.12 to 0.17, so no contribution is shown.
+- Instability: the CV seed sd of (i) is 0.10 to 0.19. In the control (model-agnostic,
+  fold 2 only) 6 of 45 CV runs had under half of val tiles with U > 0 (some none), so the
+  collapse seen on synthetic data also occurs on real tables. Its val capture for S2 to
+  S5 (about 0.61, sd 0.35) points to failed seeds. The cause is not diagnosed.
+- Section 11 step 1: S0 val capture 0.803, predicted gain MLP 0.815. Still not passed.
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |

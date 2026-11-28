@@ -20,9 +20,12 @@
 - New gain bins and unweighted dense maps in place; gain tables rebuilt (only the two map
   arrays changed). Diagnostics are in `docs/gates.md`. See `docs/deviations.md`.
 - Selector training and baselines are written (60 tests passing) and run on val.
-- **Stopped for a team decision:** Section 11 step 1 does not pass (see
-  `docs/deviations.md`, "Findings that need a decision"). The hyperparameter search has
-  not been run.
+- Option 1 applied (size terms / var(g)). Feature variants run: val and CV disagree, so
+  **the team decides which design to keep.** Search not run. Selector training is
+  unstable across seeds (see `docs/deviations.md`).
+- DeepGlobe downloaded and unpacked (`data/deepglobe`, 803 pairs); `splits/deepglobe.json`
+  committed. Mask check and training stages for it are not written. `kaggle.json` is still
+  in Downloads: remove it when done.
 
 ### Final segmenters and Gate 1 (finished 2026-11-28 16:15)
 - Four models and the val / fold1 / fold2 gain tables are built. Hashes in

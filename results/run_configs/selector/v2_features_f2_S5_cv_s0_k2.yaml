@@ -1,0 +1,13 @@
+model: selector
+kind: full
+learning_rate: 0.001
+alpha_map: 0.5
+alpha_contrast: 0.5
+temperature: 0.1
+gamma: 2.0
+use_features: true
+train_splits:
+- fold2
+magnitude_loss: huber terms / var(g_t)
+seed: 0
+cv_fold: 2

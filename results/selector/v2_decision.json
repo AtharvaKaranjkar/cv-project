@@ -1,0 +1,14 @@
+{
+ "agnostic": {
+  "val_capture": 0.806930217567745,
+  "cv_capture_fold2": 0.6407737071636495,
+  "cv_capture_all": 0.6037226018382976
+ },
+ "features_fold2": {
+  "val_capture": 0.791788860192146,
+  "cv_capture_fold2": 0.6886147321574079,
+  "cv_capture_all": 0.6886147321574079
+ },
+ "adopt_agnostic": false,
+ "measures_disagree": true
+}
