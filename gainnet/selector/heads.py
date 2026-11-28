@@ -35,13 +35,17 @@ def damage_pos_weight(gain: torch.Tensor) -> float:
     return 1.0 / rate if rate > 0 else 1.0
 
 
-def utility_loss(out: dict, gain: torch.Tensor, pos_weight: float, huber_delta: float = 0.05):
+def utility_loss(out: dict, gain: torch.Tensor, pos_weight: float, huber_delta: float = 0.05,
+                 magnitude_weight: float = 1.0):
+    """magnitude_weight scales the two Huber (size) terms; training uses 1 / var(g_t)."""
     helps, damages = gain > EPSILON, gain < -EPSILON
     loss = F.binary_cross_entropy_with_logits(out["help_logit"], helps.float())
     loss = loss + F.binary_cross_entropy_with_logits(
         out["damage_logit"], damages.float(), pos_weight=gain.new_tensor(pos_weight))
     if helps.any():
-        loss = loss + F.huber_loss(out["mu_plus"][helps], gain[helps], delta=huber_delta)
+        loss = loss + magnitude_weight * F.huber_loss(out["mu_plus"][helps], gain[helps],
+                                                      delta=huber_delta)
     if damages.any():
-        loss = loss + F.huber_loss(out["mu_minus"][damages], -gain[damages], delta=huber_delta)
+        loss = loss + magnitude_weight * F.huber_loss(out["mu_minus"][damages], -gain[damages],
+                                                      delta=huber_delta)
     return loss

@@ -3,7 +3,9 @@ import numpy as np
 import pytest
 import torch
 
-from gainnet.selector.train import SelectorData, load_splits, train_predictor, train_selector
+from gainnet.selector.heads import utility_loss
+from gainnet.selector.train import (Selector, SelectorData, image_folds, load_splits, subset,
+                                    train_predictor, train_selector)
 from gainnet.tables.synthetic import make_synthetic
 from gainnet.utils import ROOT, load_config
 
@@ -14,7 +16,7 @@ def setup():
     train = make_synthetic({**synthetic, "n_images": 8})
     val = make_synthetic({**synthetic, "n_images": 4, "seed": 1})
     cfg = load_config(ROOT / "configs" / "selector.yaml")
-    cfg["training"].update(batch_size=100, max_epochs=4, patience=4)
+    cfg["training"].update(batch_size=100, max_epochs=40, patience=40)    # size heads need ~300 steps
     return SelectorData(train, val, "cpu"), cfg
 
 
@@ -54,3 +56,32 @@ def test_predictor_baselines(setup, target):
 def test_training_refuses_test_splits():
     with pytest.raises(PermissionError):
         load_splits("anywhere", "inria", ["test-seen"])
+
+
+def test_model_agnostic_selector_ignores_decoder_features(setup):
+    data, _ = setup
+    torch.manual_seed(0)
+    model = Selector("full", data.n_classes, use_features=False).eval()
+    inputs = {k: v[:8] for k, v in data.val.items()}
+    changed = {**inputs, "features": torch.randn_like(inputs["features"])}
+    with torch.no_grad():
+        a, b = model(inputs)["embedding"], model(changed)["embedding"]
+    assert torch.equal(a, b)
+
+
+def test_cross_validation_folds_keep_images_together():
+    synthetic = load_config(ROOT / "configs" / "synthetic.yaml")
+    scalars, arrays = make_synthetic({**synthetic, "n_images": 7})
+    folds = image_folds(scalars, 3)
+    per_image = scalars.assign(f=folds).groupby("image_id")["f"].nunique()
+    assert (per_image == 1).all() and sorted(set(folds)) == [0, 1, 2]
+    kept, kept_arrays = subset((scalars, arrays), folds != 0)
+    assert len(kept) == len(kept_arrays["fix_map"]) == int((folds != 0).sum())
+
+
+def test_magnitude_weight_scales_only_the_size_terms():
+    torch.manual_seed(0)
+    out = {k: torch.rand(20) for k in ("help_logit", "mu_plus", "damage_logit", "mu_minus")}
+    gain = torch.linspace(-0.1, 0.1, 20)
+    values = [utility_loss(out, gain, 2.0, magnitude_weight=w) for w in (0.0, 1.0, 11.0)]
+    assert values[2] - values[0] == pytest.approx(11 * float(values[1] - values[0]), rel=1e-4)

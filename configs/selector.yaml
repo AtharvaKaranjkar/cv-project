@@ -10,6 +10,7 @@ selection_budgets: [0.1, 0.2, 0.3]     # criterion: mean oracle-gain capture on 
 risk_values: [1.0, 1.5, 2.0, 3.0]      # lambda in Eq. 3
 seeds: [0, 1, 2]
 random_draws: 100
+cv_folds: 3                 # (choice) image-grouped, on the training tables
 
 training:
   batch_size: 200            # (choice) multiple of 10 for entropy-stratified batches

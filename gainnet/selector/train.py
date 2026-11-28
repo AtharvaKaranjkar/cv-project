@@ -35,6 +35,19 @@ def load_splits(directory, dataset, splits):
     return scalars, arrays
 
 
+def image_folds(scalars, k: int) -> np.ndarray:
+    """Cross-validation fold of every tile: whole images, spread evenly over cities."""
+    images = scalars[["image_id", "city"]].drop_duplicates()
+    order = images.sort_values(["city", "image_id"], kind="stable")["image_id"].to_numpy()
+    fold = {image_id: number % k for number, image_id in enumerate(order)}
+    return scalars["image_id"].map(fold).to_numpy()
+
+
+def subset(table, mask):
+    scalars, arrays = table
+    return (scalars[mask].reset_index(drop=True), {n: a[mask] for n, a in arrays.items()})
+
+
 class SelectorData:
     """Training-pool and val tensors, normalised with training-pool statistics."""
 
@@ -43,8 +56,8 @@ class SelectorData:
         self.device = device
         self.n_classes = train_a["class_histogram"].shape[1]
         self.stats = detail_statistics(train_a, train_s)
-        self.train = self._tensors(train_s, train_a)
-        self.val = self._tensors(val_s, val_a)
+        self.train = self.tensors(train_s, train_a)
+        self.val = self.tensors(val_s, val_a)
         self.val_table = val_table
         self.gain = torch.from_numpy(train_s["gain"].to_numpy(np.float32)).to(device)
         self.coarse_error = torch.from_numpy(
@@ -55,9 +68,11 @@ class SelectorData:
         self.bin_edges = gain_bin_edges(train_s["gain"])
         self.bins = torch.from_numpy(gain_bins(train_s["gain"], self.bin_edges)).to(device)
         self.pos_weight = damage_pos_weight(self.gain)
+        self.magnitude_weight = 1.0 / float(self.gain.var())     # team decision 2026-11-28
         self.evaluator = Evaluator(val_s, val_a)
 
-    def _tensors(self, scalars, arrays):
+    def tensors(self, scalars, arrays):
+        """Selector inputs of any table, normalised like the training pool."""
         return {k: v.to(self.device) for k, v in prepare(scalars, arrays, self.stats).items()}
 
 
@@ -67,7 +82,7 @@ class Selector(nn.Module):
     kind: "scalar" (statistics only), "semantic" (C2 without detail), "full" (with C1).
     """
 
-    def __init__(self, kind: str, n_classes: int):
+    def __init__(self, kind: str, n_classes: int, use_features: bool = True):
         super().__init__()
         if kind not in ENCODERS:
             raise ValueError(f"unknown selector kind {kind!r}")
@@ -76,7 +91,8 @@ class Selector(nn.Module):
             self.encoder = nn.Sequential(nn.Linear(scalar_dim(n_classes), 128),
                                          nn.ReLU(inplace=True), nn.Linear(128, 128))
         else:
-            self.encoder = TileEncoder(n_classes, use_detail=kind == "full")
+            self.encoder = TileEncoder(n_classes, use_detail=kind == "full",
+                                       use_features=use_features)
         self.heads = UtilityHeads()
 
     def forward(self, inputs: dict):
@@ -137,7 +153,7 @@ def _fit(model, data, params, cfg, seed, step_loss, score_val):
 def train_selector(data, kind: str, params: dict, cfg: dict, seed: int):
     """Returns (model, info, val utility scores). lambda is chosen on val each epoch."""
     set_seed(seed)
-    model = Selector(kind, data.n_classes).to(data.device)
+    model = Selector(kind, data.n_classes, params.get("use_features", True)).to(data.device)
     use_map = kind != "scalar" and params.get("alpha_map", 0) > 0
     use_contrast = kind != "scalar" and params.get("alpha_contrast", 0) > 0
     entropy = torch.from_numpy(data.entropy).to(data.device)
@@ -146,7 +162,7 @@ def train_selector(data, kind: str, params: dict, cfg: dict, seed: int):
     def step_loss(index):
         out = model({k: v[index] for k, v in data.train.items()})
         loss = utility_loss(out["heads"], data.gain[index], data.pos_weight,
-                            training["huber_delta"])
+                            training["huber_delta"], data.magnitude_weight)
         if use_map:
             loss = loss + params["alpha_map"] * map_loss(out["map_logits"], data.fix[index],
                                                          data.broken[index])

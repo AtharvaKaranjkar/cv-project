@@ -108,8 +108,34 @@ Mean oracle-gain capture over rho 0.1, 0.2, 0.3 (`results/selector/`):
   of g_t raised capture in a diagnostic (scalar 0.786 to 0.808, semantic 0.733 to 0.773,
   lambda 0 or 1, best of four fixed epochs). This changes nothing yet.
 
+## Team decisions on the selector (2026-11-28, from val results only)
+
+| Plan | Deviation | Reason |
+|---|---|---|
+| 3.8: L_util is the plain sum of two BCE and two Huber terms | The two Huber (size) terms are divided by the variance of g_t on the training pool | They were 30 to 800 times smaller than the BCE terms, so gain size was hardly learned |
+
+**Feature alignment (problem found by the team).** Fold-1 tables come from segmenter
+pair B and fold-2 tables from pair A (3.4). Their raw 4 x 4 x 256 decoder features are
+not in a shared space, so one selector must not be trained on both. Two variants of
+S1 to S5 are run:
+
+- (i) model-agnostic inputs: no decoder features; coarse probabilities, entropy, scalar
+  statistics, C1 maps and histogram, dense gain-map head; trained on folds 1 and 2.
+- (ii) diagnostic: decoder features kept, trained on fold 2 (pair A) only.
+- Added control, not part of the rule: model-agnostic inputs on fold 2 only, to separate
+  the effect of the features from the effect of half as much data.
+
+**Rule, written before the runs.** (i) counts as "at least as good" as (ii) if its mean
+over S1 to S5 and 3 seeds is not lower on both val capture and cross-validation capture
+on fold-2 images. If the two disagree, the team decides. If (i) is adopted, the
+hyperparameter search runs on it.
+
+**Cross-validation capture** (not defined in the plan): 3 folds of whole training images,
+spread over cities. Val picks epoch and lambda; the held-out fold is scored once.
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |
 |---|---|---|---|
 | 2026-11-27 | Pilot simulator test (0.0315 IoU points, limit 0.01) | Validation left models in training mode, so the reference refine-all result used a coarse model in the wrong mode | Gain tables and saved checkpoints were not affected. After the fix the difference was 0.0018 points |
+| 2026-11-28 | Team review | The selector was trained on raw decoder features of two different segmenter pairs | Val build-up S1 to S5 of the first run is invalid; no test data involved |
