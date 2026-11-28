@@ -1,0 +1,34 @@
+# Selector and learned-baseline training (PLAN.md Sections 3.7, 3.8, 10, 11).
+# Values the plan does not give are marked (choice) and listed in docs/deviations.md.
+table_dir: gain_tables/inria
+dataset: inria
+train_splits: [fold1, fold2]
+val_split: val
+
+budgets: [0.1, 0.2, 0.3, 0.5]          # reported
+selection_budgets: [0.1, 0.2, 0.3]     # criterion: mean oracle-gain capture on val
+risk_values: [1.0, 1.5, 2.0, 3.0]      # lambda in Eq. 3
+seeds: [0, 1, 2]
+random_draws: 100
+
+training:
+  batch_size: 200            # (choice) multiple of 10 for entropy-stratified batches
+  max_epochs: 100
+  patience: 15               # (choice) epochs without a better criterion
+  weight_decay: 0.0001       # (choice)
+  huber_delta: 0.05
+
+# settings used for the step-by-step build-up before the search
+default:
+  learning_rate: 0.001
+  alpha_map: 0.5
+  alpha_contrast: 0.5
+  temperature: 0.1
+  gamma: 2.0
+
+search:
+  learning_rate: [0.001, 0.0003]
+  alpha_map: [0.0, 0.5, 1.0]
+  alpha_contrast: [0.0, 0.1, 0.5, 1.0]
+  temperature: [0.1, 0.2]
+  gamma: [1.0, 2.0, 4.0]

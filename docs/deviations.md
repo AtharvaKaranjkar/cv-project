@@ -73,6 +73,21 @@ The old tables are kept in `gain_tables/inria_weighted_maps/` (not in git).
 A1 and A2 are applied to U_t here. Baseline signals in E1 that are not utilities
 (entropy and so on) use `select_top_k` without the positivity rule.
 
+## Selector training choices (2026-11-28, team to confirm)
+
+| Area | Choice |
+|---|---|
+| Batch | 200 tiles, entropy-stratified, used for every learned model so ablations differ only in inputs and losses |
+| Optimiser | AdamW, weight decay 1e-4 |
+| Early stopping | Patience 15 epochs on mean val oracle-gain capture; lambda is chosen on val at each epoch |
+| Scalar statistics | Standardised with training-pool mean and sd (selectors and MLP baselines) |
+| Coarse features | Used as stored, not standardised |
+| Predicted gain MLP | Treated as a utility (values <= 0 are never refined); predicted error MLP and hand-crafted signals are not |
+| MLP baselines | Same selection criterion, seeds and learning rates as the selector; Huber delta 0.05 |
+| Step S0 | C3 heads on a 2-layer network over the scalar statistics |
+| Val reporting | Early stopping and settings are chosen on val, so val numbers of learned methods are optimistic. Only test numbers are final |
+| Not yet built | Rank-N-Contrast variant (on the plan's cut list) |
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |
