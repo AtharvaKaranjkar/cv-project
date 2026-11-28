@@ -180,7 +180,8 @@ def evaluate_design(name, label, kind, params, splits, cfg, device, keep=True):
                     "cv_capture_all": on_pool.capture(held, cfg["selection_budgets"], True),
                     "cv_capture_fold2": on_fold2.capture(held[fold2], cfg["selection_budgets"],
                                                          True),
-                    "risk": record["risk"], "epoch": record["epoch"]})
+                    "risk": record["risk"], "epoch": record["epoch"],
+                    "share_positive": record["share_positive"]})
         rows += [{"method": label, "seed": seed, **row} for row in record["rows"]]
     return out, rows
 
@@ -275,7 +276,7 @@ def search(data, cfg):
     results = []
     for number, point in enumerate(points):
         params = {**point, "use_features": False}
-        captures, risks = [], []
+        captures, risks, shares = [], [], []
         for seed in cfg["seeds"]:
             config = {"model": "selector", "kind": "full", **params,
                       "magnitude_loss": "huber terms / var(g_t)", "seed": seed}
@@ -284,8 +285,9 @@ def search(data, cfg):
                          data, cfg, True, False)
             captures.append(record["capture"])
             risks.append(record["risk"])
+            shares.append(record["share_positive"])
         results.append({"point": number, **point, "capture_mean": np.mean(captures),
-                        "capture_sd": np.std(captures), "risks": "/".join(map(str, risks))})
+                        "capture_sd": np.std(captures), "min_share_positive": min(shares), "risks": "/".join(map(str, risks))})
         say(f"search {number + 1}/{len(points)}: capture {np.mean(captures):.3f}")
         write_csv(pd.DataFrame(results), OUT / "v2_search_val.csv")
     best = max(results, key=lambda r: r["capture_mean"])

@@ -183,7 +183,11 @@ def train_selector(data, kind: str, params: dict, cfg: dict, seed: int):
         return capture, {"risk": risk}
 
     info = _fit(model, data, params, training, seed, step_loss, score_val)
-    scores = utility(predict_heads(model, data.val), info["risk"]).cpu().numpy().astype(float)
+    heads = predict_heads(model, data.val)
+    scores = utility(heads, info["risk"]).cpu().numpy().astype(float)
+    # a run whose size outputs collapsed to zero refines (almost) nothing: record it
+    info["mu_plus_mean"] = float(heads["mu_plus"].mean())
+    info["share_positive"] = float((scores > 0).mean())
     return model, info, scores
 
 

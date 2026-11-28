@@ -130,6 +130,12 @@ over S1 to S5 and 3 seeds is not lower on both val capture and cross-validation 
 on fold-2 images. If the two disagree, the team decides. If (i) is adopted, the
 hyperparameter search runs on it.
 
+**Collapse risk with the rescaled loss.** The size heads start at softplus(0) = 0.69,
+about 20 times the gain scale. On synthetic data the network selectors then push both
+size outputs to zero and refine nothing. Not seen in short probes on the real tables.
+Every run records the share of val tiles with U > 0. The loss is as approved; the head
+initialisation is unchanged. Unit tests of the training loop use the unscaled loss.
+
 **Cross-validation capture** (not defined in the plan): 3 folds of whole training images,
 spread over cities. Val picks epoch and lambda; the held-out fold is scored once.
 

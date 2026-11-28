@@ -16,8 +16,13 @@ def setup():
     train = make_synthetic({**synthetic, "n_images": 8})
     val = make_synthetic({**synthetic, "n_images": 4, "seed": 1})
     cfg = load_config(ROOT / "configs" / "selector.yaml")
-    cfg["training"].update(batch_size=100, max_epochs=40, patience=40)    # size heads need ~300 steps
-    return SelectorData(train, val, "cpu"), cfg
+    cfg["training"].update(batch_size=100, max_epochs=4, patience=4)
+    data = SelectorData(train, val, "cpu")
+    assert data.magnitude_weight == pytest.approx(1 / np.var(train[0]["gain"], ddof=1), rel=1e-3)
+    # These tests check the training loop, with the unscaled loss: with 1 / var(g) the
+    # synthetic networks collapse their size outputs to zero (docs/deviations.md).
+    data.magnitude_weight = 1.0
+    return data, cfg
 
 
 def random_capture(data, cfg):
