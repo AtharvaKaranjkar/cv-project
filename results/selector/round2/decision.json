@@ -1,0 +1,13 @@
+{
+ "reference_raw_entropy": {
+  "cv_capture_fold2": 0.7529775120828779,
+  "val_capture": 0.8070805832705711
+ },
+ "margin": 0.02,
+ "passing": [],
+ "best_passing": null,
+ "best_design": [
+  "(i)",
+  "S1"
+ ]
+}

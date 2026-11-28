@@ -1,0 +1,7 @@
+model: ranker
+residual: false
+train_splits:
+- fold1
+- fold2
+seed: 0
+cv_folds: 3

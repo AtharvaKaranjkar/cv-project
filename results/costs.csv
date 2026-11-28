@@ -1,0 +1,11 @@
+dataset,component,input,per,gflops,tiles_per_image,uncounted_ops
+inria,coarse pass,1024,image,43.977015296,100,aten::add;aten::div;aten::gelu;aten::mul;aten::softmax;aten::sub
+inria,second coarse pass at 2x (cross-scale),2048,image,375.624040448,100,aten::add;aten::div;aten::gelu;aten::mul;aten::softmax;aten::sub
+inria,"refiner, one tile",640,tile,13.2171776,100,aten::add;aten::div;aten::gelu;aten::mul;aten::softmax;aten::sub
+inria,residual cue (analytic),5000,image,6.5,100,
+inria,RUE-style high-frequency term (analytic),5000,image,0.3,100,
+deepglobe,coarse pass,612,image,12.046922848,81,aten::add;aten::div;aten::gelu;aten::mul;aten::softmax;aten::sub
+deepglobe,second coarse pass at 2x (cross-scale),1224,image,73.115931584,81,aten::add;aten::div;aten::gelu;aten::mul;aten::softmax;aten::sub
+deepglobe,"refiner, one tile",384,tile,4.18295808,81,aten::add;aten::div;aten::gelu;aten::mul;aten::softmax;aten::sub
+deepglobe,residual cue (analytic),2448,image,1.55810304,81,
+deepglobe,RUE-style high-frequency term (analytic),2448,image,0.071912448,81,
