@@ -9,3 +9,5 @@ inria_coarse_A,2026-11-28,segmenters,inria,results/run_configs/inria_coarse_A.ya
 inria_refiner_A,2026-11-28,segmenters,inria,results/run_configs/inria_refiner_A.yaml,dd45ad24cabed7fe2f4e843a95aaa021c3a991b7,0,NVIDIA RTX 4500 Ada Generation,2026-11-28T08:11:49,2026-11-28T10:43:20,complete,
 inria_coarse_B,2026-11-28,segmenters,inria,results/run_configs/inria_coarse_B.yaml,dd45ad24cabed7fe2f4e843a95aaa021c3a991b7,0,NVIDIA RTX 4500 Ada Generation,2026-11-28T10:43:34,2026-11-28T13:43:17,complete,
 inria_refiner_B,2026-11-28,segmenters,inria,results/run_configs/inria_refiner_B.yaml,dd45ad24cabed7fe2f4e843a95aaa021c3a991b7,0,NVIDIA RTX 4500 Ada Generation,2026-11-28T13:43:30,2026-11-28T16:08:33,complete,
+inria_tables_unweighted_maps,2026-11-28,tables,inria,configs/pipeline_inria.yaml,d8a5ca8f0efbdbe2b9149c40800b23bbe52baee7,0,,2026-11-28T16:44:18,2026-11-28T16:50:48,complete,dense map targets changed to unweighted fractions
+inria_gate1_diagnostics,2026-11-28,gate1,inria,scripts/gate1_diagnostics.py,d8a5ca8f0efbdbe2b9149c40800b23bbe52baee7,0,,2026-11-28T16:50:56,2026-11-28T16:50:57,complete,"val only; diagnostics, no effect on Gate 1"

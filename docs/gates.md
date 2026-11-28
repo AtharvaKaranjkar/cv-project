@@ -37,3 +37,33 @@ E0 settings, checked on 2026-11-28: the `entropy_calibrated` column is the mean
 temperature-calibrated entropy (T = 1.597, pair A), and every row used a fixed per-image
 budget of round(rho x 100) tiles. Rerunning the entropy, error-oracle and gain-oracle
 columns through A1 gives identical values, so nothing was recomputed.
+
+## Gate 1 diagnostics (2026-11-28T16:50)
+
+**Diagnostics only. They do not change Gate 1.** Val split, building IoU.
+
+| selection | 10% | 20% | 50% |
+|---|---|---|---|
+| gain oracle, A1 per image | 62.35 | 64.41 | 69.10 |
+| IoU-greedy oracle, per image | 62.36 | 64.45 | 69.14 |
+| IoU-greedy oracle, global | 63.19 | 65.90 | 71.44 |
+| entropy, A1 per image | 61.55 | 63.43 | 68.09 |
+| entropy, A5 global top-K | 62.23 | 64.68 | 70.62 |
+| entropy, A6 oracle allocation | 62.52 | 65.12 | 70.92 |
+| gain oracle, A5 global top-K | 63.14 | 65.85 | 71.40 |
+| gain oracle, A6 oracle allocation | 63.14 | 65.85 | 71.40 |
+
+Selections that used less than the budget: gain oracle, A1 per image at 50% used 44.4%; IoU-greedy oracle, per image at 50% used 44.4%.
+A1, A5 and A6 skip utilities <= 0. A6 maximises the sum of g_t, not IoU.
+The IoU-greedy oracle is a greedy search, not a proven optimum.
+
+### Finding: refinement rarely damages a tile
+
+Damage is g < -0.001 (the plan's threshold). The last column counts any g < 0.
+
+| split | tiles | damage | neutral | help | any g < 0 |
+|---|---|---|---|---|---|
+| val | 1500 | 1.13% (17) | 27.53% | 71.33% | 1.73% |
+| fold1 | 3900 | 3.67% (143) | 14.62% | 81.72% | 5.21% |
+| fold2 | 3900 | 2.28% (89) | 15.03% | 82.69% | 3.46% |
+| training pool | 7800 | 2.97% (232) | 14.82% | 82.21% | 4.33% |

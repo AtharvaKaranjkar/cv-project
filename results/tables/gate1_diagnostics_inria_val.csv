@@ -1,0 +1,25 @@
+rho,method,building_iou,rho_realised
+0.1,"gain oracle, A1 per image",62.34532079098276,0.1
+0.1,"IoU-greedy oracle, per image",62.363908334604744,0.1
+0.1,"IoU-greedy oracle, global",63.18558558064018,0.1
+0.1,"entropy, A1 per image",61.551550008660904,0.1
+0.1,"entropy, A5 global top-K",62.23255202638457,0.1
+0.1,"entropy, A6 oracle allocation",62.521200688193915,0.1
+0.1,"gain oracle, A5 global top-K",63.14336463244561,0.1
+0.1,"gain oracle, A6 oracle allocation",63.14336463244561,0.1
+0.2,"gain oracle, A1 per image",64.41280354827342,0.2
+0.2,"IoU-greedy oracle, per image",64.45449869431552,0.2
+0.2,"IoU-greedy oracle, global",65.89788084514502,0.2
+0.2,"entropy, A1 per image",63.43493827661708,0.2
+0.2,"entropy, A5 global top-K",64.68240913180983,0.2
+0.2,"entropy, A6 oracle allocation",65.12140241878875,0.2
+0.2,"gain oracle, A5 global top-K",65.84700402123897,0.2
+0.2,"gain oracle, A6 oracle allocation",65.84700402123897,0.2
+0.5,"gain oracle, A1 per image",69.10249616937246,0.444
+0.5,"IoU-greedy oracle, per image",69.13855072058604,0.444
+0.5,"IoU-greedy oracle, global",71.43703696113812,0.5
+0.5,"entropy, A1 per image",68.08593241246061,0.5
+0.5,"entropy, A5 global top-K",70.62355680906556,0.5
+0.5,"entropy, A6 oracle allocation",70.91712285264056,0.5
+0.5,"gain oracle, A5 global top-K",71.40209113985253,0.5
+0.5,"gain oracle, A6 oracle allocation",71.40209113985253,0.5

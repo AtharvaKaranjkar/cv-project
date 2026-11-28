@@ -16,7 +16,12 @@
 - G(640) = 25.39, G(1024) = 15.15, G(1280) = 11.65 points; thumbnail long side **1024**.
 - The 2048 cross-scale pass fits in GPU memory (3.2 GiB peak for one image's table).
 
-### Final segmenters and Gate 1 (finished 2026-11-28 16:15, awaiting team confirmation)
+### Gate 1 confirmed (2026-11-28)
+- New gain bins and unweighted dense maps in place; gain tables rebuilt (only the two map
+  arrays changed). Diagnostics are in `docs/gates.md`. See `docs/deviations.md`.
+- Next: write selector training and baselines.
+
+### Final segmenters and Gate 1 (finished 2026-11-28 16:15)
 - Four models and the val / fold1 / fold2 gain tables are built. Hashes in
   `results/tables/inria_segmenters.json`. Back up `checkpoints/`: no copy exists yet.
 - H(0.2) = 0.98 IoU points: "Full plan, emphasis on C3, C4, E12 and transfer".
