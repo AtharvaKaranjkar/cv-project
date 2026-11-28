@@ -287,3 +287,6 @@ inria_prefreeze_locobudget,2026-11-28,prefreeze,inria,configs/selector.yaml,a4b8
 inria_prefreeze_rule,2026-11-28,prefreeze,inria,configs/selector.yaml,a4b8a36d05221f1a2cd2e8db85c51f70b38c0f38,"0,1,2",,2026-11-28T20:36:06,2026-11-28T20:36:06,complete,val / CV only
 inria_prefreeze_e6,2026-11-28,prefreeze,inria,configs/selector.yaml,a4b8a36d05221f1a2cd2e8db85c51f70b38c0f38,"0,1,2",,2026-11-28T20:36:19,2026-11-28T20:36:22,complete,val / CV only
 inria_prefreeze_target,2026-11-28,prefreeze,inria,configs/selector.yaml,a4b8a36d05221f1a2cd2e8db85c51f70b38c0f38,"0,1,2",,2026-11-28T20:36:22,2026-11-28T20:36:27,complete,val / CV only
+deepglobe_coarse_B,2026-11-28,segmenters,deepglobe,results/run_configs/deepglobe_coarse_B.yaml,286ff9341af72f7d86e8c400a32007e9fd6600dc,0,NVIDIA RTX 4500 Ada Generation,2026-11-28T19:41:21,2026-11-28T20:51:14,complete,
+deepglobe_refiner_A,2026-11-28,segmenters,deepglobe,results/run_configs/deepglobe_refiner_A.yaml,f10b8130428ae7d30932f24207360fbebd005369,0,NVIDIA RTX 4500 Ada Generation,2026-11-28T20:52:20,2026-11-28T22:04:41,complete,
+deepglobe_refiner_B,2026-11-28,segmenters,deepglobe,results/run_configs/deepglobe_refiner_B.yaml,f10b8130428ae7d30932f24207360fbebd005369,0,NVIDIA RTX 4500 Ada Generation,2026-11-28T22:05:53,2026-11-28T23:17:01,complete,
