@@ -274,3 +274,5 @@ r2_rank1_s1,2026-11-28,round2,inria,results/run_configs/selector/r2_rank1_s1.yam
 r2_rank1_s2,2026-11-28,round2,inria,results/run_configs/selector/r2_rank1_s2.yaml,a466380b751fa73b2989c863d27a40c4a20f0378-dirty,2,NVIDIA RTX 4500 Ada Generation,2026-11-28T18:46:46,2026-11-28T18:46:50,complete,
 inria_freeze_signal,2026-11-28,round2,inria,configs/selector.yaml,e4bccd2cce89183e3b36f5ef8965edbe424a1fe6,0,,2026-11-28T18:48:51,2026-11-28T18:48:52,complete,
 inria_e6_val,2026-11-28,E6,inria,configs/budget.yaml,1dc65061a56eccb6af1e1b94d9a5401a94a1059b,"0,1,2",,2026-11-28T18:49:11,2026-11-28T18:49:12,complete,val; controller started from fold 2
+inria_e12_val,2026-11-28,E12,inria,configs/selector.yaml,16a5a6d16b0e5a76e71421016be2562f84fd8bd0,"0,1,2",,2026-11-28T18:49:42,2026-11-28T18:49:42,complete,val
+inria_e6_val,2026-11-28,E6,inria,configs/budget.yaml,93ea9f399b9de38eeb68e8586dc32a86daee8313,"0,1,2",,2026-11-28T18:50:01,2026-11-28T18:50:02,complete,val; controller started from fold 2
