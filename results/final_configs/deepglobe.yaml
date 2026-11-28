@@ -1,0 +1,99 @@
+dataset: deepglobe
+test_splits:
+- test
+metric: miou
+segmenters:
+  thumbnail_long_side: 612
+  class_weights:
+  - 0.8775284970881481
+  - 0.39124958381195085
+  - 1.05473051079591
+  - 0.9090250401854403
+  - 1.765097231330893
+  - 1.0023691367876577
+  temperatures:
+    A: 1.2877615690231323
+    B: 2.7831716537475586
+  checkpoints:
+    deepglobe_coarse_A: c66a313efdd567879053388121506bd1ff196a44a2910b44250b51f1ca042f18
+    deepglobe_coarse_B: 32de1791f71ee393944259b59d481a13c882e54cdd4e6154bf7edbc5641ea176
+    deepglobe_refiner_A: 8398d97087a566b0dd60208cce5e2254e7a0fcb7d173a86eac4b3bbc61ac244d
+    deepglobe_refiner_B: 3b1477983d4750e16828963f192a0aa6d97cafd2a583f98fdb0b7a5637b743f7
+test_tables: pair A (coarse A, refiner A, temperature A)
+proposed_method:
+  allocation: A4 controller, image head
+  ranking_signal: entropy (raw)
+  column: entropy_mean
+ranking_budgets:
+- 0.1
+- 0.2
+- 0.3
+- 0.5
+matched_cost_budgets:
+- 0.1
+- 0.2
+- 0.3
+allocation_targets:
+- 0.1
+- 0.2
+- 0.3
+controller:
+  eta: 0.1
+  k_max_fraction: 0.6
+image_orders: 5
+a7:
+  multiplier: 1.0
+  signal_sd: 0.12558540937372664
+  K: 0.12558540937372664
+allocation_methods:
+  A1 fixed: k = round(rho x tiles) per image
+  A2 threshold: one threshold on the chosen signal, set on val (baseline)
+  A2 threshold on raw entropy: one threshold on mean entropy, set on val (baseline)
+  A3 controller: streaming, G_hat from the isotonic estimate; running mean starts
+    at val
+  A4 controller, image head: streaming, G_hat from a ridge head fitted on fold-2
+  A5 global top-K: offline reference
+  A6 oracle allocation: true gains (upper bound)
+  A7 self-adjusting threshold: tau = tau0 + K x e; tau0 = A2 threshold on val
+fitted_on: fold-2 pair A tables (isotonic estimate, A4 image head)
+calibrated_on: val (thresholds, tau0, running-mean start)
+signals:
+- entropy (raw)
+- entropy (calibrated)
+- entropy q90
+- margin
+- cross-scale
+- RUE-style
+- residual energy
+references:
+- random (mean of 100)
+- error oracle
+- gain oracle
+- coarse only
+- refine all
+mlp_statistics: detail statistics of the fold1 + fold2 tables
+learned_models:
+  predicted error MLP:
+    0:
+      path: checkpoints/selector/deepglobe_mlp_coarse_error_s0.pt
+      sha256: 8e240dc4e67c91bb7370d0a497805b78df35b147378ccb58bb6d7fb28cbd02fd
+    1:
+      path: checkpoints/selector/deepglobe_mlp_coarse_error_s1.pt
+      sha256: ef7cd484ca732295db257e99e20d05e840e032881d4b7d99fcdc8b72482fc2f2
+    2:
+      path: checkpoints/selector/deepglobe_mlp_coarse_error_s2.pt
+      sha256: 5756d90dc7b2348a59d32b148e2f894b9ca2d671479850b6b62bb01e51940580
+  predicted gain MLP:
+    0:
+      path: checkpoints/selector/deepglobe_mlp_gain_s0.pt
+      sha256: ff2dc2b1798c63504a94d1dc93f17220dbcb35424ef78834fc7a86daf5e76181
+    1:
+      path: checkpoints/selector/deepglobe_mlp_gain_s1.pt
+      sha256: e04079431548c0668433ca0db5790053d2b6f5426c0925cea48341bec83b322d
+    2:
+      path: checkpoints/selector/deepglobe_mlp_gain_s2.pt
+      sha256: 2c452cc3e600a1d364708cb71ec34d756873b342bce755aa78206c5989735fe6
+seeds:
+- 0
+- 1
+- 2

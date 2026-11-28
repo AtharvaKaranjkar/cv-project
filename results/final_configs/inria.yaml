@@ -1,0 +1,106 @@
+dataset: inria
+test_splits:
+- test-unseen
+- test-seen
+metric: building_iou
+segmenters:
+  thumbnail_long_side: 1024
+  class_weights:
+  - 0.6027249391857047
+  - 1.3972750608142952
+  temperatures:
+    A: 1.597287893295288
+    B: 1.3310508728027344
+  checkpoints:
+    inria_coarse_A: 8a17a5d9e8baf95ce114eb71c0537bcafe303587e571198a388f427d27857c53
+    inria_coarse_B: 676918abfc9bb543abb72affa86fb99e5feae841f2d61d043e5271212b90151d
+    inria_refiner_A: af565a674b59ea96e657e33a4885f8d40866ebd239fa8e3ff0dc704eee9e405a
+    inria_refiner_B: 8f0316ccb76e2c132df7e64edb7a9680dd750438c4ee829265896b910b76d571
+test_tables: pair A (coarse A, refiner A, temperature A)
+proposed_method:
+  allocation: A4 controller, image head
+  ranking_signal: entropy q90
+  column: entropy_q90
+ranking_budgets:
+- 0.1
+- 0.2
+- 0.3
+- 0.5
+matched_cost_budgets:
+- 0.1
+- 0.2
+- 0.3
+allocation_targets:
+- 0.1
+- 0.2
+- 0.3
+controller:
+  eta: 0.1
+  k_max_fraction: 0.6
+image_orders: 5
+a7:
+  multiplier: 0.5
+  signal_sd: 0.37415906136429705
+  K: 0.18707953068214853
+allocation_methods:
+  A1 fixed: k = round(rho x tiles) per image
+  A2 threshold: one threshold on the chosen signal, set on val (baseline)
+  A2 threshold on raw entropy: one threshold on mean entropy, set on val (baseline)
+  A3 controller: streaming, G_hat from the isotonic estimate; running mean starts
+    at val
+  A4 controller, image head: streaming, G_hat from a ridge head fitted on fold-2
+  A5 global top-K: offline reference
+  A6 oracle allocation: true gains (upper bound)
+  A7 self-adjusting threshold: tau = tau0 + K x e; tau0 = A2 threshold on val
+fitted_on: fold-2 pair A tables (isotonic estimate, A4 image head)
+calibrated_on: val (thresholds, tau0, running-mean start)
+signals:
+- entropy (raw)
+- entropy (calibrated)
+- entropy q90
+- margin
+- cross-scale
+- RUE-style
+- residual energy
+references:
+- random (mean of 100)
+- error oracle
+- gain oracle
+- coarse only
+- refine all
+mlp_statistics: detail statistics of the fold1 + fold2 tables
+learned_models:
+  predicted error MLP:
+    0:
+      path: checkpoints/selector/mlp_coarse_error_lr0.0003_s0.pt
+      sha256: b4a6120f22d5d12c83e4cacc9599a55ff0183f2a9ba98f5f69f1b4cbc037f4c1
+    1:
+      path: checkpoints/selector/mlp_coarse_error_lr0.0003_s1.pt
+      sha256: 224599c781b6fe6ecfa43d8ed69fd8af91e0ec909bdd7d65e9ef3b37e4c17a37
+    2:
+      path: checkpoints/selector/mlp_coarse_error_lr0.0003_s2.pt
+      sha256: f510c8dfa5e1bedeadf824d6095f52a2964720616b2772d9c59a182bf255fec5
+  predicted gain MLP:
+    0:
+      path: checkpoints/selector/mlp_gain_lr0.001_s0.pt
+      sha256: 0ebc46a61e196c78cbff20e93cd371ed3e2ae7a399b1fd3897515b4627fefd58
+    1:
+      path: checkpoints/selector/mlp_gain_lr0.001_s1.pt
+      sha256: 54c55d5ea1c7e507a88e734c4ac322c883728a93e6d1a468222695592bb287fb
+    2:
+      path: checkpoints/selector/mlp_gain_lr0.0003_s2.pt
+      sha256: d0db611333f4d61b399c5f7f1a10547630a8e2ba4e114a3ba24028d55e8587dc
+  'best learned: (i) S1':
+    0:
+      path: checkpoints/selector/final_S1_s0.pt
+      sha256: 2146e3d993563628433b95dac0a619860f62e48a3b4adb4a6ea5d6ef006497e4
+    1:
+      path: checkpoints/selector/final_S1_s1.pt
+      sha256: 0aea4b8e44246ec31bfe6f3424750cd4a069f615623d94764b4b04c1bedcfb2d
+    2:
+      path: checkpoints/selector/final_S1_s2.pt
+      sha256: bf2f593d0c7794f4435230e2739ade575e4f0e17999a59d68e6460316e9f5e72
+seeds:
+- 0
+- 1
+- 2

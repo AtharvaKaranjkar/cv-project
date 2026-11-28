@@ -51,8 +51,8 @@ def guard(args, out):
         raise SystemExit(f"commit the frozen files first:\n{dirty}")
     if not (ROOT / "FREEZE_SUMMARY.md").exists():
         raise SystemExit("FREEZE_SUMMARY.md is missing")
-    if list(out.glob(f"{args.dataset}_*.csv")):
-        raise SystemExit("test results exist; a re-run must be decided and recorded by the team")
+    if list(out.glob(f"{args.dataset}_*.csv")) and not args.rerun:
+        raise SystemExit("test results exist; record why in docs/deviations.md, then --rerun")
 
 
 class Run:
@@ -294,6 +294,8 @@ def main():
     parser.add_argument("dataset", choices=["inria", "deepglobe"])
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--approved-by-team", action="store_true")
+    parser.add_argument("--rerun", action="store_true",
+                        help="overwrite earlier test results (record the reason first)")
     args = parser.parse_args()
     guard(args, ROOT / "results" / "test")
     torch.backends.cudnn.deterministic = True

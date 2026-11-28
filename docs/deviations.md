@@ -241,6 +241,18 @@ corrected and a gap from the target remains. The unit test checks that equilibri
 The unmatched tables (`*_e6.csv`, `*_e6_bootstrap_vs_a1_val.csv`) are kept for realised
 budgets; allocation comparisons use `*_matched_allocation.csv` and `*_matched_vs_a2.csv`.
 
+## Test run: definitions fixed before any test data is read (2026-11-29)
+
+| Item | Definition |
+|---|---|
+| Script | `scripts/test_run.py`, settings from `results/final_configs/`, checkpoint hashes checked |
+| Calibration | The isotonic estimate and A4's image head are fitted on fold-2 tables. Thresholds (A2, A2 on raw entropy), tau0 (A7) and the running-mean start (A3, A4) come from **val**, as PLAN.md says. The val / CV numbers calibrated on fold-2 tiles instead (calibrating val on itself would be circular), so realised budgets on test are not directly comparable with the val ones |
+| Allocation statistics | IoU at matched realised rho by interpolation; paired bootstrap over images (10,000) against A2 and against A1; Holm within each table |
+| Ranking statistics | Every signal and learned selector against the chosen signal, A1 at rho 0.1, 0.2, 0.3; paired bootstrap over images, Holm within each table. For learned selectors the confusion matrices of the 3 seeds are added together |
+| Tile tables | Pair A, the same builder and settings as val |
+| Dry run | `--dry-run` scores val with the val calibration. It reproduced the val ranking, matched-budget, nominal-budget, matched-cost, budget-to-target and E12 tables with zero difference. Table building was rehearsed on 2 val images per dataset (zero difference); the separate-calibration path was run on fold-2 |
+| Not in the test run | C5; ablations E3, E4, E5, E10 (val / CV only; only the best learned variant, (i) S1, is a reported row); E8 robustness; B2 coarse model; E9 context-free refiner; E11 qualitative maps (made afterwards from the test tables); wall-clock timing |
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |
