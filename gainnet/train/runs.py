@@ -5,7 +5,7 @@ from pathlib import Path
 import torch
 import yaml
 
-from gainnet.data.images import InriaStore, resolve_ids
+from gainnet.data.images import STORES, resolve_ids
 from gainnet.models.segmenter import Segmenter
 from gainnet.train.segmentation import CoarseData, RefinerData, train_segmenter
 from gainnet.utils import ROOT, git_commit, load_config, log_line, log_run, set_seed
@@ -61,7 +61,7 @@ def run_segmenter(cfg: dict, root=ROOT, model_args=None) -> Path:
     train_ids, val_ids = resolve_ids(cfg["train"], splits), resolve_ids(cfg["val"], splits)
     if set(train_ids) & set(val_ids):
         raise ValueError("training and validation images overlap")
-    store = InriaStore(root / cfg["data_dir"], dict.fromkeys(train_ids + val_ids))
+    store = STORES[cfg["dataset"]](root / cfg["data_dir"], dict.fromkeys(train_ids + val_ids))
     use_context = bool(cfg.get("context", False))
     model = Segmenter(len(geometry["classes"]), use_context, **model_args).to(device)
     coarse = None

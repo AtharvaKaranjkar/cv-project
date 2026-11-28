@@ -8,7 +8,7 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
-from gainnet.data.images import InriaStore, resolve_ids
+from gainnet.data.images import STORES, ImageStore, resolve_ids
 from gainnet.data.tiling import tile_boxes
 from gainnet.evaluation.gates import (append_gate, gate0_decision, gate1_decision,
                                       headroom_table)
@@ -37,6 +37,8 @@ class Pipeline:
         self.device = device_name()
         self.geometry = dataset_config(config)
         self.data_dir = self.root / config["data_dir"]
+        self.dataset = config["dataset"]
+        self.store_class = STORES[self.dataset]
         self.splits = self.root / "splits" / f"{config['dataset']}.json"
         self.log = self.root / "results" / "logs" / "pipeline.log"
         self.cues = load_config(ROOT / "configs" / "cues.yaml")["residual"]
@@ -71,7 +73,7 @@ class Pipeline:
         """Class weights from the training-pool pixel counts."""
         counts = np.zeros(len(self.geometry["classes"]), dtype=np.int64)
         for image_id in ids:
-            store = InriaStore(self.data_dir, [image_id])
+            store = self.store_class(self.data_dir, [image_id])
             counts += np.bincount(store.labels[image_id].ravel(), minlength=256)[:len(counts)]
         return class_weights(counts).tolist()
 
@@ -82,7 +84,7 @@ class Pipeline:
         per_tile = max(self.cfg["tables"]["temperature_pixels_per_image"] // len(boxes), 1)
         logits_list, label_list = [], []
         for image_id in ids:
-            store = InriaStore(self.data_dir, [image_id])
+            store = self.store_class(self.data_dir, [image_id])
             logits, _ = coarse_forward(coarse, store.thumbnail(image_id, long_side, self.device))
             for box in boxes:
                 tile = tile_logits(logits, box, self.geometry).flatten(1)
@@ -105,7 +107,7 @@ class Pipeline:
                        "coarse": file_hash(checkpoint_dir(coarse_run, self.root) / "best.pt"),
                        "refiner": file_hash(checkpoint_dir(refiner_run, self.root) / "best.pt")}
         writer = ShardWriter(directory, self.cfg["dataset"], split, coarse.n_classes, fingerprint)
-        store = _LazyStore(self.data_dir)
+        store = _LazyStore(self.data_dir, self.store_class)
         build_table(writer, ids, store, coarse, refiner, self.geometry, settings, self.device,
                     self.say)
         return load_table(directory, self.cfg["dataset"], split)
@@ -174,7 +176,7 @@ class Pipeline:
                                      self.weights(train_ids))
 
         # simulator unit test on real predictions (Section 8.2)
-        store = InriaStore(self.data_dir, val_ids)
+        store = self.store_class(self.data_dir, val_ids)
         full = {False: validate_coarse(coarse, store, val_ids, self.geometry, long_side,
                                        self.device),
                 True: validate_refiner(refiner, store, val_ids, self.geometry, self.device,
@@ -221,7 +223,7 @@ class Pipeline:
         self.train("inria_gate0_refiner_nocontext", "gate0", "refiner", "fold1", "val",
                    g["refiner_iterations"])
         val_ids = resolve_ids("val", self.splits)
-        store = InriaStore(self.data_dir, val_ids)
+        store = self.store_class(self.data_dir, val_ids)
         refine_all = float(iou_metric(validate_refiner(
             self.segmenter("inria_gate0_refiner_nocontext", False), store, val_ids,
             self.geometry, self.device), 1))
@@ -249,28 +251,30 @@ class Pipeline:
         long_side = self.geometry.get("thumbnail_long_side")
         if not long_side:
             raise SystemExit("Gate 0 is not confirmed: inria.thumbnail_long_side is empty")
-        iterations = self.cfg["iterations"]
-        for pair, fold in (("A", "fold1"), ("B", "fold2")):
-            self.train(f"inria_coarse_{pair}", "segmenters", "coarse", fold, "val",
+        iterations, name = self.cfg["iterations"], self.dataset
+        pairs = (("A", "fold1"), ("B", "fold2"))
+        for pair, fold in pairs:            # both coarse models first
+            self.train(f"{name}_coarse_{pair}", "segmenters", "coarse", fold, "val",
                        iterations["coarse"], long_side)
-            self.train(f"inria_refiner_{pair}", "segmenters", "refiner", fold, "val",
+        for pair, fold in pairs:
+            self.train(f"{name}_refiner_{pair}", "segmenters", "refiner", fold, "val",
                        iterations["refiner"], long_side, context=True,
-                       coarse_run=f"inria_coarse_{pair}")
+                       coarse_run=f"{name}_coarse_{pair}")
         val_ids = resolve_ids("val", self.splits)
         weights = self.weights(resolve_ids(["fold1", "fold2"], self.splits))
-        temperatures = {pair: self.temperature(self.segmenter(f"inria_coarse_{pair}", False),
+        temperatures = {pair: self.temperature(self.segmenter(f"{name}_coarse_{pair}", False),
                                                val_ids, long_side) for pair in "AB"}
         frozen = {"thumbnail_long_side": long_side, "class_weights": weights,
                   "temperatures": temperatures,
-                  "checkpoints": {f"inria_{kind}_{pair}": file_hash(
-                      checkpoint_dir(f"inria_{kind}_{pair}", self.root) / "best.pt")
+                  "checkpoints": {f"{name}_{kind}_{pair}": file_hash(
+                      checkpoint_dir(f"{name}_{kind}_{pair}", self.root) / "best.pt")
                       for kind in ("coarse", "refiner") for pair in "AB"}}
-        with atomic_write(self.root / "results" / "tables" / "inria_segmenters.json") as tmp:
+        with atomic_write(self.root / "results" / "tables" / f"{name}_segmenters.json") as tmp:
             tmp.write_text(json.dumps(frozen, indent=1), encoding="utf-8")
         # each fold is scored by the pair that never saw it
         for split, fold, pair in (("val", 0, "A"), ("fold1", 1, "B"), ("fold2", 2, "A")):
-            self.table("inria", split, fold, resolve_ids(split, self.splits),
-                       f"inria_coarse_{pair}", f"inria_refiner_{pair}", long_side,
+            self.table(name, split, fold, resolve_ids(split, self.splits),
+                       f"{name}_coarse_{pair}", f"{name}_refiner_{pair}", long_side,
                        temperatures[pair], weights)
 
     def gate1(self) -> str:
@@ -301,24 +305,25 @@ def iou_metric_all(matrix: np.ndarray) -> np.ndarray:
     return np.where(union > 0, 100 * tp / np.maximum(union, 1), np.nan)
 
 
-class _LazyStore(InriaStore):
+class _LazyStore(ImageStore):
     """Holds one image at a time, for table building."""
 
-    def __init__(self, root):
-        self.root, self.images, self.labels = root, _OneImage(root, 0), _OneImage(root, 1)
+    def __init__(self, root, store_class):
+        self.images = _OneImage(root, store_class, 0)
+        self.labels = _OneImage(root, store_class, 1)
 
 
 class _OneImage(dict):
     cache = {}
 
-    def __init__(self, root, part):
+    def __init__(self, root, store_class, part):
         super().__init__()
-        self.root, self.part = root, part
+        self.root, self.store_class, self.part = root, store_class, part
 
     def __missing__(self, image_id):
         key = (str(self.root), image_id)
         if key not in self.cache:
-            store = InriaStore(self.root, [image_id])
+            store = self.store_class(self.root, [image_id])
             self.cache.clear()
             self.cache[key] = (store.images[image_id], store.labels[image_id])
         return self.cache[key][self.part]

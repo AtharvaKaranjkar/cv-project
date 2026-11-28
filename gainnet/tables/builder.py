@@ -114,7 +114,7 @@ def build_image(image_id, store, coarse, refiner, geometry, settings, device):
 
         rows.append({
             "dataset": settings["dataset"], "split": settings["split"],
-            "fold": settings["fold"], "image_id": image_id, "city": city_of(image_id),
+            "fold": settings["fold"], "image_id": image_id, "city": city_of(image_id) or settings["dataset"],
             "row": box[0], "col": box[1], "y0": y0, "x0": x0, "y1": y1, "x1": x1,
             "valid_pixels": targets["valid_pixels"],
             **{k: float(stats[k]) for k in ("entropy_mean", "entropy_max", "entropy_q90",
@@ -143,8 +143,12 @@ def build_image(image_id, store, coarse, refiner, geometry, settings, device):
         add("fix_map", targets["fix_map"])
         add("break_map", targets["break_map"])
 
-    total, found = building_counts(
-        label, boxes, {"coarse": coarse_preds, "refined": [refined[b[:2]] for b in boxes]})
+    if settings["dataset"] == "deepglobe":      # building objects are an Inria measure
+        total = np.zeros((len(boxes), 4), dtype=np.int64)
+        found = {"coarse": total, "refined": total}
+    else:
+        total, found = building_counts(
+            label, boxes, {"coarse": coarse_preds, "refined": [refined[b[:2]] for b in boxes]})
     arrays = {k: np.stack(v) for k, v in arrays.items()}
     arrays["buildings_total"] = total
     arrays["buildings_coarse"] = found["coarse"]

@@ -1,0 +1,26 @@
+# DeepGlobe segmenters and gain tables (PLAN.md Sections 7 and 8).
+dataset: deepglobe
+data_dir: data/deepglobe
+
+training:                     # Section 7.1
+  seed: 0
+  batch_size: 8
+  encoder_lr: 6.0e-5
+  decoder_lr: 6.0e-4
+  weight_decay: 0.01
+  warmup_iterations: 1500
+  poly_power: 1.0
+  colour_jitter: 0.2
+  positive_fraction: 0.0      # building-centred crops are Inria only
+  context_dropout: 0.3
+  context_noise: 0.05
+  checkpoint_every: 1000
+  metric: miou
+
+iterations:
+  coarse: 20000
+  refiner: 30000
+
+tables:
+  batch_size: 8
+  temperature_pixels_per_image: 20000

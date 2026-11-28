@@ -1,5 +1,6 @@
 """Image store, split resolution and coordinate-exact resampling."""
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -7,8 +8,9 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-from gainnet.data.labels import decode_inria
+from gainnet.data.labels import decode_deepglobe, decode_inria
 from gainnet.data.thumbnail import downsample, thumbnail_size
+from gainnet.utils import ROOT, load_config
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -31,17 +33,18 @@ def resolve_ids(spec, splits_file, allow_test: bool = False) -> list:
     return ids
 
 
-class InriaStore:
-    """Decoded images and masks held in RAM; files are <root>/{images,gt}/<id>.tif."""
+class ImageStore:
+    """Decoded RGB images and label maps held in RAM. Subclasses define read()."""
 
     def __init__(self, root, ids):
-        self.ids = list(ids)
-        self.images, self.labels = {}, {}
-        for image_id in self.ids:
-            with Image.open(Path(root) / "images" / f"{image_id}.tif") as im:
-                self.images[image_id] = np.asarray(im.convert("RGB"))
-            with Image.open(Path(root) / "gt" / f"{image_id}.tif") as im:
-                self.labels[image_id], _ = decode_inria(np.asarray(im))
+        self.root, self.ids = Path(root), list(ids)
+        with ThreadPoolExecutor(8) as pool:         # results keep the order of ids
+            loaded = list(pool.map(self.read, self.ids))
+        self.images = {i: image for i, (image, _) in zip(self.ids, loaded)}
+        self.labels = {i: label for i, (_, label) in zip(self.ids, loaded)}
+
+    def read(self, image_id: str):
+        raise NotImplementedError
 
     def tensor(self, image_id: str, device="cpu") -> torch.Tensor:
         """(3, H, W) float in [0, 1]."""
@@ -55,6 +58,33 @@ class InriaStore:
         label = torch.from_numpy(self.labels[image_id].copy())
         size = thumbnail_size(*label.shape, long_side)
         return F.interpolate(label[None, None].float(), size=size, mode="nearest-exact")[0, 0].long()
+
+
+class InriaStore(ImageStore):
+    """Files are <root>/{images,gt}/<id>.tif."""
+
+    def read(self, image_id):
+        with Image.open(self.root / "images" / f"{image_id}.tif") as im:
+            image = np.asarray(im.convert("RGB"))
+        with Image.open(self.root / "gt" / f"{image_id}.tif") as im:
+            label, _ = decode_inria(np.asarray(im))
+        return image, label
+
+
+class DeepGlobeStore(ImageStore):
+    """Files are <root>/<id>_sat.jpg and <root>/<id>_mask.png."""
+
+    def read(self, image_id):
+        cfg = load_config(ROOT / "configs" / "datasets.yaml")["deepglobe"]
+        with Image.open(self.root / f"{image_id}_sat.jpg") as im:
+            image = np.asarray(im.convert("RGB"))
+        with Image.open(self.root / f"{image_id}_mask.png") as im:
+            label, _ = decode_deepglobe(np.asarray(im.convert("RGB")), cfg["colours"],
+                                        cfg["unknown_colour"], cfg["ignore_index"])
+        return image, label
+
+
+STORES = {"inria": InriaStore, "deepglobe": DeepGlobeStore}
 
 
 def sample_region(maps: torch.Tensor, box, image_size: int, out_size: int) -> torch.Tensor:

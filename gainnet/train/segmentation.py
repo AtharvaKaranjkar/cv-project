@@ -74,7 +74,10 @@ class RefinerData:
     def __init__(self, store, ids, geometry, coarse=None, long_side=None, device="cpu"):
         self.store, self.ids, self.geometry = store, list(ids), geometry
         self.size = geometry["tile_core"] + 2 * geometry["border"]
-        self.positives = [np.flatnonzero(store.labels[i] == 1).astype(np.int64) for i in self.ids]
+        # building-centred crops exist only where there is a building class (7.1)
+        has_buildings = "building" in geometry.get("classes", ["building"])
+        self.positives = [np.flatnonzero(store.labels[i] == 1).astype(np.int64) if has_buildings
+                          else np.empty(0, np.int64) for i in self.ids]
         self.context = None
         if coarse is not None:
             coarse.eval()

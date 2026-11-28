@@ -148,3 +148,24 @@ def test_validation_keeps_model_modes_and_ignores_coarse_mode():
     handle.remove()
     assert seen == [False, False]
     assert coarse.training and not refiner.training
+
+
+def test_deepglobe_store_and_crops_without_a_building_class(tmp_path):
+    from gainnet.data.images import STORES
+    from gainnet.train.segmentation import RefinerData
+
+    rgb = np.zeros((64, 64, 3), np.uint8)
+    mask = np.zeros((64, 64, 3), np.uint8)
+    mask[:32] = (0, 255, 255)        # urban
+    mask[32:48] = (0, 0, 255)        # water
+    Image.fromarray(rgb).save(tmp_path / "7_sat.jpg")
+    Image.fromarray(mask).save(tmp_path / "7_mask.png")
+    store = STORES["deepglobe"](tmp_path, ["7"])
+    assert np.unique(store.labels["7"]).tolist() == [0, 4, 255]
+    geometry = load_config(ROOT / "configs" / "datasets.yaml")["deepglobe"]
+    geometry = {**geometry, "image_size": 64, "tile_core": 16, "border": 4}
+    data = RefinerData(store, ["7"], geometry)
+    assert not len(data.positives[0])
+    cfg = {"batch_size": 2, "positive_fraction": 0.0, "colour_jitter": 0.0}
+    images, labels, context = data.batch(np.random.default_rng(0), cfg)
+    assert images.shape == (2, 3, 24, 24) and labels.shape == (2, 24, 24) and context is None
