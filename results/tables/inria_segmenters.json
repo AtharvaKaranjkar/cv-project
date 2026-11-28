@@ -1,0 +1,17 @@
+{
+ "thumbnail_long_side": 1024,
+ "class_weights": [
+  0.6027249391857047,
+  1.3972750608142952
+ ],
+ "temperatures": {
+  "A": 1.597287893295288,
+  "B": 1.3310508728027344
+ },
+ "checkpoints": {
+  "inria_coarse_A": "8a17a5d9e8baf95ce114eb71c0537bcafe303587e571198a388f427d27857c53",
+  "inria_coarse_B": "676918abfc9bb543abb72affa86fb99e5feae841f2d61d043e5271212b90151d",
+  "inria_refiner_A": "af565a674b59ea96e657e33a4885f8d40866ebd239fa8e3ff0dc704eee9e405a",
+  "inria_refiner_B": "8f0316ccb76e2c132df7e64edb7a9680dd750438c4ee829265896b910b76d571"
+ }
+}

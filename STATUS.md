@@ -16,11 +16,11 @@
 - G(640) = 25.39, G(1024) = 15.15, G(1280) = 11.65 points; thumbnail long side **1024**.
 - The 2048 cross-scale pass fits in GPU memory (3.2 GiB peak for one image's table).
 
-### Running
-- `segmenters` then `gate1`, started 2026-11-28 about 05:15. Stops at Gate 1.
-  Check: `Get-Content C:\work\gainnet\results\logs\stages2.log -Tail 5`
-  Resume after an interruption:
-  `.venv\Scripts\python scripts\launch.py stages2 scripts\run.py segmenters gate1`
+### Final segmenters and Gate 1 (finished 2026-11-28 16:15, awaiting team confirmation)
+- Four models and the val / fold1 / fold2 gain tables are built. Hashes in
+  `results/tables/inria_segmenters.json`. Back up `checkpoints/`: no copy exists yet.
+- H(0.2) = 0.98 IoU points: "Full plan, emphasis on C3, C4, E12 and transfer".
+  Details in `docs/gates.md`. Nothing is running.
 
 ### Next
 1. Team confirms Gate 0, then set `inria.thumbnail_long_side` in `configs/datasets.yaml`.

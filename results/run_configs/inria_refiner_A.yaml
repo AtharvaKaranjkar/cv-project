@@ -1,0 +1,25 @@
+run_id: inria_refiner_A
+phase: segmenters
+dataset: inria
+data_dir: data/inria
+kind: refiner
+context: true
+coarse_run: inria_coarse_A
+train: fold1
+val: val
+training:
+  seed: 0
+  batch_size: 8
+  encoder_lr: 6.0e-05
+  decoder_lr: 0.0006
+  weight_decay: 0.01
+  warmup_iterations: 1500
+  poly_power: 1.0
+  colour_jitter: 0.2
+  positive_fraction: 0.5
+  context_dropout: 0.3
+  context_noise: 0.05
+  checkpoint_every: 1000
+  metric: building
+  iterations: 30000
+  thumbnail_long_side: 1024
