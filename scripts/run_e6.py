@@ -44,8 +44,8 @@ def allocate(val, init, scores_val, scores_init, is_utility, rho, budget_cfg):
            "A6 oracle allocation": [c4.oracle_allocation(ids, key, gain, rho)]}
     for order_seed in range(ORDERS):
         order = reorder(ids, order_seed)
-        controller = c4.BudgetController(rho, start, budget_cfg["eta"],
-                                         budget_cfg["k_max_fraction"])
+        controller = c4.BudgetController(rho, start, budget_cfg["controller"]["eta"],
+                                         budget_cfg["controller"]["k_max_fraction"])
         chosen = c4.stream(ids[order], key[order], controller, estimates)
         selected = np.zeros(len(ids), dtype=bool)
         selected[order] = chosen

@@ -67,3 +67,32 @@ Damage is g < -0.001 (the plan's threshold). The last column counts any g < 0.
 | fold1 | 3900 | 3.67% (143) | 14.62% | 81.72% | 5.21% |
 | fold2 | 3900 | 2.28% (89) | 15.03% | 82.69% | 3.46% |
 | training pool | 7800 | 2.97% (232) | 14.82% | 82.21% | 4.33% |
+
+## Selector ranking: final round (2026-11-28T18:48)
+
+**Negative result: learned in-image ranking (GainNet C2 / C3 and the pairwise ranker) does not beat raw entropy.** Pre-set stop rule of the final selector round (docs/deviations.md). Training pool and val only; no test data.
+
+Pass mark: CV capture on fold-2 images >= raw entropy (0.753) + 0.02.
+
+| variant | CV capture mean +/- sd | val capture | passes |
+|---|---|---|---|
+| (i) | 0.748 +/- 0.001 | 0.810 | no |
+| (ii) | 0.740 +/- 0.003 | 0.814 | no |
+| R+ (with C1) | 0.751 +/- 0.005 | 0.809 | no |
+| R- (without C1) | 0.751 +/- 0.005 | 0.808 | no |
+
+Raw entropy: CV images 0.753, val 0.807.
+
+No further selector variants are run. In-image ranking is frozen to the best simple signal at matched cost (capture, mean over rho 0.1, 0.2, 0.3):
+
+| signal | fold-2 images | val |
+|---|---|---|
+| entropy (raw) | 0.753 | 0.807 |
+| entropy (calibrated) | 0.748 | 0.792 |
+| entropy q90 | 0.761 | 0.809 |
+| margin | 0.757 | 0.808 |
+| cross-scale | 0.014 | 0.012 |
+| RUE-style | 0.698 | 0.756 |
+| residual energy | 0.572 | 0.613 |
+
+**Frozen ranking signal: entropy q90.** The differences among the cost-free signals are small; this is a choice for definiteness, not a shown advantage.
