@@ -86,6 +86,25 @@ def stream(image_ids, utility, controller: BudgetController, estimates=None) -> 
     return selected
 
 
+def adaptive_threshold(image_ids, values, tau0: float, step: float, rho: float,
+                       k_max_fraction: float = 0.6) -> np.ndarray:
+    """A7: a threshold that corrects itself after every image of the stream.
+
+    Refine tiles with value > tau (at most k_max, highest first), then set
+    tau = tau0 + step * e, e = (tiles spent - rho * tiles seen) / tiles seen so far.
+    """
+    values = np.asarray(values, dtype=float)
+    selected = np.zeros(len(values), dtype=bool)
+    tau, spent, seen = float(tau0), 0, 0
+    for _, index in _images(image_ids):
+        order = index[np.argsort(-values[index], kind="stable")]
+        chosen = order[values[order] > tau][:math.ceil(k_max_fraction * len(index))]
+        selected[chosen] = True
+        spent, seen = spent + len(chosen), seen + len(index)
+        tau = tau0 + step * (spent - rho * seen) / seen
+    return selected
+
+
 def global_top_k(utility, rho: float) -> np.ndarray:
     """A5: offline top-K over the whole split."""
     utility = np.asarray(utility, dtype=float)

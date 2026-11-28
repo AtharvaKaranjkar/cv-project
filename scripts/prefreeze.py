@@ -1,7 +1,7 @@
 """Everything on val / CV that comes before the configuration freeze.
 
-    python scripts/prefreeze.py inria signal e6 target e12 loco
-    python scripts/prefreeze.py deepglobe signal baselines e6 target e12
+    python scripts/prefreeze.py inria signal matched locobudget rule e6 target e12 loco
+    python scripts/prefreeze.py deepglobe signal baselines matched e6 target e12
 Test splits are never read. Definitions: docs/deviations.md.
 """
 import argparse
@@ -15,7 +15,9 @@ import torch
 
 from gainnet.budget import controller as c4
 from gainnet.budget.image_head import Ridge, image_inputs
+from gainnet.budget.matched import bootstrap_curves, interpolate
 from gainnet.budget.signals import ScoreAdapter, image_estimates
+from gainnet.evaluation.gates import append_gate
 from gainnet.evaluation.selection import Evaluator
 from gainnet.evaluation.statistics import holm, paired_bootstrap
 from gainnet.selector.train import (SelectorData, image_folds, load_splits, subset,
@@ -35,6 +37,8 @@ SIGNALS = {
 }
 ORDERS = 5
 FRACTIONS = (0.5, 0.75, 0.9)
+GRID = np.round(np.arange(0.01, 1.0001, 0.01), 2)
+MULTIPLIERS = (0.5, 1.0, 2.0)
 OUT = ROOT / "results" / "tables"
 
 
@@ -70,6 +74,14 @@ class Context:
     def chosen(self):
         path = ROOT / "results" / "chosen_signal" / f"{self.dataset}.json"
         return json.loads(path.read_text(encoding="utf-8"))
+
+    def signal_sd(self):
+        """sd of the chosen signal on the training pool."""
+        return float(self.table(["fold1", "fold2"])[0][self.chosen()["column"]].std())
+
+    def multiplier(self):
+        path = ROOT / "results" / "chosen_signal" / f"{self.dataset}_a7.json"
+        return json.loads(path.read_text(encoding="utf-8"))["multiplier"] if path.exists() else 1.0
 
     def save(self, frame, name):
         with atomic_write(OUT / f"{self.dataset}_{name}.csv") as tmp:
@@ -156,15 +168,18 @@ def baselines(ctx):
 # ------------------------------------------------------------------ allocation
 
 class Allocator:
-    """A1-A6 and A2-entropy on `score` tiles, started from `init` tiles."""
+    """A1-A7 and A2-entropy on `score` tiles, calibrated on `init` tiles."""
 
-    def __init__(self, ctx, score, init, pooled_score, pooled_init):
+    def __init__(self, ctx, score, init, pooled_score, pooled_init, sd=None, multiplier=None):
         column = ctx.chosen()["column"]
         self.cfg = ctx.budget["controller"]
         self.ids, self.gain = score[0]["image_id"].to_numpy(), score[0]["gain"].to_numpy()
         init_ids, init_gain = init[0]["image_id"].to_numpy(), init[0]["gain"].to_numpy()
         values = score[0][column].to_numpy(float)
         init_values = init[0][column].to_numpy(float)
+        self.values, self.init_values = values, init_values
+        sd = ctx.signal_sd() if sd is None else sd
+        self.step = sd * (ctx.multiplier() if multiplier is None else multiplier)
         adapter = ScoreAdapter(init_values, init_gain, False)
         self.key, estimate = adapter(values)
         self.init_key, init_estimate = adapter(init_values)
@@ -182,16 +197,30 @@ class Allocator:
         self.head_estimates = dict(zip(dict.fromkeys(self.ids.tolist()), predicted.tolist()))
         self.head_start = float(np.maximum(head.leave_one_out, 0).mean())
 
-    def _stream(self, rho, estimates, start):
-        out = []
+    def _orders(self):
+        """Tile indices with the images in a random order, one per order seed."""
         for order_seed in range(ORDERS):
             images = list(dict.fromkeys(self.ids.tolist()))
             np.random.default_rng(order_seed).shuffle(images)
-            order = np.concatenate([np.flatnonzero(self.ids == i) for i in images])
+            yield np.concatenate([np.flatnonzero(self.ids == i) for i in images])
+
+    def _stream(self, rho, estimates, start):
+        out = []
+        for order in self._orders():
             controller = c4.BudgetController(rho, start, self.cfg["eta"],
                                              self.cfg["k_max_fraction"])
             selected = np.zeros(len(self.ids), dtype=bool)
             selected[order] = c4.stream(self.ids[order], self.key[order], controller, estimates)
+            out.append(selected)
+        return out
+
+    def _adaptive(self, rho):
+        tau0 = c4.threshold_from_validation(self.init_values, rho)
+        out = []
+        for order in self._orders():
+            selected = np.zeros(len(self.ids), dtype=bool)
+            selected[order] = c4.adaptive_threshold(self.ids[order], self.values[order], tau0,
+                                                    self.step, rho, self.cfg["k_max_fraction"])
             out.append(selected)
         return out
 
@@ -209,13 +238,16 @@ class Allocator:
             return self._stream(rho, self.head_estimates, self.head_start)
         if method == "A5 global top-K":
             return [c4.global_top_k(self.key, rho)]
+        if method == "A7 self-adjusting threshold":
+            return self._adaptive(rho)
         if method == "A6 oracle allocation":
             return [c4.oracle_allocation(self.ids, self.key, self.gain, rho)]
         raise KeyError(method)
 
 
 METHODS = ["A1 fixed", "A2 threshold", "A2 threshold on raw entropy", "A3 controller",
-           "A4 controller, image head", "A5 global top-K", "A6 oracle allocation"]
+           "A4 controller, image head", "A5 global top-K", "A6 oracle allocation",
+           "A7 self-adjusting threshold"]
 
 
 def _val_allocator(ctx):
@@ -323,6 +355,178 @@ def target(ctx):
     print(f"coarse {low:.2f}, refine-all {high:.2f}")
     print(frame.pivot(index="method", columns="fraction_of_refine_all_gain",
                       values="rho_needed").round(3).to_string())
+
+
+# ------------------------------------------------------------------ matched budget
+
+def _allocators(ctx, multiplier=None):
+    """{"val": [(tile mask, allocator)], "cv": [...]} and the scored tables."""
+    sd, pooled = ctx.signal_sd(), ctx.pooled("fold2")
+    folds = image_folds(ctx.fold2[0], ctx.cfg["cv_folds"])
+    image_fold = ctx.fold2[0].assign(f=folds).groupby("image_id", sort=False)["f"].first()
+    image_fold = image_fold.to_numpy()
+    val = Allocator(ctx, ctx.val, ctx.fold2, ctx.pooled("val"), pooled, sd, multiplier)
+    parts = {"val": [(np.ones(len(ctx.val[0]), dtype=bool), val)], "cv": []}
+    for k in range(ctx.cfg["cv_folds"]):
+        held = folds == k
+        parts["cv"].append((held, Allocator(
+            ctx, subset(ctx.fold2, held), subset(ctx.fold2, ~held), pooled[image_fold == k],
+            pooled[image_fold != k], sd, multiplier)))
+    return parts, {"val": ctx.val, "cv": ctx.fold2}
+
+
+def _sweep(table, parts, method):
+    """Selections of one method over the whole target grid: [target][order] -> flags."""
+    out = []
+    for rho in GRID:
+        per_part = [(mask, allocator(method, float(rho))) for mask, allocator in parts]
+        orders = []
+        for order in range(len(per_part[0][1])):
+            selected = np.zeros(len(table[0]), dtype=bool)
+            for mask, selections in per_part:
+                selected[np.flatnonzero(mask)] = selections[order]
+            orders.append(selected)
+        out.append(orders)
+    return out
+
+
+def _curves(ev, sweep, at):
+    """IoU at matched budgets, one row per image order."""
+    rows = []
+    for order in range(len(sweep[0])):
+        selections = [target[order] for target in sweep]
+        values = [ev.score(s)["building_iou"] for s in selections]
+        rows.append(interpolate([s.mean() for s in selections], values, at))
+    return np.array(rows)
+
+
+def _resampled(table, ev, sweep, at, building):
+    """Bootstrap IoU at matched budgets, averaged over image orders."""
+    out = 0
+    for order in range(len(sweep[0])):
+        selections = [target[order] for target in sweep]
+        matrices = np.stack([_per_image(table, s) for s in selections])
+        ids = ev.ids
+        spent = np.array([[s[ids == i].sum() for i in dict.fromkeys(ids.tolist())]
+                          for s in selections])
+        out = out + bootstrap_curves(matrices, spent, ev.tiles, at, building)
+    return out / len(sweep[0])
+
+
+def matched(ctx):
+    """Every allocation method at realised rho exactly 0.1, 0.2, 0.3; chooses A7's K."""
+    at = ctx.budget["targets"]
+    a7 = "A7 self-adjusting threshold"
+    trials = {}
+    for multiplier in MULTIPLIERS:
+        parts, tables = _allocators(ctx, multiplier)
+        sweep = _sweep(tables["cv"], parts["cv"], a7)
+        trials[multiplier] = float(np.nanmean(
+            _curves(ctx.evaluator(tables["cv"]), sweep, at)))
+    best = max(trials, key=trials.get)
+    print("A7: mean CV IoU by K multiplier", {k: round(v, 3) for k, v in trials.items()},
+          "-> chosen", best)
+    path = ROOT / "results" / "chosen_signal" / f"{ctx.dataset}_a7.json"
+    with atomic_write(path) as tmp:
+        tmp.write_text(json.dumps({"multiplier": best, "signal_sd": ctx.signal_sd(),
+                                   "K": best * ctx.signal_sd(),
+                                   "cv_iou_by_multiplier": trials}), "utf-8")
+
+    parts, tables = _allocators(ctx, best)
+    rows, boot = [], []
+    compared = ["A3 controller", "A4 controller, image head", a7]
+    for data in ("val", "cv"):
+        ev = ctx.evaluator(tables[data])
+        resampled = {}
+        for method in METHODS:
+            sweep = _sweep(tables[data], parts[data], method)
+            values = _curves(ev, sweep, at)
+            for j, rho in enumerate(at):
+                rows.append({"data": data, "method": method, "rho": rho,
+                             ctx.metric: float(values[:, j].mean()),
+                             "sd_over_orders": float(values[:, j].std())})
+            if method in compared + ["A2 threshold"]:
+                resampled[method] = _resampled(tables[data], ev, sweep, at, ctx.building)
+        point = pd.DataFrame(rows)
+        point = point[point.data == data].set_index(["method", "rho"])[ctx.metric]
+        for method in compared:
+            difference = resampled[method] - resampled["A2 threshold"]
+            for j, rho in enumerate(at):
+                d = difference[:, j]
+                d = d[~np.isnan(d)]
+                p = 2 * min((d <= 0).sum() + 1, (d >= 0).sum() + 1) / (len(d) + 1)
+                boot.append({"data": data, "method": method, "rho": rho,
+                             "minus_A2": point[(method, rho)] - point[("A2 threshold", rho)],
+                             "ci_low": float(np.quantile(d, 0.025)),
+                             "ci_high": float(np.quantile(d, 0.975)),
+                             "p_value": float(min(p, 1.0)), "resamples": len(d)})
+    frame, boot = pd.DataFrame(rows), pd.DataFrame(boot)
+    boot["p_holm"] = holm(boot["p_value"])
+    ctx.save(frame, "matched_allocation")
+    ctx.save(boot, "matched_vs_a2")
+    print(frame.pivot_table(index=["data", "method"], columns="rho", values=ctx.metric,
+                            sort=False).round(2).to_string())
+    print(boot.round(3).to_string(index=False))
+
+
+def locobudget(ctx):
+    """Budget adherence when thresholds and controllers come from two other cities."""
+    if ctx.dataset != "inria":
+        raise SystemExit("leave-one-city-out is defined for Inria only")
+    table = ctx.table(["fold2", "val"])
+    pooled = np.concatenate([ctx.pooled("fold2"), ctx.pooled("val")])
+    image_city = table[0].groupby("image_id", sort=False)["city"].first().to_numpy()
+    column = ctx.chosen()["column"]
+    methods = ["A2 threshold", "A3 controller", "A4 controller, image head",
+               "A7 self-adjusting threshold"]
+    rows = []
+    for held in sorted(set(image_city)):
+        run = table[0]["city"].to_numpy() == held
+        calibration = subset(table, ~run)
+        allocator = Allocator(ctx, subset(table, run), calibration, pooled[image_city == held],
+                              pooled[image_city != held], float(calibration[0][column].std()))
+        for rho in ctx.budget["targets"]:
+            for method in methods:
+                for order, selected in enumerate(allocator(method, rho)):
+                    rows.append({"held_out_city": held, "method": method, "rho": rho,
+                                 "order": order, "rho_realised": float(selected.mean()),
+                                 "abs_deviation": abs(float(selected.mean()) - rho)})
+    frame = pd.DataFrame(rows)
+    ctx.save(frame, "loco_budget_runs")
+    summary = frame.groupby(["method", "rho"], sort=False)[
+        ["rho_realised", "abs_deviation"]].mean().reset_index()
+    ctx.save(summary, "loco_budget")
+    by_city = frame[frame.rho == 0.2].groupby(["method", "held_out_city"], sort=False)[
+        "rho_realised"].mean().unstack()
+    print(summary.round(4).to_string(index=False))
+    print("realised rho by held-out city at target 0.2")
+    print(by_city.round(3).to_string())
+
+
+def rule(ctx):
+    """Apply the pre-registered rule for the proposed allocation method (docs/gates.md)."""
+    adherence = pd.read_csv(OUT / "inria_loco_budget.csv")
+    adherence = adherence[np.isclose(adherence.rho, 0.2)].set_index("method")["abs_deviation"]
+    values = pd.read_csv(OUT / "inria_matched_allocation.csv")
+    values = values[(values.data == "cv") & np.isclose(values.rho, 0.2)]
+    values = values.set_index("method")[ctx.metric]
+    candidates = ["A3 controller", "A4 controller, image head", "A7 self-adjusting threshold"]
+    passing = [m for m in candidates if adherence[m] <= 0.02]
+    proposed = (max(passing, key=lambda m: values[m]) if passing
+                else min(candidates, key=lambda m: adherence[m]))
+    path = ROOT / "results" / "chosen_signal" / "proposed.json"
+    with atomic_write(path) as tmp:
+        tmp.write_text(json.dumps({"method": proposed, "qualifying": passing}), "utf-8")
+    lines = ["| method | LOCO mean abs deviation at 0.2 | qualifies (<= 0.02) | "
+             "CV IoU at matched 0.2 |", "|---|---|---|---|"]
+    lines += [f"| {m} | {adherence[m]:.4f} | {'yes' if m in passing else 'no'} | "
+              f"{values[m]:.2f} |" for m in candidates]
+    lines += [f"| A2 threshold (baseline) | {adherence['A2 threshold']:.4f} | - | "
+              f"{values['A2 threshold']:.2f} |", "",
+              f"**Proposed method by the rule: {proposed}.**"
+              + ("" if passing else " None qualified: smallest deviation.")]
+    append_gate(ROOT / "docs" / "gates.md", "Proposed allocation method", lines)
+    print("\n".join(lines))
 
 
 # ------------------------------------------------------------------ E12
@@ -437,8 +641,8 @@ def loco(ctx):
     print(table.round(3).to_string(index=False))
 
 
-STAGES = {"signal": signal, "baselines": baselines, "e6": e6, "target": target, "e12": e12,
-          "loco": loco}
+STAGES = {"signal": signal, "baselines": baselines, "matched": matched, "e6": e6,
+          "target": target, "e12": e12, "loco": loco, "locobudget": locobudget, "rule": rule}
 
 
 def main():
