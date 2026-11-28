@@ -12,6 +12,7 @@ import pandas as pd
 
 from gainnet.budget import controller as c4
 from gainnet.budget.signals import ScoreAdapter, image_estimates
+from gainnet.evaluation.statistics import holm, paired_bootstrap
 from gainnet.sim.simulator import simulate
 from gainnet.selector.train import load_splits
 from gainnet.utils import ROOT, atomic_write, git_commit, load_config, log_run
@@ -51,6 +52,28 @@ def allocate(val, init, scores_val, scores_init, is_utility, rho, budget_cfg):
         selected[order] = chosen
         out["A3 controller"].append(selected)
     return out
+
+
+def per_image(val, arrays, selected):
+    """(images, C, C) confusion matrices of one selection."""
+    ids = val["image_id"].to_numpy()
+    mixed = np.where(selected[:, None, None], arrays["confusion_refined"],
+                     arrays["confusion_coarse"])
+    return np.stack([mixed[ids == i].sum(0) for i in dict.fromkeys(ids.tolist())])
+
+
+def controller_vs_fixed(val, arrays, init, signals, budget_cfg):
+    """Paired bootstrap over images of A3 (first order, first seed) minus A1."""
+    rows = []
+    for name, seeds in signals.items():
+        for rho in budget_cfg["targets"]:
+            chosen = allocate(val, init, *seeds[0], rho, budget_cfg)
+            result = paired_bootstrap(per_image(val, arrays, chosen["A3 controller"][0]),
+                                      per_image(val, arrays, chosen["A1 fixed"][0]), 1)
+            rows.append({"signal": name, "rho": rho, **result})
+    frame = pd.DataFrame(rows)
+    frame["p_holm"] = holm(frame["p_value"])
+    return frame
 
 
 def main():
@@ -107,6 +130,11 @@ def main():
     with atomic_write(OUT / "e6_inria_val.csv") as tmp:
         table.reset_index().to_csv(tmp, index=False)
     print(table.round(3).to_string())
+    bootstrap = controller_vs_fixed(val_s, val_a, init_s, signals, budget_cfg)
+    with atomic_write(OUT / "e6_a3_vs_a1_bootstrap_inria_val.csv") as tmp:
+        bootstrap.to_csv(tmp, index=False)
+    print("\nA3 minus A1, building IoU points, bootstrap over 15 val images")
+    print(bootstrap.round(4).to_string(index=False))
     log_run(run_id="inria_e6_val", phase="E6", dataset=cfg["dataset"], git_commit=commit,
             config_path="configs/budget.yaml", seed="0,1,2", start_time=started,
             end_time=datetime.now().isoformat(timespec="seconds"), status="complete",
