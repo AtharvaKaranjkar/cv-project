@@ -1,5 +1,15 @@
 # STATUS
 
+## 2026-11-29 morning (deadline for experiments 20:00)
+
+- First freeze run once on test; results in `results/test/`, summary in `RESULTS_SUMMARY.md`.
+- Strong-base rule not met: no second freeze (`docs/gates.md`).
+- Running: 3x dense training (window `strong`, finishes about 13:45), then window `after3x`
+  (3x dense point, timing, figure a, summary). Resume 3x with
+  `.venv\Scripts\python scripts\launch.py strong scripts\queue_strong.py`.
+- Needs the team: back up `checkpoints/`; delete `kaggle.json` and expire the token; sign
+  this PC out of GitHub; literature check; inspect `results/figures/data_check/`.
+
 ## 2026-11-29, night: pre-freeze work
 
 **Read `FREEZE_SUMMARY.md`.** The project stops at the configuration freeze. Test data has
