@@ -55,6 +55,13 @@ def guard(args, out):
         raise SystemExit("test results exist; record why in docs/deviations.md, then --rerun")
 
 
+def pooled_features(ctx, split, scalars):
+    """Per-image features of a test table. ctx.pooled() refuses test splits."""
+    folder = ctx.directory / "shards" / f"{ctx.dataset}_{split}"
+    return np.stack([np.load(folder / f"image_{i}.npy")
+                     for i in dict.fromkeys(scalars["image_id"])])
+
+
 class Run:
     def __init__(self, dataset, dry_run):
         self.dry = dry_run
@@ -92,7 +99,8 @@ class Run:
         self.pipeline.table(dataset, split, 0, ids, f"{dataset}_coarse_A",
                             f"{dataset}_refiner_A", segmenters["thumbnail_long_side"],
                             segmenters["temperatures"]["A"], segmenters["class_weights"])
-        return load_table(ctx.directory, dataset, split), ctx.pooled(split)
+        table = load_table(ctx.directory, dataset, split)
+        return table, pooled_features(ctx, split, table[0])
 
     def learned(self, table):
         """{method: [scores per seed]} of the learned selectors, all as saved."""

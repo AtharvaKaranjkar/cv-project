@@ -263,9 +263,22 @@ budgets; allocation comparisons use `*_matched_allocation.csv` and `*_matched_vs
 | Added to the first test run | The full-resolution context-free dense point on Inria (earlier listed as not run, as E9). DeepGlobe has no dense models, so it has no dense points |
 | Wrong commit | Commit a1d5498 is titled "Pre-register the strong-base study" but only appended a duplicate of the selector-round section (a stale script was run). The next commit removes the duplicate and holds the pre-registration |
 
+## Figure definitions, fixed before any test result was read (2026-11-29T08:17)
+
+| Figure | Definition |
+|---|---|
+| (a) IoU against GFLOPs | A1, A2, A4 (and A6 as upper bound) over targets 0.01 to 1.00, with the dense points; val and test-unseen |
+| (b) Two example images | In each unseen city, the test-unseen image whose refine-all minus coarse building IoU (per image) is the lower median of that city. Selections are A2 and A4 at target 0.2, A4 with image-order seed 0; the pipeline error map is A4's |
+| (c) Recall by building size | The tables' bins: under 100, 100 to 399, 400 to 1599, 1600 pixels and up; only buildings fully inside one tile core (as the table builder counts them). Pipeline = A4 at target 0.2. Test-unseen |
+| (d) Realised against target | A2 and A4, targets 0.05 to 0.50, test-unseen, by city; A4 averaged over 5 image orders |
+| (e) Scatter and E12 | Entropy q90 against gain per tile, and the E12 curves; val and test-unseen |
+
+These figures use the test tables after the test run. They choose nothing.
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |
 |---|---|---|---|
 | 2026-11-27 | Pilot simulator test (0.0315 IoU points, limit 0.01) | Validation left models in training mode, so the reference refine-all result used a coarse model in the wrong mode | Gain tables and saved checkpoints were not affected. After the fix the difference was 0.0018 points |
+| 2026-11-29T08:19 | First start of the test run (08:14) | Reading the image features of a test table went through the loader that refuses test splits; the dry run used val and did not reach it | The run stopped after building the Inria test-unseen tables, before any test metric was computed or saved. Fixed in scripts/test_run.py, rehearsed with val data under test names, then re-run |
 | 2026-11-28 | Team review | The selector was trained on raw decoder features of two different segmenter pairs | Val build-up S1 to S5 of the first run is invalid; no test data involved |
