@@ -4,9 +4,13 @@
 
 - First freeze run once on test; results in `results/test/`, summary in `RESULTS_SUMMARY.md`.
 - Strong-base rule not met: no second freeze (`docs/gates.md`).
-- Running: 3x dense training (window `strong`, finishes about 13:45), then window `after3x`
-  (3x dense point, timing, figure a, summary). Resume 3x with
-  `.venv\Scripts\python scripts\launch.py strong scripts\queue_strong.py`.
+- 3x dense, timing and E9 (context-free pipeline, post-test ablation) are done and in
+  `RESULTS_SUMMARY.md`. Main finding: the context refiner is below the context-free one,
+  by 9.4 points on unseen cities.
+- Running (14:14): optional DeepGlobe 2x dense training (window `e9`, log
+  `results/logs/deepglobe_dense2x_coarse.train.log`), then scoring and summary. Resume with
+  `.venv\Scripts\python scripts\launch.py e9 scripts\queue_e9.py` (it would redo the E9
+  steps first).
 - Needs the team: back up `checkpoints/`; delete `kaggle.json` and expire the token; sign
   this PC out of GitHub; literature check; inspect `results/figures/data_check/`.
 
