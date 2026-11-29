@@ -308,3 +308,8 @@ inria_val_dryrun,2026-11-29,dryrun,inria,results/final_configs/inria.yaml,eeb02f
 inria_dense2x_coarse,2026-11-29,E2,inria,results/run_configs/inria_dense2x_coarse.yaml,f10b8130428ae7d30932f24207360fbebd005369,0,NVIDIA RTX 4500 Ada Generation,2026-11-28T23:43:52,2026-11-29T03:12:13,complete,
 inria_val_dryrun,2026-11-29,dryrun,inria,results/final_configs/inria.yaml,0d1c853470fee437c01b55787122f2abf1b3427f,"0,1,2",,2026-11-29T03:13:32,2026-11-29T03:13:56,complete,
 strong_refiner_check,2026-11-29,strong_base,inria,configs/pipeline_inria.yaml,7464590b91249b486be99dbc0e2e97793d18782e,0,,2026-11-29T08:15:02,2026-11-29T08:15:35,complete,
+inria_test-unseen_test,2026-11-29,test,inria,results/final_configs/inria.yaml,617c5cac94c55cce9cf41d90d2401162d69c25bf,"0,1,2",,2026-11-29T08:23:43,2026-11-29T08:26:51,complete,
+inria_test-seen_test,2026-11-29,test,inria,results/final_configs/inria.yaml,617c5cac94c55cce9cf41d90d2401162d69c25bf,"0,1,2",,2026-11-29T08:26:51,2026-11-29T08:28:34,complete,
+test_stats,2026-11-29,test,inria,results/final_configs/inria.yaml,617c5cac94c55cce9cf41d90d2401162d69c25bf-dirty,0,,2026-11-29T08:29:14,2026-11-29T08:29:52,complete,
+figures_de,2026-11-29,figures,inria,results/final_configs/inria.yaml,617c5cac94c55cce9cf41d90d2401162d69c25bf-dirty,0,,2026-11-29T08:30:07,2026-11-29T08:30:10,complete,
+deepglobe_test_test,2026-11-29,test,deepglobe,results/final_configs/deepglobe.yaml,617c5cac94c55cce9cf41d90d2401162d69c25bf,"0,1,2",,2026-11-29T08:28:42,2026-11-29T08:40:25,complete,
