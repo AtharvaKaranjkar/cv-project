@@ -329,3 +329,7 @@ e9_dense3x,2026-11-29,E9,inria,results/final_configs/inria.yaml,6f44f0e046135024
 e9_analyse,2026-11-29,E9,inria,results/final_configs/inria.yaml,6f44f0e04613502441c1c21c1269801bd468477a,0,,2026-11-29T14:07:51,2026-11-29T14:09:17,complete,
 e9_diagnose,2026-11-29,E9,inria,results/final_configs/inria.yaml,6f44f0e04613502441c1c21c1269801bd468477a,0,,2026-11-29T14:09:24,2026-11-29T14:10:49,complete,
 e9_figures,2026-11-29,E9,inria,results/final_configs/inria.yaml,6f44f0e04613502441c1c21c1269801bd468477a,0,,2026-11-29T14:10:56,2026-11-29T14:11:03,complete,
+deepglobe_dense2x_coarse,2026-11-29,optional,deepglobe,results/run_configs/deepglobe_dense2x_coarse.yaml,391a99552cb899094cac27a7ab87ebee96c3fa27,0,NVIDIA RTX 4500 Ada Generation,2026-11-29T14:12:23,2026-11-29T15:34:43,complete,
+dg_dense_train,2026-11-29,optional,deepglobe,configs/pipeline_deepglobe.yaml,6f44f0e04613502441c1c21c1269801bd468477a,0,,2026-11-29T14:11:14,2026-11-29T15:34:43,complete,
+dg_dense_score,2026-11-29,optional,deepglobe,configs/pipeline_deepglobe.yaml,388e57191d868a6f6bfc0da6347dd9bf60dbc52f,0,,2026-11-29T15:35:02,2026-11-29T15:38:57,complete,
+dg_dense_compare,2026-11-29,optional,deepglobe,configs/pipeline_deepglobe.yaml,388e57191d868a6f6bfc0da6347dd9bf60dbc52f,0,,2026-11-29T15:39:04,2026-11-29T15:41:20,complete,

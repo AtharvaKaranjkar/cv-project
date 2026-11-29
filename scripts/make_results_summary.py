@@ -76,16 +76,22 @@ def dg_dense_sentence():
         r = f.loc[method]
         parts.append(f"{short} {r.pipeline_miou:.2f} ({r.difference:+.2f}, 95% interval "
                      f"{r.ci_low:+.2f} to {r.ci_high:+.2f}, Holm p {r.p_holm:.3f})")
-    return (f"On DeepGlobe test at the cost of the 2x dense model (mIoU "
-            f"{f.iloc[0].dense2x_miou:.2f}): " + "; ".join(parts) + ".")
+    oracle = f.loc["A6 oracle allocation"]
+    return (f"**DeepGlobe is different.** On test at the cost of the 2x dense model (73 "
+            f"GFLOPs, mIoU {f.iloc[0].dense2x_miou:.2f}): " + "; ".join(parts)
+            + f". Neither is significant, so the two cannot be told apart; the A6 oracle allocation "
+              f"is {oracle.difference:+.2f} (significant), which needs ground truth. On val "
+              f"no method differs significantly (dense 2x 73.03, the split its checkpoint "
+              f"was picked on). One dense training run, context refiner only.")
 
 
 def plain_words():
     say("""## 1. Results in plain words
 
 **What the study set out to show did not hold up.** The planned context-conditioned
-refiner turned out to be a large weakness, and a dense model is more efficient than
-coarse-select-refine as built here. All Inria numbers are building IoU.
+refiner turned out to be a large weakness, and on Inria a dense model is more efficient
+than coarse-select-refine as built here (on DeepGlobe the two cannot be told apart). All Inria numbers
+are building IoU.
 
 ### 1.1 Context (E9): the coarse context hurts the refiner
 
@@ -208,12 +214,13 @@ higher-resolution dense model.
 
 **Not supportable:** that A4 is more accurate than a threshold, that learned selection
 beats entropy, that context conditioning helps, or that the pipeline is more efficient
-than a dense model.
+than a dense model (worse on Inria, not distinguishable on DeepGlobe).
 
 **Limits.** One training run per segmenter (selectors: 3 seeds); costs are GFLOPs unless
 time is stated; dense points are whole-image passes (tiled inference was not tested);
-bootstrap intervals cover image sampling only; the per-city budget behaviour, the context
-effect and the dense comparison rest on Inria with two unseen cities.
+bootstrap intervals cover image sampling only; the per-city budget behaviour and the
+context effect rest on Inria with two unseen cities (no context-free refiner was trained
+for DeepGlobe).
 """)
 
 
@@ -389,6 +396,9 @@ def dg_dense():
     say("## 7c. DeepGlobe 2x dense model (optional)")
     say()
     if path.exists():
+        say("B0 on 612 crops of 1224 thumbnails, fold-1, 20,000 iterations; checkpoint picked "
+            "on val. Run after the first test run.")
+        say()
         csv(path, "Pipeline minus the 2x dense model at equal cost (mIoU)")
     else:
         say("**Not done.**")
