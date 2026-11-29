@@ -19,7 +19,7 @@ import yaml
 
 import prefreeze as pf
 from gainnet.data.images import resolve_ids
-from gainnet.evaluation.segment import validate_coarse
+from gainnet.evaluation.segment import validate_coarse, validate_refiner
 from gainnet.evaluation.statistics import holm, iou_metric, paired_bootstrap
 from gainnet.pipeline import Pipeline, _LazyStore
 from gainnet.selector.heads import utility
@@ -247,26 +247,34 @@ class Run:
     # ------------------------------------------------------------------ dense baseline
 
     def dense(self, split):
-        entry = self.final.get("dense_baseline_2x")
-        if not entry:
-            return
-        check_hash(entry["path"], entry["sha256"])
-        model = self.pipeline.segmenter(entry["run_id"], False)
+        """Dense reference points: the 2x coarse pass and the context-free refiner on
+        every tile. Per-image confusion matrices are kept for the paired bootstrap."""
         store = _LazyStore(self.pipeline.data_dir, self.pipeline.store_class)
         ids = resolve_ids(split, self.pipeline.splits, allow_test=split != "val")
-        rows, total = [], 0
-        for image_id in ids:
-            matrix = validate_coarse(model, store, [image_id], self.pipeline.geometry,
-                                     entry["thumbnail_long_side"], self.ctx.device)
-            total = total + matrix
-            rows.append({"image_id": image_id,
-                         **{f"c{i}{j}": matrix[i, j] for i in range(len(matrix))
-                            for j in range(len(matrix))}})
-        self.save(pd.DataFrame(rows), split, "dense2x_confusion")
-        value = float(iou_metric(total, self.ctx.building))
-        self.save(pd.DataFrame([{"model": entry["run_id"], self.ctx.metric: value}]), split,
-                  "dense2x")
-        print(f"{split}: 2x dense baseline {value:.2f}")
+        geometry, device = self.pipeline.geometry, self.ctx.device
+        for key, name in (("dense_baseline_2x", "dense2x"),
+                          ("dense_full_resolution", "densefull")):
+            entry = self.final.get(key)
+            if not entry:
+                continue
+            check_hash(entry["path"], entry["sha256"])
+            model = self.pipeline.segmenter(entry["run_id"], False)
+            rows, total = [], 0
+            for image_id in ids:
+                if name == "dense2x":
+                    matrix = validate_coarse(model, store, [image_id], geometry,
+                                             entry["thumbnail_long_side"], device)
+                else:
+                    matrix = validate_refiner(model, store, [image_id], geometry, device)
+                total = total + matrix
+                rows.append({"image_id": image_id,
+                             **{f"c{i}{j}": matrix[i, j] for i in range(len(matrix))
+                                for j in range(len(matrix))}})
+            self.save(pd.DataFrame(rows), split, f"{name}_confusion")
+            value = float(iou_metric(total, self.ctx.building))
+            self.save(pd.DataFrame([{"model": entry["run_id"], self.ctx.metric: value}]),
+                      split, name)
+            print(f"{split}: {name} {value:.2f}", flush=True)
 
     # ------------------------------------------------------------------ one split
 

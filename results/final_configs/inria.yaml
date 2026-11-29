@@ -104,6 +104,10 @@ seeds:
 - 0
 - 1
 - 2
+dense_full_resolution:
+  run_id: inria_gate0_refiner_nocontext
+  path: checkpoints/inria_gate0_refiner_nocontext/best.pt
+  sha256: 6a25bdf78c05e8cffdde35f2d7c173ca916989570747cdf763acb5ef7793f701
 dense_baseline_2x:
   run_id: inria_dense2x_coarse
   thumbnail_long_side: 2048

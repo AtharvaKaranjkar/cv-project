@@ -52,7 +52,9 @@ Splits: Inria test-unseen (primary) and test-seen; DeepGlobe test.
   residual energy. **References:** random, error oracle, gain oracle, coarse only, refine all.
 - **Learned:** predicted error MLP, predicted gain MLP (3 seeds); Inria also the best
   learned GainNet variant, **(i) S1** (3 seeds, retrained; val scores identical to the round's).
-- **Dense baseline:** Inria B0 coarse at 2048 (fold 1), `inria_dense2x_coarse`.
+- **Dense baseline:** Inria B0 coarse at 2048 (fold 1), `inria_dense2x_coarse`; and the context-free full-resolution refiner on every tile
+  (`inria_gate0_refiner_nocontext`, val 74.05, about 1322 GFLOPs), added on 2026-11-29
+  before the test run (team instruction).
 - **Ranking budgets:** 0.1, 0.2, 0.3, 0.5 per image; also at matched total GFLOPs (0.1-0.3).
 - **Allocation:** A1, A2, A2 on raw entropy, A3, **A4**, A5, A6, A7 at 0.1, 0.2, 0.3. Matched
   budget IoU, and realised budget at the nominal target (including controller budget
@@ -60,7 +62,7 @@ Splits: Inria test-unseen (primary) and test-seen; DeepGlobe test.
 - **Also:** budget-to-target, E12 breakdowns, paired bootstrap with Holm.
 
 **Will not run:** C5; E3, E4, E5, E10 as test experiments (val / CV only); E8 robustness; B2
-coarse model; E9; DeepGlobe leave-one-city-out (no cities). E11 figures come afterwards;
+coarse model; the rest of E9; DeepGlobe leave-one-city-out (no cities). E11 figures come afterwards;
 wall-clock timing is still to be measured on an idle GPU.
 
 ## 3. Evidence behind each choice
@@ -176,7 +178,7 @@ of it, 20,000 iterations). Costs are model GFLOPs per image.
 | pipeline, gain oracle per image, rho 0.251 | 65.34 | 376 |
 | refine all (full resolution) | 72.71 | 1366 |
 
-Cost for the pipeline to reach 68.52: A2 546-552 GFLOPs (rho 0.385), A4 594 (rho 0.416),
+Cost for the pipeline to reach 68.52: A2 552 GFLOPs (rho 0.385), A4 594 (rho 0.416),
 A1 744 (rho 0.530), A6 oracle allocation 520 (rho 0.360).
 
 - At the budgets in this study (rho up to about 0.35), **the pipeline is less accurate than

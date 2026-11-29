@@ -81,6 +81,9 @@ def main():
             out["learned_models"]["best learned: (i) S1"] = {
                 seed: checkpoint(f"checkpoints/selector/final_S1_s{seed}.pt")
                 for seed in cfg["seeds"]}
+            out["dense_full_resolution"] = {
+                "run_id": "inria_gate0_refiner_nocontext",
+                **checkpoint("checkpoints/inria_gate0_refiner_nocontext/best.pt")}
             dense = ROOT / "checkpoints" / "inria_dense2x_coarse"
             if (dense / "DONE").exists():
                 out["dense_baseline_2x"] = {"run_id": "inria_dense2x_coarse",
