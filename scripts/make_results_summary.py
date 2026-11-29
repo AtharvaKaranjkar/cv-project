@@ -253,6 +253,43 @@ def strong_base():
         "Strong base against the dense line (difference with 95% interval)")
 
 
+def e9_section():
+    say("## 7b. E9: the pipeline with the context-free refiner")
+    say()
+    e9 = R / "e9"
+    if not (e9 / "free_vs_context.csv").exists():
+        say("**Not done.**")
+        say()
+        return
+    say("Completed after the first test run, no setting tuned on test (docs/deviations.md).")
+    say()
+    csv(e9 / "summary.csv", "Coarse only, refine-all, damage and capture by refiner")
+    am = pd.read_csv(e9 / "allocation_matched.csv")
+    for split in ["val", "cv", "test-unseen", "test-seen"]:
+        part = am[am.split == split].copy()
+        wide(part, ["refiner", "method"], "rho", "building_iou",
+             f"{split}: building IoU at matched realised budget (0.251 = cost of the 2x "
+             "dense model)")
+    csv(e9 / "free_vs_context.csv", "Context-free minus context pipeline at the same budget")
+    csv(e9 / "vs_dense2x.csv", "Pipelines minus the 2x dense model at equal cost")
+    csv(e9 / "allocation_nominal.csv", "Budget adherence at the nominal target")
+    csv(e9 / "refine_all_by_context.csv", "Refine-all building IoU by what the refiner is given")
+    csv(e9 / "context_by_coarse_iou.csv", "Same tiles, binned by coarse-model IoU on the tile")
+    for split in ["test-unseen", "test-seen"]:
+        csv(TEST / f"inria_{split}_dense3x.csv", f"3x dense model, {split}")
+
+
+def dg_dense():
+    path = R / "dg_dense" / "vs_pipeline.csv"
+    say("## 7c. DeepGlobe 2x dense model (optional)")
+    say()
+    if path.exists():
+        csv(path, "Pipeline minus the 2x dense model at equal cost (mIoU)")
+    else:
+        say("**Not done.**")
+        say()
+
+
 def validation():
     say("## 8. Validation and cross-validation results behind the choices")
     say()
@@ -305,7 +342,13 @@ def figures():
             ("e_entropy_vs_gain", "Tile entropy q90 against refinement gain, val and "
              "test-unseen."),
             ("e_e12_curves", "Oracle-gain capture by residual energy, coherence, boundary "
-             "share, building size and city.")]:
+             "share, building size and city."),
+            ("e9_iou_vs_gflops", "Building IoU against GFLOPs on test-unseen and "
+             "test-seen: pipeline with and without context, all dense points."),
+            ("e9_context_scatter", "Tile building IoU of the context refiner against "
+             "the context-free refiner, coloured by coarse-model IoU."),
+            ("e9_example_unseen", "One unseen-city image chosen by a fixed rule: image, "
+             "coarse, context refined, context-free refined, ground truth, with zoom.")]:
         say(f"- `{name}.png`: {caption}")
     say()
 
@@ -329,12 +372,15 @@ def unfinished():
              "stopped by its rule)", "C5 (not built: no learned encoder after the stop rule)",
              "E8 robustness and the B2 coarse model", "DeepGlobe dense models and timing",
              "Pair B on test", "UMAP of embeddings (F4) and the pipeline diagram (F1)",
-             "Strong base on test (rule not met)", "3x dense on test (belonged to the second "
-             "freeze)", "Literature check (team)"]
+             "Strong base on test (rule not met)", "Literature check (team)"]
     if not (STRONG / "dense_dense3x_val_confusion.csv").exists():
         items.insert(0, "3x dense point (training not finished)")
     if not (T / "timing_inria.csv").exists():
         items.insert(0, "Wall-clock time and peak memory")
+    if not (R / "e9" / "free_vs_context.csv").exists():
+        items.insert(0, "E9 (context-free refiner)")
+    if not (R / "dg_dense" / "vs_pipeline.csv").exists():
+        items.insert(0, "DeepGlobe 2x dense model (optional)")
     for item in items:
         say(f"- {item}")
 
@@ -346,7 +392,7 @@ def main():
         "metric: building IoU; DeepGlobe: mIoU.")
     say()
     for section in (plain_words, datasets, hardware, settings, test_results, e12, strong_base,
-                    validation, timing, figures, appendices, unfinished):
+                    e9_section, dg_dense, validation, timing, figures, appendices, unfinished):
         section()
     with atomic_write(ROOT / "RESULTS_SUMMARY.md") as tmp:
         tmp.write_text("\n".join(out) + "\n", encoding="utf-8")
