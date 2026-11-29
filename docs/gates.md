@@ -124,3 +124,48 @@ deviation. **A2 stays a baseline in all cases.** The rule is applied on Inria.
 | A2 threshold (baseline) | 0.1546 | - | 65.80 |
 
 **Proposed method by the rule: A4 controller, image head.**
+
+## Strong-base study: pre-registration (2026-11-29T08:12, team instruction, before any test run)
+
+Written before any test image has been scored for any method. Known when it was written:
+all val / CV results of the first freeze, including that the 2x dense B0 (68.52) beats the
+coarse-1024 pipeline at equal cost, and the Gate 0 val value of the context-free refiner
+on every tile (74.05). Inria only.
+
+**Pipeline.** Stage 1: the 2x dense B0 (`inria_dense2x_coarse`, fold 1) over the whole
+image at long side 2048. Tiles ranked by entropy q90 of the stage-1 output. Allocation A4
+(A1, A2 and A7 also reported). Refiner: full-resolution context refiner on 500-px tiles
+with a 70-px border.
+
+**Refiner rule.** Reuse `inria_refiner_A` with stage-1 probabilities as context if its
+val refine-all building IoU is at least **72.2**. Otherwise retrain a context refiner on
+fold 1 with stage-1 context.
+
+**Dense reference points** (all trained on fold 1): thumbnail coarse (1024), 2x (2048),
+3x (3072; B0 trained on 1024-px crops, same recipe as 2x) and full resolution (the
+context-free refiner `inria_gate0_refiner_nocontext` on every tile). If the refiner has
+to be retrained, 3x is not trained and the line runs from 2x to full resolution.
+
+**Success rule.** On val building IoU against GFLOPs, strong base (A4) lies above the
+straight line joining the neighbouring dense points by at least **0.5 IoU** at one or more
+budgets, with the same sign on fold-2 images. If it succeeds, strong base becomes the
+proposed method in a second freeze. Either way, all results are reported.
+
+**Details fixed here, where the instruction leaves them open**
+
+| Item | Definition |
+|---|---|
+| Budgets | Realised rho = 0.1, 0.2, 0.3, 0.5; IoU by interpolating the IoU-versus-realised-rho curve (mean over 5 image orders) |
+| "Same sign" | The strong-base minus line difference is also positive on fold-2 at the same budget where val shows at least +0.5 |
+| GFLOPs of a strong-base point | stage-1 pass + rho x 100 x one refiner tile |
+| Neighbouring dense points | The dense points next below and next above that cost, measured on the same split |
+| Fitting for val | Isotonic estimate, A4 head, thresholds, tau0 and running-mean start from fold-2 tables |
+| Fitting for fold-2 | The same quantities by 3-fold cross-validation over whole fold-2 images |
+| Fitting for test (only after a second freeze) | Isotonic estimate and head on fold-2; thresholds, tau0 and running-mean start from val |
+| Controller and A7 | eta 0.1, k_max 0.6, 5 image orders; A7 multiplier 0.5 (as the first freeze) times the sd of entropy q90 over fold-2 tiles (no fold-1 table is built: stage 1 was trained on fold 1) |
+| Stage-1 temperature | Fitted on val as for the other coarse models; entropy q90 as the table builder defines it |
+
+**What a second freeze would mean.** It is a second pass over the same test splits, after
+the first freeze's test results have been seen. The design, the rule and the details above
+are fixed now so that those results cannot shape them. The paper must say that strong base
+was pre-registered after the val dense-baseline result and tested second.

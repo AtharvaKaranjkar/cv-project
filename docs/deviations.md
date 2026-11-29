@@ -253,54 +253,15 @@ budgets; allocation comparisons use `*_matched_allocation.csv` and `*_matched_vs
 | Dry run | `--dry-run` scores val with the val calibration. It reproduced the val ranking, matched-budget, nominal-budget, matched-cost, budget-to-target and E12 tables with zero difference. Table building was rehearsed on 2 val images per dataset (zero difference); the separate-calibration path was run on fold-2 |
 | Not in the test run | C5; ablations E3, E4, E5, E10 (val / CV only; only the best learned variant, (i) S1, is a reported row); E8 robustness; B2 coarse model; E9 context-free refiner; E11 qualitative maps (made afterwards from the test tables); wall-clock timing |
 
-## Final selector round: rules fixed before any run (2026-11-28, team instruction)
+## Strong-base study and second test pass (2026-11-29T08:12, team instruction)
 
-One bounded round. No further selector variants are run afterwards. No test data is used.
-
-**Selector choices follow cross-validation (CV), not val.** Val is the final check. The
-CV protocol is the one recorded above and is unchanged, so val still picks the epoch and
-lambda inside each fit.
-
-**CV measure.** Mean oracle-gain capture over rho 0.1, 0.2, 0.3 of the held-out scores on
-the **fold-2 images** (the only set every variant shares), mean and sd over 3 seeds.
-Reference: raw entropy (`entropy_mean`) on the same images.
-
-**Variants (four).**
-- (i) and (ii) as above, each taken as its mean over S1 to S5.
-- R+: a ranker with one hidden layer of 32 units on entropy mean and q90, margin mean,
-  residual energy mean and max (log), coherence mean, edge density and the coarse class
-  histogram, standardised with training statistics. Trained on folds 1 and 2.
-- R-: the same without the three residual inputs (isolates C1).
-
-**Ranker training.** Logistic loss on all pairs of tiles of one image, weighted by the
-gain difference; 8 images per batch; AdamW, learning rate 1e-3, weight decay 1e-4; same
-early stopping. Its score is not a utility: tiles are not skipped for being <= 0.
-
-**Size-head initialisation (deviation).** mu+ and mu- start at the mean g_t of the
-training tiles of each fit (final-layer weights zero, bias = inverse softplus).
-
-**Stop rule.** A variant passes if its mean CV capture is at least raw entropy + 0.02.
-- If none passes: in-image ranking is frozen to the best simple signal under matched
-  cost, the GainNet ranking result is recorded as negative in `docs/gates.md`, and work
-  continues with C4, E12, Gate 2 and cost.
-- If one passes: greedy (one setting at a time) search on the best passing variant only,
-  at most 1 hour, accepting a change only if mean CV capture rises. (i), (ii): start from
-  S5 and go through learning rate, alpha_map, alpha_contrast, temperature, gamma.
-  Rankers: learning rate {3e-3, 1e-3, 3e-4}, weight decay {1e-4, 1e-2}.
-
-**Simple signals and matched cost.** Entropy (raw, calibrated), q90, margin, cross-scale,
-RUE-style, residual energy. Budget = coarse + rho x tiles x refine GFLOPs; a signal with
-an extra cost refines floor((budget - coarse - signal) / refine) tiles per image. The best
-is chosen by capture on fold-2 images; val is reported as the check.
-
-**C4 and E6 with any score.** A utility keeps the plan's rule (G_hat = mean max(U, 0),
-skip U <= 0). Any other score keeps its own ranking, and its per-tile gain estimate is an
-isotonic regression of max(g_t, 0) on the score, fitted on fold-2 tiles (held-out scores
-for learned scores); G_hat is the image mean of that estimate. E6 runs on val with five
-random image orders; the running mean and the A2 threshold start from fold-2 tiles
-because starting them from val would be circular. A4 (image head, on the cut list) is
-left out. "Best learned score" = the single trained design with the highest mean CV
-capture.
+| Item | Deviation |
+|---|---|
+| New method | The strong-base pipeline is not in PLAN.md. Pre-registration: docs/gates.md |
+| Second test evaluation | PLAN.md Section 14 says all methods are run once on test. A second run, for strong base and the dense points only, is allowed if strong base is frozen by 17:00 on 2026-11-29. No setting of the first freeze changes after its test run |
+| Deadline | Experiments stop at 20:00 on 2026-11-29; anything unfinished is listed in RESULTS_SUMMARY.md |
+| Added to the first test run | The full-resolution context-free dense point on Inria (earlier listed as not run, as E9). DeepGlobe has no dense models, so it has no dense points |
+| Wrong commit | Commit a1d5498 is titled "Pre-register the strong-base study" but only appended a duplicate of the selector-round section (a stale script was run). The next commit removes the duplicate and holds the pre-registration |
 
 ## Bugs found and fixed
 
