@@ -284,6 +284,26 @@ These figures use the test tables after the test run. They choose nothing.
 | Strong-base verdict before 3x finished | See docs/gates.md |
 | Small-building recall | Inria labels hold many fragments: on test-unseen 13,336 label components are under 100 px, 5,037 of them under 10 px. They count as buildings in the PLAN metric (under 400 px), and almost none is detected by any method |
 
+## E9: completed after the first test run (2026-11-29T09:31, team instruction)
+
+E9 is a planned ablation ("Should") that was listed as not run in the first freeze. It is
+completed **after** the first test run, on the same test splits. **No setting is tuned on
+test.** Written before any E9 result existed. Known at that time: all first-freeze test
+results, including that the context-free refiner on every tile beats context refine-all.
+
+| Item | Definition |
+|---|---|
+| Pipeline | `inria_gate0_refiner_nocontext` (fold 1, from Gate 0) in place of refiner A. Same coarse A, thumbnail 1024, temperature, class weights, tiles and table builder |
+| Frozen from the first freeze | Score = entropy q90 of the coarse output; A1, A2, A4, A5, A6; budgets 0.1, 0.2, 0.3, 0.5; controller eta 0.1, k_max 0.6, 5 image orders |
+| Fitting | As in the first freeze, on the context-free tables: isotonic estimate and A4 head from fold-2; thresholds and starts from val for test, from fold-2 for val; 3-fold CV over fold-2 images for "CV" |
+| Comparisons | Matched realised budget; against the context pipeline at the same budget (same GFLOPs) and against the 2x dense model at equal cost (rho 0.251); paired bootstrap over images, 10,000, Holm within each table |
+| Context diagnosis | Tiles binned by coarse building IoU on the tile (0 to 1 in steps of 0.2; tiles with no building in truth or coarse prediction apart); pooled IoU of each refiner per bin; val and test-unseen |
+| Added to the diagnosis | Refiner A with uniform probabilities as context (a form it saw in 30 percent of training), on val and test-unseen, to separate wrong context content from the other differences between the two refiners. Not asked for by the team |
+| 3x dense on test | Scored on test-unseen and test-seen for the new figures |
+| Qualitative example | The test-unseen image with the lower-median difference (context-free minus context refine-all building IoU, per image). Zoom: the 2 x 2 tile block where the two refined predictions differ in the most pixels |
+| E12 | Already complete on val and test in the first freeze (distance to boundary as boundary-pixel-share deciles and a within-3-px table) |
+| DeepGlobe 2x dense (optional) | B0 on 612 crops of 1224 thumbnails, fold 1, iterations and settings as the 612 coarse model; scored on val and test; compared with the pipeline at equal cost |
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |
