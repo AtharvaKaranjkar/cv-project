@@ -275,6 +275,15 @@ budgets; allocation comparisons use `*_matched_allocation.csv` and `*_matched_vs
 
 These figures use the test tables after the test run. They choose nothing.
 
+## Notes added on 2026-11-29T09:20
+
+| Item | Note |
+|---|---|
+| 3x dense cost | A single B0 pass at 3072 is 1594 GFLOPs (cost = 27.33 P + 16.64 P^2, P in units of 1024^2 pixels; exact at 512, 1024, 1536, 2048). Attention grows with the square of the pixel count |
+| Dense points are whole-image passes | Tiled inference of the same dense models would likely cost less. Not tested |
+| Strong-base verdict before 3x finished | See docs/gates.md |
+| Small-building recall | Inria labels hold many fragments: on test-unseen 13,336 label components are under 100 px, 5,037 of them under 10 px. They count as buildings in the PLAN metric (under 400 px), and almost none is detected by any method |
+
 ## Bugs found and fixed
 
 | Date | Found by | Bug | Effect |

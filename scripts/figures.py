@@ -130,6 +130,7 @@ def figure_a(splits):
         axis.set_xlabel("GFLOPs per image")
     axes[0].set_ylabel("building IoU (%)")
     axes[1].legend(loc="lower right", fontsize=8)
+    axes[0].legend(loc="lower right", fontsize=8)    # val also has strong base
     save(figure, pd.DataFrame(rows), "a_iou_vs_gflops")
 
 
@@ -162,7 +163,7 @@ def figure_b(splits):
     coarse = p.segmenter("inria_coarse_A", False)
     refiner = p.segmenter("inria_refiner_A", True)
     geometry, boxes = p.geometry, tile_boxes(5000, 500)
-    titles = ["image", "lost detail (residual energy)", "A2 tiles", "A4 tiles",
+    titles = ["image", "lost detail (darker = more)", "A2 tiles", "A4 tiles",
               "coarse errors", "pipeline (A4) errors", "refine-all errors"]
     figure, axes = plt.subplots(len(chosen), 7, figsize=(21, 3.4 * len(chosen)))
     rows = []

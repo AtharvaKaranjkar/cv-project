@@ -1,0 +1,7 @@
+split,model,gflops,building_iou
+val,thumbnail coarse (1024),43.977,59.43900839780336
+val,dense 2x (2048),375.624,68.51599343864825
+val,"full resolution, context-free",1321.71776,74.04664709593311
+fold2,thumbnail coarse (1024),43.977,60.34921580854204
+fold2,dense 2x (2048),375.624,70.62938311654402
+fold2,"full resolution, context-free",1321.71776,76.18613385926584

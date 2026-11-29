@@ -198,3 +198,9 @@ If the team confirms, the test run is (once, about an hour, estimate):
 
 No setting changes afterwards. If it stops partway, built tile tables are reused; rerun with
 `--rerun` after recording the reason.
+
+## 7. Added after the first test run (2026-11-29T09:20)
+
+- The first freeze was run once on test on 2026-11-29 (`results/test/`).
+- **No second freeze.** The pre-registered strong-base success rule was not met
+  (`docs/gates.md`). Nothing in sections 1 to 6 was changed after the test run.

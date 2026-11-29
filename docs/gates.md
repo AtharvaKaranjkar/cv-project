@@ -169,3 +169,27 @@ proposed method in a second freeze. Either way, all results are reported.
 the first freeze's test results have been seen. The design, the rule and the details above
 are fixed now so that those results cannot shape them. The paper must say that strong base
 was pre-registered after the val dense-baseline result and tested second.
+
+## Strong-base success rule (2026-11-29T09:20): NOT MET
+
+| split | rho | GFLOPs | strong base (A4) | dense line | difference | 95% interval |
+|---|---|---|---|---|---|---|
+| val | 0.1 | 508 | 69.52 | 69.29 | +0.23 | [+0.06, +0.48] |
+| val | 0.2 | 640 | 70.39 | 70.06 | +0.33 | [+0.02, +0.74] |
+| val | 0.3 | 772 | 71.15 | 70.83 | +0.32 | [-0.08, +0.83] |
+| val | 0.5 | 1036 | 72.21 | 72.38 | -0.17 | [-0.50, +0.13] |
+| fold2 | 0.1 | 508 | 71.93 | 71.41 | +0.53 | [+0.32, +0.77] |
+| fold2 | 0.2 | 640 | 72.86 | 72.18 | +0.68 | [+0.38, +1.02] |
+| fold2 | 0.3 | 772 | 73.70 | 72.96 | +0.74 | [+0.38, +1.13] |
+| fold2 | 0.5 | 1036 | 74.75 | 74.51 | +0.24 | [-0.10, +0.60] |
+
+On val the largest difference is +0.33 (rho 0.2), below the pre-registered 0.5. **No
+second freeze; strong base is not run on test** and is reported as val-only exploratory.
+
+Stated for completeness, not used for the decision: with the A2 threshold instead of A4,
+strong base is +0.51 (rho 0.2), +0.62 (0.3) and +0.62 (0.5) above the line on val and
++0.77, +0.89, +0.66 on fold-2. The rule was fixed for A4 and is not changed.
+
+The 3x dense point cannot change the verdict: it costs 1594 GFLOPs, more than full
+resolution (1322), so it neighbours no strong-base budget. The verdict was therefore
+taken before 3x training finished.
