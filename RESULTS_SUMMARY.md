@@ -1516,7 +1516,439 @@ Pre-registered in docs/gates.md before any test run. **Rule not met.** The stron
 
 ## 7b. E9: the pipeline with the context-free refiner
 
-**Not done.**
+Completed after the first test run, no setting tuned on test (docs/deviations.md).
+
+**Coarse only, refine-all, damage and capture by refiner**
+
+| split | refiner | coarse_only | refine_all | damage_rate_all_tiles | capture_q90_at_0.2 | damage_rate_q90_at_0.2 | small_recall_refine_all |
+|---|---|---|---|---|---|---|---|
+| val | context-free | 59.44 | 74.05 | 0.019 | 0.790 | 0.007 | 0.376 |
+| val | context | 59.44 | 72.71 | 0.011 | 0.818 | 0.003 | 0.333 |
+| cv | context-free | 60.35 | 76.19 | 0.036 | 0.736 | 0.012 | 0.295 |
+| cv | context | 60.35 | 74.54 | 0.023 | 0.772 | 0.009 | 0.255 |
+| test-unseen | context-free | 43.13 | 69.50 | 0.030 | 0.703 | 0.012 | 0.083 |
+| test-unseen | context | 43.13 | 60.12 | 0.023 | 0.704 | 0.010 | 0.057 |
+| test-seen | context-free | 61.24 | 74.83 | 0.025 | 0.776 | 0.027 | 0.321 |
+| test-seen | context | 61.24 | 73.65 | 0.012 | 0.805 | 0.010 | 0.273 |
+
+**val: building IoU at matched realised budget (0.251 = cost of the 2x dense model)**
+
+| refiner | method | 0.1 | 0.2 | 0.251 | 0.3 | 0.5 |
+|---|---|---|---|---|---|---|
+| context-free | A1 fixed | 61.91 | 63.94 | 64.86 | 65.80 | 68.85 |
+| context-free | A2 threshold | 62.31 | 64.98 | 66.31 | 67.45 | 71.59 |
+| context-free | A4 controller, image head | 62.31 | 64.91 | 66.13 | 67.23 | 70.25 |
+| context-free | A5 global top-K | 62.32 | 65.03 | 66.29 | 67.46 | 71.59 |
+| context-free | A6 oracle allocation | 62.75 | 65.35 | 66.61 | 68.00 | 72.03 |
+| context | A1 fixed | 61.64 | 63.51 | 64.34 | 65.19 | 68.04 |
+| context | A2 threshold | 62.26 | 64.72 | 65.90 | 66.96 | 70.64 |
+| context | A4 controller, image head | 62.09 | 64.49 | 65.61 | 66.62 | 69.35 |
+| context | A5 global top-K | 62.27 | 64.74 | 65.90 | 66.97 | 70.65 |
+| context | A6 oracle allocation | 62.47 | 65.10 | 66.29 | 67.45 | 70.97 |
+
+**cv: building IoU at matched realised budget (0.251 = cost of the 2x dense model)**
+
+| refiner | method | 0.1 | 0.2 | 0.251 | 0.3 | 0.5 |
+|---|---|---|---|---|---|---|
+| context-free | A1 fixed | 63.22 | 65.56 | 66.69 | 67.70 | 71.53 |
+| context-free | A2 threshold | 63.56 | 66.40 | 67.77 | 69.13 | 73.41 |
+| context-free | A4 controller, image head | 63.69 | 66.52 | 67.90 | 69.09 | 72.42 |
+| context-free | A5 global top-K | 63.66 | 66.37 | 67.82 | 69.14 | 73.35 |
+| context-free | A6 oracle allocation | 64.43 | 67.60 | 69.00 | 70.17 | 73.95 |
+| context | A1 fixed | 62.90 | 65.00 | 65.94 | 66.82 | 70.27 |
+| context | A2 threshold | 63.30 | 65.80 | 67.03 | 68.16 | 71.95 |
+| context | A4 controller, image head | 63.30 | 65.78 | 67.01 | 68.14 | 71.15 |
+| context | A5 global top-K | 63.37 | 65.79 | 67.02 | 68.17 | 71.91 |
+| context | A6 oracle allocation | 63.86 | 66.66 | 67.94 | 68.98 | 72.39 |
+
+**test-unseen: building IoU at matched realised budget (0.251 = cost of the 2x dense model)**
+
+| refiner | method | 0.1 | 0.2 | 0.251 | 0.3 | 0.5 |
+|---|---|---|---|---|---|---|
+| context-free | A1 fixed | 47.53 | 51.44 | 53.21 | 54.90 | 60.92 |
+| context-free | A2 threshold | 50.79 | 57.12 | 59.58 | 61.47 | 67.26 |
+| context-free | A4 controller, image head | 49.11 | 54.57 | 57.10 | 59.14 | 63.03 |
+| context-free | A5 global top-K | 50.78 | 57.14 | 59.56 | 61.47 | 67.24 |
+| context-free | A6 oracle allocation | 52.15 | 58.67 | 61.20 | 63.24 | 68.20 |
+| context | A1 fixed | 46.07 | 48.61 | 49.75 | 50.83 | 54.67 |
+| context | A2 threshold | 47.82 | 51.65 | 53.25 | 54.53 | 58.62 |
+| context | A4 controller, image head | 46.97 | 50.41 | 52.02 | 53.36 | 56.02 |
+| context | A5 global top-K | 47.82 | 51.66 | 53.24 | 54.52 | 58.61 |
+| context | A6 oracle allocation | 48.36 | 52.49 | 54.16 | 55.57 | 59.31 |
+
+**test-seen: building IoU at matched realised budget (0.251 = cost of the 2x dense model)**
+
+| refiner | method | 0.1 | 0.2 | 0.251 | 0.3 | 0.5 |
+|---|---|---|---|---|---|---|
+| context-free | A1 fixed | 63.75 | 65.75 | 66.74 | 67.64 | 70.65 |
+| context-free | A2 threshold | 64.11 | 66.80 | 67.95 | 69.21 | 73.31 |
+| context-free | A4 controller, image head | 64.34 | 66.84 | 68.02 | 69.14 | 71.82 |
+| context-free | A5 global top-K | 64.12 | 66.81 | 67.95 | 69.26 | 73.30 |
+| context-free | A6 oracle allocation | 64.68 | 67.42 | 68.66 | 69.81 | 73.64 |
+| context | A1 fixed | 63.53 | 65.34 | 66.22 | 67.03 | 69.73 |
+| context | A2 threshold | 63.98 | 66.41 | 67.47 | 68.60 | 72.26 |
+| context | A4 controller, image head | 64.03 | 66.27 | 67.35 | 68.37 | 70.85 |
+| context | A5 global top-K | 63.99 | 66.42 | 67.46 | 68.64 | 72.26 |
+| context | A6 oracle allocation | 64.36 | 66.81 | 68.00 | 69.04 | 72.54 |
+
+**Context-free minus context pipeline at the same budget**
+
+| split | method | rho | context_free | context | difference | ci_low | ci_high | p_value | p_holm |
+|---|---|---|---|---|---|---|---|---|---|
+| val | A1 fixed | 0.100 | 61.91 | 61.64 | 0.271 | 0.123 | 0.536 | 2.0e-04 | 0.005 |
+| val | A1 fixed | 0.200 | 63.94 | 63.51 | 0.432 | 0.194 | 0.814 | 2.0e-04 | 0.005 |
+| val | A1 fixed | 0.251 | 64.86 | 64.34 | 0.519 | 0.236 | 0.955 | 4.0e-04 | 0.007 |
+| val | A1 fixed | 0.300 | 65.80 | 65.19 | 0.610 | 0.294 | 1.091 | 2.0e-04 | 0.005 |
+| val | A1 fixed | 0.500 | 68.85 | 68.04 | 0.806 | 0.404 | 1.377 | 2.0e-04 | 0.005 |
+| val | A2 threshold | 0.100 | 62.31 | 62.26 | 0.049 | -0.188 | 0.374 | 0.528 | 1.000 |
+| val | A2 threshold | 0.200 | 64.98 | 64.72 | 0.267 | -0.117 | 0.817 | 0.137 | 0.683 |
+| val | A2 threshold | 0.251 | 66.31 | 65.90 | 0.404 | -0.005 | 1.035 | 0.058 | 0.526 |
+| val | A2 threshold | 0.300 | 67.45 | 66.96 | 0.494 | 0.084 | 1.197 | 0.027 | 0.326 |
+| val | A2 threshold | 0.500 | 71.59 | 70.64 | 0.945 | 0.424 | 1.820 | 2.0e-04 | 0.005 |
+| val | A4 controller, image head | 0.100 | 62.31 | 62.09 | 0.224 | 0.052 | 0.567 | 0.008 | 0.107 |
+| val | A4 controller, image head | 0.200 | 64.91 | 64.49 | 0.421 | 0.118 | 0.953 | 0.004 | 0.059 |
+| val | A4 controller, image head | 0.251 | 66.13 | 65.61 | 0.514 | 0.155 | 1.085 | 0.003 | 0.051 |
+| val | A4 controller, image head | 0.300 | 67.23 | 66.62 | 0.612 | 0.195 | 1.230 | 0.002 | 0.026 |
+| val | A4 controller, image head | 0.500 | 70.25 | 69.35 | 0.901 | 0.399 | 1.416 | 3.1e-04 | 0.006 |
+| val | A5 global top-K | 0.100 | 62.32 | 62.27 | 0.051 | -0.192 | 0.386 | 0.534 | 1.000 |
+| val | A5 global top-K | 0.200 | 65.03 | 64.74 | 0.293 | -0.118 | 0.816 | 0.138 | 0.683 |
+| val | A5 global top-K | 0.251 | 66.29 | 65.90 | 0.389 | -0.006 | 1.036 | 0.061 | 0.526 |
+| val | A5 global top-K | 0.300 | 67.46 | 66.97 | 0.494 | 0.083 | 1.195 | 0.027 | 0.326 |
+| val | A5 global top-K | 0.500 | 71.59 | 70.65 | 0.942 | 0.423 | 1.822 | 2.0e-04 | 0.005 |
+| val | A6 oracle allocation | 0.100 | 62.75 | 62.47 | 0.278 | 0.014 | 0.537 | 0.041 | 0.414 |
+| val | A6 oracle allocation | 0.200 | 65.35 | 65.10 | 0.258 | -0.074 | 0.948 | 0.121 | 0.683 |
+| val | A6 oracle allocation | 0.251 | 66.61 | 66.29 | 0.319 | -0.075 | 1.167 | 0.114 | 0.683 |
+| val | A6 oracle allocation | 0.300 | 68.00 | 67.45 | 0.555 | -0.034 | 1.371 | 0.075 | 0.526 |
+| val | A6 oracle allocation | 0.500 | 72.03 | 70.97 | 1.064 | 0.471 | 1.905 | 4.0e-04 | 0.007 |
+| cv | A1 fixed | 0.100 | 63.22 | 62.90 | 0.326 | 0.250 | 0.412 | 2.0e-04 | 0.005 |
+| cv | A1 fixed | 0.200 | 65.56 | 65.00 | 0.567 | 0.438 | 0.740 | 2.0e-04 | 0.005 |
+| cv | A1 fixed | 0.251 | 66.69 | 65.94 | 0.751 | 0.564 | 0.980 | 2.0e-04 | 0.005 |
+| cv | A1 fixed | 0.300 | 67.70 | 66.82 | 0.879 | 0.658 | 1.162 | 2.0e-04 | 0.005 |
+| cv | A1 fixed | 0.500 | 71.53 | 70.27 | 1.259 | 0.974 | 1.605 | 2.0e-04 | 0.005 |
+| cv | A2 threshold | 0.100 | 63.56 | 63.30 | 0.265 | 0.206 | 0.395 | 2.0e-04 | 0.005 |
+| cv | A2 threshold | 0.200 | 66.40 | 65.80 | 0.600 | 0.414 | 0.829 | 2.0e-04 | 0.005 |
+| cv | A2 threshold | 0.251 | 67.77 | 67.03 | 0.735 | 0.545 | 1.111 | 2.0e-04 | 0.005 |
+| cv | A2 threshold | 0.300 | 69.13 | 68.16 | 0.979 | 0.667 | 1.306 | 2.0e-04 | 0.005 |
+| cv | A2 threshold | 0.500 | 73.41 | 71.95 | 1.461 | 1.099 | 1.886 | 2.0e-04 | 0.005 |
+| cv | A4 controller, image head | 0.100 | 63.69 | 63.30 | 0.397 | 0.282 | 0.539 | 2.0e-04 | 0.005 |
+| cv | A4 controller, image head | 0.200 | 66.52 | 65.78 | 0.740 | 0.516 | 1.035 | 2.0e-04 | 0.005 |
+| cv | A4 controller, image head | 0.251 | 67.90 | 67.01 | 0.889 | 0.607 | 1.215 | 2.0e-04 | 0.005 |
+| cv | A4 controller, image head | 0.300 | 69.09 | 68.14 | 0.947 | 0.683 | 1.296 | 2.0e-04 | 0.005 |
+| cv | A4 controller, image head | 0.500 | 72.42 | 71.15 | 1.271 | 0.967 | 1.619 | 2.0e-04 | 0.005 |
+| cv | A5 global top-K | 0.100 | 63.66 | 63.37 | 0.292 | 0.211 | 0.403 | 2.0e-04 | 0.005 |
+| cv | A5 global top-K | 0.200 | 66.37 | 65.79 | 0.581 | 0.421 | 0.871 | 2.0e-04 | 0.005 |
+| cv | A5 global top-K | 0.251 | 67.82 | 67.02 | 0.798 | 0.548 | 1.098 | 2.0e-04 | 0.005 |
+| cv | A5 global top-K | 0.300 | 69.14 | 68.17 | 0.969 | 0.697 | 1.275 | 2.0e-04 | 0.005 |
+| cv | A5 global top-K | 0.500 | 73.35 | 71.91 | 1.445 | 1.089 | 1.880 | 2.0e-04 | 0.005 |
+| cv | A6 oracle allocation | 0.100 | 64.43 | 63.86 | 0.571 | 0.322 | 0.860 | 2.0e-04 | 0.005 |
+| cv | A6 oracle allocation | 0.200 | 67.60 | 66.66 | 0.943 | 0.630 | 1.264 | 2.0e-04 | 0.005 |
+| cv | A6 oracle allocation | 0.251 | 69.00 | 67.94 | 1.062 | 0.752 | 1.406 | 2.0e-04 | 0.005 |
+| cv | A6 oracle allocation | 0.300 | 70.17 | 68.98 | 1.188 | 0.849 | 1.521 | 2.0e-04 | 0.005 |
+| cv | A6 oracle allocation | 0.500 | 73.95 | 72.39 | 1.562 | 1.172 | 1.951 | 2.0e-04 | 0.005 |
+| test-unseen | A1 fixed | 0.100 | 47.53 | 46.07 | 1.454 | 1.288 | 1.640 | 2.0e-04 | 0.005 |
+| test-unseen | A1 fixed | 0.200 | 51.44 | 48.61 | 2.83 | 2.53 | 3.13 | 2.0e-04 | 0.005 |
+| test-unseen | A1 fixed | 0.251 | 53.21 | 49.75 | 3.46 | 3.10 | 3.82 | 2.0e-04 | 0.005 |
+| test-unseen | A1 fixed | 0.300 | 54.90 | 50.83 | 4.07 | 3.65 | 4.47 | 2.0e-04 | 0.005 |
+| test-unseen | A1 fixed | 0.500 | 60.92 | 54.67 | 6.25 | 5.62 | 6.81 | 2.0e-04 | 0.005 |
+| test-unseen | A2 threshold | 0.100 | 50.79 | 47.82 | 2.97 | 2.49 | 3.59 | 2.0e-04 | 0.005 |
+| test-unseen | A2 threshold | 0.200 | 57.12 | 51.65 | 5.47 | 4.68 | 6.25 | 2.0e-04 | 0.005 |
+| test-unseen | A2 threshold | 0.251 | 59.58 | 53.25 | 6.33 | 5.42 | 7.18 | 2.0e-04 | 0.005 |
+| test-unseen | A2 threshold | 0.300 | 61.47 | 54.53 | 6.95 | 5.97 | 7.84 | 2.0e-04 | 0.005 |
+| test-unseen | A2 threshold | 0.500 | 67.26 | 58.62 | 8.64 | 7.60 | 9.58 | 2.0e-04 | 0.005 |
+| test-unseen | A4 controller, image head | 0.100 | 49.11 | 46.97 | 2.14 | 1.840 | 2.49 | 2.0e-04 | 0.005 |
+| test-unseen | A4 controller, image head | 0.200 | 54.57 | 50.41 | 4.16 | 3.60 | 4.73 | 2.0e-04 | 0.005 |
+| test-unseen | A4 controller, image head | 0.251 | 57.10 | 52.02 | 5.07 | 4.43 | 5.70 | 2.0e-04 | 0.005 |
+| test-unseen | A4 controller, image head | 0.300 | 59.14 | 53.36 | 5.78 | 5.07 | 6.41 | 2.0e-04 | 0.005 |
+| test-unseen | A4 controller, image head | 0.500 | 63.03 | 56.02 | 7.01 | 6.29 | 7.66 | 2.0e-04 | 0.005 |
+| test-unseen | A5 global top-K | 0.100 | 50.78 | 47.82 | 2.96 | 2.48 | 3.58 | 2.0e-04 | 0.005 |
+| test-unseen | A5 global top-K | 0.200 | 57.14 | 51.66 | 5.48 | 4.68 | 6.25 | 2.0e-04 | 0.005 |
+| test-unseen | A5 global top-K | 0.251 | 59.56 | 53.24 | 6.32 | 5.43 | 7.17 | 2.0e-04 | 0.005 |
+| test-unseen | A5 global top-K | 0.300 | 61.47 | 54.52 | 6.94 | 5.97 | 7.83 | 2.0e-04 | 0.005 |
+| test-unseen | A5 global top-K | 0.500 | 67.24 | 58.61 | 8.63 | 7.60 | 9.57 | 2.0e-04 | 0.005 |
+| test-unseen | A6 oracle allocation | 0.100 | 52.15 | 48.36 | 3.80 | 3.23 | 4.41 | 2.0e-04 | 0.005 |
+| test-unseen | A6 oracle allocation | 0.200 | 58.67 | 52.49 | 6.18 | 5.40 | 6.97 | 2.0e-04 | 0.005 |
+| test-unseen | A6 oracle allocation | 0.251 | 61.20 | 54.16 | 7.04 | 6.18 | 7.84 | 2.0e-04 | 0.005 |
+| test-unseen | A6 oracle allocation | 0.300 | 63.24 | 55.57 | 7.67 | 6.74 | 8.49 | 2.0e-04 | 0.005 |
+| test-unseen | A6 oracle allocation | 0.500 | 68.20 | 59.31 | 8.89 | 7.85 | 9.83 | 2.0e-04 | 0.005 |
+| test-seen | A1 fixed | 0.100 | 63.75 | 63.53 | 0.216 | 0.083 | 0.368 | 0.005 | 0.015 |
+| test-seen | A1 fixed | 0.200 | 65.75 | 65.34 | 0.415 | 0.246 | 0.655 | 2.0e-04 | 0.005 |
+| test-seen | A1 fixed | 0.251 | 66.74 | 66.22 | 0.526 | 0.329 | 0.798 | 2.0e-04 | 0.005 |
+| test-seen | A1 fixed | 0.300 | 67.64 | 67.03 | 0.605 | 0.380 | 0.921 | 2.0e-04 | 0.005 |
+| test-seen | A1 fixed | 0.500 | 70.65 | 69.73 | 0.925 | 0.543 | 1.408 | 2.0e-04 | 0.005 |
+| test-seen | A2 threshold | 0.100 | 64.11 | 63.98 | 0.128 | 0.031 | 0.433 | 0.016 | 0.030 |
+| test-seen | A2 threshold | 0.200 | 66.80 | 66.41 | 0.388 | 0.102 | 0.796 | 1.0e-03 | 0.005 |
+| test-seen | A2 threshold | 0.251 | 67.95 | 67.47 | 0.489 | 0.177 | 0.947 | 2.0e-04 | 0.005 |
+| test-seen | A2 threshold | 0.300 | 69.21 | 68.60 | 0.610 | 0.268 | 1.093 | 4.0e-04 | 0.005 |
+| test-seen | A2 threshold | 0.500 | 73.31 | 72.26 | 1.048 | 0.558 | 1.561 | 2.0e-04 | 0.005 |
+| test-seen | A4 controller, image head | 0.100 | 64.34 | 64.03 | 0.309 | 0.180 | 0.590 | 2.0e-04 | 0.005 |
+| test-seen | A4 controller, image head | 0.200 | 66.84 | 66.27 | 0.564 | 0.336 | 1.044 | 2.0e-04 | 0.005 |
+| test-seen | A4 controller, image head | 0.251 | 68.02 | 67.35 | 0.677 | 0.397 | 1.213 | 2.0e-04 | 0.005 |
+| test-seen | A4 controller, image head | 0.300 | 69.14 | 68.37 | 0.773 | 0.442 | 1.304 | 2.0e-04 | 0.005 |
+| test-seen | A4 controller, image head | 0.500 | 71.82 | 70.85 | 0.967 | 0.565 | 1.461 | 2.2e-04 | 0.005 |
+| test-seen | A5 global top-K | 0.100 | 64.12 | 63.99 | 0.127 | 0.030 | 0.436 | 0.015 | 0.030 |
+| test-seen | A5 global top-K | 0.200 | 66.81 | 66.42 | 0.390 | 0.104 | 0.801 | 6.0e-04 | 0.005 |
+| test-seen | A5 global top-K | 0.251 | 67.95 | 67.46 | 0.487 | 0.181 | 0.949 | 2.0e-04 | 0.005 |
+| test-seen | A5 global top-K | 0.300 | 69.26 | 68.64 | 0.619 | 0.271 | 1.097 | 4.0e-04 | 0.005 |
+| test-seen | A5 global top-K | 0.500 | 73.30 | 72.26 | 1.041 | 0.559 | 1.560 | 2.0e-04 | 0.005 |
+| test-seen | A6 oracle allocation | 0.100 | 64.68 | 64.36 | 0.320 | 0.201 | 0.593 | 2.0e-04 | 0.005 |
+| test-seen | A6 oracle allocation | 0.200 | 67.42 | 66.81 | 0.615 | 0.362 | 0.981 | 2.0e-04 | 0.005 |
+| test-seen | A6 oracle allocation | 0.251 | 68.66 | 68.00 | 0.660 | 0.399 | 1.156 | 2.0e-04 | 0.005 |
+| test-seen | A6 oracle allocation | 0.300 | 69.81 | 69.04 | 0.766 | 0.432 | 1.294 | 2.0e-04 | 0.005 |
+| test-seen | A6 oracle allocation | 0.500 | 73.64 | 72.54 | 1.093 | 0.632 | 1.606 | 2.0e-04 | 0.005 |
+
+**Pipelines minus the 2x dense model at equal cost**
+
+| split | refiner | method | gflops | pipeline_iou | dense2x_iou | difference | ci_low | ci_high | p_value | p_holm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| val | context-free | A1 fixed | 375.62 | 64.86 | 68.52 | -3.65 | -4.78 | -2.43 | 4.0e-04 | 0.004 |
+| val | context-free | A2 threshold | 375.62 | 66.31 | 68.52 | -2.21 | -3.88 | 0.366 | 0.082 | 0.245 |
+| val | context-free | A4 controller, image head | 375.62 | 66.13 | 68.52 | -2.39 | -3.91 | -0.336 | 0.025 | 0.174 |
+| val | context-free | A5 global top-K | 375.62 | 66.29 | 68.52 | -2.23 | -3.88 | 0.355 | 0.083 | 0.245 |
+| val | context-free | A6 oracle allocation | 375.62 | 66.61 | 68.52 | -1.903 | -3.56 | 0.740 | 0.142 | 0.245 |
+| val | context | A1 fixed | 375.62 | 64.34 | 68.52 | -4.17 | -5.37 | -3.08 | 2.0e-04 | 0.002 |
+| val | context | A2 threshold | 375.62 | 65.90 | 68.52 | -2.61 | -4.24 | -0.419 | 0.026 | 0.174 |
+| val | context | A4 controller, image head | 375.62 | 65.61 | 68.52 | -2.90 | -4.37 | -1.137 | 0.003 | 0.021 |
+| val | context | A5 global top-K | 375.62 | 65.90 | 68.52 | -2.61 | -4.24 | -0.420 | 0.026 | 0.174 |
+| val | context | A6 oracle allocation | 375.62 | 66.29 | 68.52 | -2.22 | -3.92 | -0.148 | 0.039 | 0.174 |
+| cv | context-free | A1 fixed | 375.62 | 66.69 | 70.63 | -3.94 | -4.70 | -3.11 | 2.0e-04 | 0.002 |
+| cv | context-free | A2 threshold | 375.62 | 67.77 | 70.63 | -2.86 | -3.98 | -1.464 | 4.0e-04 | 0.002 |
+| cv | context-free | A4 controller, image head | 375.62 | 67.90 | 70.63 | -2.73 | -3.66 | -1.763 | 2.0e-04 | 0.002 |
+| cv | context-free | A5 global top-K | 375.62 | 67.82 | 70.63 | -2.81 | -3.98 | -1.504 | 4.0e-04 | 0.002 |
+| cv | context-free | A6 oracle allocation | 375.62 | 69.00 | 70.63 | -1.629 | -2.69 | -0.593 | 0.003 | 0.003 |
+| cv | context | A1 fixed | 375.62 | 65.94 | 70.63 | -4.69 | -5.39 | -3.95 | 2.0e-04 | 0.002 |
+| cv | context | A2 threshold | 375.62 | 67.03 | 70.63 | -3.60 | -4.61 | -2.43 | 2.0e-04 | 0.002 |
+| cv | context | A4 controller, image head | 375.62 | 67.01 | 70.63 | -3.62 | -4.48 | -2.69 | 2.0e-04 | 0.002 |
+| cv | context | A5 global top-K | 375.62 | 67.02 | 70.63 | -3.61 | -4.63 | -2.47 | 2.0e-04 | 0.002 |
+| cv | context | A6 oracle allocation | 375.62 | 67.94 | 70.63 | -2.69 | -3.70 | -1.707 | 2.0e-04 | 0.002 |
+| test-unseen | context-free | A1 fixed | 375.62 | 53.21 | 62.48 | -9.27 | -10.65 | -7.59 | 2.0e-04 | 0.002 |
+| test-unseen | context-free | A2 threshold | 375.62 | 59.58 | 62.48 | -2.90 | -4.97 | -0.967 | 0.005 | 0.015 |
+| test-unseen | context-free | A4 controller, image head | 375.62 | 57.10 | 62.48 | -5.38 | -7.19 | -3.54 | 2.0e-04 | 0.002 |
+| test-unseen | context-free | A5 global top-K | 375.62 | 59.56 | 62.48 | -2.92 | -4.98 | -0.975 | 0.005 | 0.015 |
+| test-unseen | context-free | A6 oracle allocation | 375.62 | 61.20 | 62.48 | -1.278 | -3.47 | 0.793 | 0.233 | 0.233 |
+| test-unseen | context | A1 fixed | 375.62 | 49.75 | 62.48 | -12.72 | -14.10 | -11.01 | 2.0e-04 | 0.002 |
+| test-unseen | context | A2 threshold | 375.62 | 53.25 | 62.48 | -9.23 | -10.92 | -7.54 | 2.0e-04 | 0.002 |
+| test-unseen | context | A4 controller, image head | 375.62 | 52.02 | 62.48 | -10.45 | -12.05 | -8.68 | 2.0e-04 | 0.002 |
+| test-unseen | context | A5 global top-K | 375.62 | 53.24 | 62.48 | -9.24 | -10.93 | -7.54 | 2.0e-04 | 0.002 |
+| test-unseen | context | A6 oracle allocation | 375.62 | 54.16 | 62.48 | -8.32 | -10.14 | -6.39 | 2.0e-04 | 0.002 |
+| test-seen | context-free | A1 fixed | 375.62 | 66.74 | 69.86 | -3.12 | -4.15 | -2.01 | 2.0e-04 | 0.002 |
+| test-seen | context-free | A2 threshold | 375.62 | 67.95 | 69.86 | -1.909 | -3.49 | 0.882 | 0.154 | 0.463 |
+| test-seen | context-free | A4 controller, image head | 375.62 | 68.02 | 69.86 | -1.839 | -3.28 | 0.133 | 0.065 | 0.405 |
+| test-seen | context-free | A5 global top-K | 375.62 | 67.95 | 69.86 | -1.914 | -3.49 | 0.891 | 0.156 | 0.463 |
+| test-seen | context-free | A6 oracle allocation | 375.62 | 68.66 | 69.86 | -1.202 | -2.90 | 1.555 | 0.299 | 0.463 |
+| test-seen | context | A1 fixed | 375.62 | 66.22 | 69.86 | -3.65 | -4.63 | -2.67 | 2.0e-04 | 0.002 |
+| test-seen | context | A2 threshold | 375.62 | 67.47 | 69.86 | -2.40 | -3.86 | 0.080 | 0.058 | 0.405 |
+| test-seen | context | A4 controller, image head | 375.62 | 67.35 | 69.86 | -2.52 | -3.80 | -0.950 | 0.002 | 0.013 |
+| test-seen | context | A5 global top-K | 375.62 | 67.46 | 69.86 | -2.40 | -3.85 | 0.081 | 0.058 | 0.405 |
+| test-seen | context | A6 oracle allocation | 375.62 | 68.00 | 69.86 | -1.862 | -3.47 | 0.499 | 0.095 | 0.405 |
+
+**Budget adherence at the nominal target**
+
+| split | refiner | method | rho | building_iou | rho_realised | abs_budget_error | p95_tiles | damage_rate |
+|---|---|---|---|---|---|---|---|---|
+| val | context-free | A1 fixed | 0.100 | 61.91 | 0.100 | 0.000 | 10.00 | 0.007 |
+| val | context-free | A1 fixed | 0.200 | 63.94 | 0.200 | 0.000 | 20.00 | 0.007 |
+| val | context-free | A1 fixed | 0.300 | 65.80 | 0.300 | 0.000 | 30.00 | 0.009 |
+| val | context-free | A1 fixed | 0.500 | 68.85 | 0.500 | 0.000 | 50.00 | 0.012 |
+| val | context-free | A2 threshold | 0.100 | 62.51 | 0.106 | 0.006 | 45.60 | 0.000 |
+| val | context-free | A2 threshold | 0.200 | 65.22 | 0.209 | 0.009 | 68.60 | 0.006 |
+| val | context-free | A2 threshold | 0.300 | 67.85 | 0.317 | 0.017 | 88.80 | 0.011 |
+| val | context-free | A2 threshold | 0.500 | 71.33 | 0.484 | 0.016 | 98.30 | 0.017 |
+| val | context-free | A4 controller, image head | 0.100 | 62.46 | 0.106 | 0.008 | 24.04 | 0.006 |
+| val | context-free | A4 controller, image head | 0.200 | 65.19 | 0.211 | 0.016 | 47.86 | 0.005 |
+| val | context-free | A4 controller, image head | 0.300 | 67.28 | 0.303 | 0.018 | 59.58 | 0.009 |
+| val | context-free | A4 controller, image head | 0.500 | 69.57 | 0.427 | 0.073 | 60.00 | 0.012 |
+| val | context-free | A5 global top-K | 0.100 | 62.32 | 0.100 | 0.000 | 44.70 | 0.000 |
+| val | context-free | A5 global top-K | 0.200 | 65.03 | 0.200 | 0.000 | 67.90 | 0.007 |
+| val | context-free | A5 global top-K | 0.300 | 67.46 | 0.300 | 0.000 | 85.30 | 0.011 |
+| val | context-free | A5 global top-K | 0.500 | 71.59 | 0.500 | 0.000 | 99.30 | 0.017 |
+| val | context-free | A6 oracle allocation | 0.100 | 62.75 | 0.100 | 0.000 | 30.90 | 0.000 |
+| val | context-free | A6 oracle allocation | 0.200 | 65.35 | 0.200 | 0.000 | 64.40 | 0.003 |
+| val | context-free | A6 oracle allocation | 0.300 | 68.00 | 0.300 | 0.000 | 83.00 | 0.002 |
+| val | context-free | A6 oracle allocation | 0.500 | 72.03 | 0.500 | 0.000 | 92.80 | 0.012 |
+| val | context | A1 fixed | 0.100 | 61.64 | 0.100 | 0.000 | 10.00 | 0.000 |
+| val | context | A1 fixed | 0.200 | 63.51 | 0.200 | 0.000 | 20.00 | 0.003 |
+| val | context | A1 fixed | 0.300 | 65.19 | 0.300 | 0.000 | 30.00 | 0.004 |
+| val | context | A1 fixed | 0.500 | 68.04 | 0.500 | 0.000 | 50.00 | 0.007 |
+| val | context | A2 threshold | 0.100 | 62.44 | 0.106 | 0.006 | 45.60 | 0.000 |
+| val | context | A2 threshold | 0.200 | 64.93 | 0.209 | 0.009 | 68.60 | 0.006 |
+| val | context | A2 threshold | 0.300 | 67.33 | 0.317 | 0.017 | 88.80 | 0.006 |
+| val | context | A2 threshold | 0.500 | 70.40 | 0.484 | 0.016 | 98.30 | 0.011 |
+| val | context | A4 controller, image head | 0.100 | 62.22 | 0.105 | 0.008 | 24.50 | 0.003 |
+| val | context | A4 controller, image head | 0.200 | 64.72 | 0.211 | 0.016 | 48.92 | 0.005 |
+| val | context | A4 controller, image head | 0.300 | 66.67 | 0.302 | 0.019 | 59.58 | 0.005 |
+| val | context | A4 controller, image head | 0.500 | 68.77 | 0.431 | 0.069 | 60.00 | 0.008 |
+| val | context | A5 global top-K | 0.100 | 62.27 | 0.100 | 0.000 | 44.70 | 0.000 |
+| val | context | A5 global top-K | 0.200 | 64.74 | 0.200 | 0.000 | 67.90 | 0.007 |
+| val | context | A5 global top-K | 0.300 | 66.97 | 0.300 | 0.000 | 85.30 | 0.007 |
+| val | context | A5 global top-K | 0.500 | 70.65 | 0.500 | 0.000 | 99.30 | 0.011 |
+| val | context | A6 oracle allocation | 0.100 | 62.47 | 0.100 | 0.000 | 32.20 | 0.000 |
+| val | context | A6 oracle allocation | 0.200 | 65.10 | 0.200 | 0.000 | 67.00 | 0.000 |
+| val | context | A6 oracle allocation | 0.300 | 67.45 | 0.300 | 0.000 | 82.40 | 0.002 |
+| val | context | A6 oracle allocation | 0.500 | 70.97 | 0.500 | 0.000 | 92.80 | 0.008 |
+| cv | context-free | A1 fixed | 0.100 | 63.22 | 0.100 | 0.000 | 10.00 | 0.010 |
+| cv | context-free | A1 fixed | 0.200 | 65.56 | 0.200 | 0.000 | 20.00 | 0.012 |
+| cv | context-free | A1 fixed | 0.300 | 67.70 | 0.300 | 0.000 | 30.00 | 0.013 |
+| cv | context-free | A1 fixed | 0.500 | 71.53 | 0.500 | 0.000 | 50.00 | 0.014 |
+| cv | context-free | A2 threshold | 0.100 | 63.69 | 0.104 | 0.004 | 40.70 | 0.010 |
+| cv | context-free | A2 threshold | 0.200 | 66.47 | 0.202 | 0.002 | 62.10 | 0.010 |
+| cv | context-free | A2 threshold | 0.300 | 69.10 | 0.299 | 0.001 | 75.50 | 0.011 |
+| cv | context-free | A2 threshold | 0.500 | 73.39 | 0.499 | 0.001 | 88.30 | 0.021 |
+| cv | context-free | A4 controller, image head | 0.100 | 63.96 | 0.109 | 0.009 | 24.32 | 0.015 |
+| cv | context-free | A4 controller, image head | 0.200 | 67.03 | 0.219 | 0.019 | 48.64 | 0.020 |
+| cv | context-free | A4 controller, image head | 0.300 | 69.44 | 0.317 | 0.017 | 60.00 | 0.021 |
+| cv | context-free | A4 controller, image head | 0.500 | 71.85 | 0.452 | 0.048 | 60.00 | 0.020 |
+| cv | context-free | A5 global top-K | 0.100 | 63.66 | 0.100 | 0.000 | 42.50 | 0.008 |
+| cv | context-free | A5 global top-K | 0.200 | 66.37 | 0.200 | 0.000 | 68.60 | 0.010 |
+| cv | context-free | A5 global top-K | 0.300 | 69.14 | 0.300 | 0.000 | 75.30 | 0.010 |
+| cv | context-free | A5 global top-K | 0.500 | 73.35 | 0.500 | 0.000 | 88.20 | 0.023 |
+| cv | context-free | A6 oracle allocation | 0.100 | 64.43 | 0.100 | 0.000 | 55.40 | 0.031 |
+| cv | context-free | A6 oracle allocation | 0.200 | 67.60 | 0.200 | 0.000 | 78.40 | 0.019 |
+| cv | context-free | A6 oracle allocation | 0.300 | 70.17 | 0.300 | 0.000 | 79.20 | 0.018 |
+| cv | context-free | A6 oracle allocation | 0.500 | 73.95 | 0.500 | 0.000 | 93.30 | 0.022 |
+| cv | context | A1 fixed | 0.100 | 62.90 | 0.100 | 0.000 | 10.00 | 0.008 |
+| cv | context | A1 fixed | 0.200 | 65.00 | 0.200 | 0.000 | 20.00 | 0.009 |
+| cv | context | A1 fixed | 0.300 | 66.82 | 0.300 | 0.000 | 30.00 | 0.013 |
+| cv | context | A1 fixed | 0.500 | 70.27 | 0.500 | 0.000 | 50.00 | 0.012 |
+| cv | context | A2 threshold | 0.100 | 63.41 | 0.104 | 0.004 | 40.70 | 0.007 |
+| cv | context | A2 threshold | 0.200 | 65.86 | 0.202 | 0.002 | 62.10 | 0.008 |
+| cv | context | A2 threshold | 0.300 | 68.13 | 0.299 | 0.001 | 75.50 | 0.012 |
+| cv | context | A2 threshold | 0.500 | 71.94 | 0.499 | 0.001 | 88.30 | 0.016 |
+| cv | context | A4 controller, image head | 0.100 | 63.50 | 0.108 | 0.008 | 22.40 | 0.011 |
+| cv | context | A4 controller, image head | 0.200 | 66.17 | 0.216 | 0.016 | 44.26 | 0.015 |
+| cv | context | A4 controller, image head | 0.300 | 68.52 | 0.319 | 0.019 | 60.00 | 0.015 |
+| cv | context | A4 controller, image head | 0.500 | 70.74 | 0.458 | 0.042 | 60.00 | 0.015 |
+| cv | context | A5 global top-K | 0.100 | 63.37 | 0.100 | 0.000 | 42.50 | 0.005 |
+| cv | context | A5 global top-K | 0.200 | 65.79 | 0.200 | 0.000 | 68.60 | 0.008 |
+| cv | context | A5 global top-K | 0.300 | 68.17 | 0.300 | 0.000 | 75.30 | 0.010 |
+| cv | context | A5 global top-K | 0.500 | 71.91 | 0.500 | 0.000 | 88.20 | 0.018 |
+| cv | context | A6 oracle allocation | 0.100 | 63.86 | 0.100 | 0.000 | 54.10 | 0.018 |
+| cv | context | A6 oracle allocation | 0.200 | 66.66 | 0.200 | 0.000 | 76.60 | 0.013 |
+| cv | context | A6 oracle allocation | 0.300 | 68.98 | 0.300 | 0.000 | 77.50 | 0.014 |
+| cv | context | A6 oracle allocation | 0.500 | 72.39 | 0.500 | 0.000 | 95.10 | 0.017 |
+| test-unseen | context-free | A1 fixed | 0.100 | 47.53 | 0.100 | 0.000 | 10.00 | 0.013 |
+| test-unseen | context-free | A1 fixed | 0.200 | 51.44 | 0.200 | 0.000 | 20.00 | 0.012 |
+| test-unseen | context-free | A1 fixed | 0.300 | 54.90 | 0.300 | 0.000 | 30.00 | 0.016 |
+| test-unseen | context-free | A1 fixed | 0.500 | 60.92 | 0.500 | 0.000 | 50.00 | 0.021 |
+| test-unseen | context-free | A2 threshold | 0.100 | 53.85 | 0.143 | 0.043 | 54.80 | 0.002 |
+| test-unseen | context-free | A2 threshold | 0.200 | 59.34 | 0.245 | 0.045 | 75.45 | 0.008 |
+| test-unseen | context-free | A2 threshold | 0.300 | 62.28 | 0.324 | 0.024 | 81.35 | 0.014 |
+| test-unseen | context-free | A2 threshold | 0.500 | 66.69 | 0.476 | 0.024 | 92.45 | 0.021 |
+| test-unseen | context-free | A4 controller, image head | 0.100 | 49.12 | 0.100 | 0.001 | 21.85 | 0.008 |
+| test-unseen | context-free | A4 controller, image head | 0.200 | 54.60 | 0.200 | 0.003 | 43.70 | 0.010 |
+| test-unseen | context-free | A4 controller, image head | 0.300 | 59.12 | 0.299 | 0.004 | 60.00 | 0.013 |
+| test-unseen | context-free | A4 controller, image head | 0.500 | 62.87 | 0.476 | 0.024 | 60.00 | 0.021 |
+| test-unseen | context-free | A5 global top-K | 0.100 | 50.78 | 0.100 | 0.000 | 41.30 | 0.003 |
+| test-unseen | context-free | A5 global top-K | 0.200 | 57.14 | 0.200 | 0.000 | 68.70 | 0.006 |
+| test-unseen | context-free | A5 global top-K | 0.300 | 61.47 | 0.300 | 0.000 | 79.35 | 0.012 |
+| test-unseen | context-free | A5 global top-K | 0.500 | 67.24 | 0.500 | 0.000 | 94.45 | 0.022 |
+| test-unseen | context-free | A6 oracle allocation | 0.100 | 52.15 | 0.100 | 0.000 | 58.50 | 0.001 |
+| test-unseen | context-free | A6 oracle allocation | 0.200 | 58.67 | 0.200 | 0.000 | 85.70 | 0.006 |
+| test-unseen | context-free | A6 oracle allocation | 0.300 | 63.24 | 0.300 | 0.000 | 93.90 | 0.012 |
+| test-unseen | context-free | A6 oracle allocation | 0.500 | 68.20 | 0.500 | 0.000 | 98.45 | 0.022 |
+| test-unseen | context | A1 fixed | 0.100 | 46.07 | 0.100 | 0.000 | 10.00 | 0.011 |
+| test-unseen | context | A1 fixed | 0.200 | 48.61 | 0.200 | 0.000 | 20.00 | 0.010 |
+| test-unseen | context | A1 fixed | 0.300 | 50.83 | 0.300 | 0.000 | 30.00 | 0.012 |
+| test-unseen | context | A1 fixed | 0.500 | 54.67 | 0.500 | 0.000 | 50.00 | 0.018 |
+| test-unseen | context | A2 threshold | 0.100 | 49.63 | 0.143 | 0.043 | 54.80 | 0.004 |
+| test-unseen | context | A2 threshold | 0.200 | 53.09 | 0.245 | 0.045 | 75.45 | 0.006 |
+| test-unseen | context | A2 threshold | 0.300 | 55.10 | 0.324 | 0.024 | 81.35 | 0.010 |
+| test-unseen | context | A2 threshold | 0.500 | 58.22 | 0.476 | 0.024 | 92.45 | 0.015 |
+| test-unseen | context | A4 controller, image head | 0.100 | 46.97 | 0.100 | 0.001 | 21.45 | 0.007 |
+| test-unseen | context | A4 controller, image head | 0.200 | 50.43 | 0.201 | 0.002 | 43.19 | 0.009 |
+| test-unseen | context | A4 controller, image head | 0.300 | 53.36 | 0.300 | 0.003 | 60.00 | 0.011 |
+| test-unseen | context | A4 controller, image head | 0.500 | 55.90 | 0.475 | 0.025 | 60.00 | 0.018 |
+| test-unseen | context | A5 global top-K | 0.100 | 47.82 | 0.100 | 0.000 | 41.30 | 0.001 |
+| test-unseen | context | A5 global top-K | 0.200 | 51.66 | 0.200 | 0.000 | 68.70 | 0.004 |
+| test-unseen | context | A5 global top-K | 0.300 | 54.52 | 0.300 | 0.000 | 79.35 | 0.009 |
+| test-unseen | context | A5 global top-K | 0.500 | 58.61 | 0.500 | 0.000 | 94.45 | 0.015 |
+| test-unseen | context | A6 oracle allocation | 0.100 | 48.36 | 0.100 | 0.000 | 62.95 | 0.001 |
+| test-unseen | context | A6 oracle allocation | 0.200 | 52.49 | 0.200 | 0.000 | 86.45 | 0.003 |
+| test-unseen | context | A6 oracle allocation | 0.300 | 55.57 | 0.300 | 0.000 | 93.35 | 0.012 |
+| test-unseen | context | A6 oracle allocation | 0.500 | 59.31 | 0.500 | 0.000 | 98.00 | 0.016 |
+| test-seen | context-free | A1 fixed | 0.100 | 63.75 | 0.100 | 0.000 | 10.00 | 0.040 |
+| test-seen | context-free | A1 fixed | 0.200 | 65.75 | 0.200 | 0.000 | 20.00 | 0.027 |
+| test-seen | context-free | A1 fixed | 0.300 | 67.64 | 0.300 | 0.000 | 30.00 | 0.020 |
+| test-seen | context-free | A1 fixed | 0.500 | 70.65 | 0.500 | 0.000 | 50.00 | 0.017 |
+| test-seen | context-free | A2 threshold | 0.100 | 63.89 | 0.092 | 0.008 | 52.00 | 0.007 |
+| test-seen | context-free | A2 threshold | 0.200 | 66.91 | 0.205 | 0.005 | 68.10 | 0.010 |
+| test-seen | context-free | A2 threshold | 0.300 | 69.02 | 0.293 | 0.007 | 72.70 | 0.009 |
+| test-seen | context-free | A2 threshold | 0.500 | 72.68 | 0.459 | 0.041 | 91.30 | 0.020 |
+| test-seen | context-free | A4 controller, image head | 0.100 | 64.54 | 0.107 | 0.007 | 22.62 | 0.005 |
+| test-seen | context-free | A4 controller, image head | 0.200 | 67.14 | 0.213 | 0.013 | 44.66 | 0.003 |
+| test-seen | context-free | A4 controller, image head | 0.300 | 69.36 | 0.311 | 0.012 | 59.58 | 0.003 |
+| test-seen | context-free | A4 controller, image head | 0.500 | 71.43 | 0.439 | 0.061 | 60.00 | 0.014 |
+| test-seen | context-free | A5 global top-K | 0.100 | 64.12 | 0.100 | 0.000 | 54.30 | 0.007 |
+| test-seen | context-free | A5 global top-K | 0.200 | 66.81 | 0.200 | 0.000 | 67.80 | 0.010 |
+| test-seen | context-free | A5 global top-K | 0.300 | 69.26 | 0.300 | 0.000 | 74.10 | 0.009 |
+| test-seen | context-free | A5 global top-K | 0.500 | 73.30 | 0.500 | 0.000 | 94.00 | 0.023 |
+| test-seen | context-free | A6 oracle allocation | 0.100 | 64.68 | 0.100 | 0.000 | 30.80 | 0.000 |
+| test-seen | context-free | A6 oracle allocation | 0.200 | 67.42 | 0.200 | 0.000 | 53.40 | 0.003 |
+| test-seen | context-free | A6 oracle allocation | 0.300 | 69.81 | 0.300 | 0.000 | 77.90 | 0.004 |
+| test-seen | context-free | A6 oracle allocation | 0.500 | 73.64 | 0.500 | 0.000 | 95.20 | 0.008 |
+| test-seen | context | A1 fixed | 0.100 | 63.53 | 0.100 | 0.000 | 10.00 | 0.007 |
+| test-seen | context | A1 fixed | 0.200 | 65.34 | 0.200 | 0.000 | 20.00 | 0.010 |
+| test-seen | context | A1 fixed | 0.300 | 67.03 | 0.300 | 0.000 | 30.00 | 0.007 |
+| test-seen | context | A1 fixed | 0.500 | 69.73 | 0.500 | 0.000 | 50.00 | 0.007 |
+| test-seen | context | A2 threshold | 0.100 | 63.78 | 0.092 | 0.008 | 52.00 | 0.007 |
+| test-seen | context | A2 threshold | 0.200 | 66.52 | 0.205 | 0.005 | 68.10 | 0.010 |
+| test-seen | context | A2 threshold | 0.300 | 68.43 | 0.293 | 0.007 | 72.70 | 0.009 |
+| test-seen | context | A2 threshold | 0.500 | 71.80 | 0.459 | 0.041 | 91.30 | 0.010 |
+| test-seen | context | A4 controller, image head | 0.100 | 64.19 | 0.106 | 0.006 | 21.62 | 0.005 |
+| test-seen | context | A4 controller, image head | 0.200 | 66.53 | 0.212 | 0.012 | 43.12 | 0.003 |
+| test-seen | context | A4 controller, image head | 0.300 | 68.58 | 0.312 | 0.013 | 58.88 | 0.004 |
+| test-seen | context | A4 controller, image head | 0.500 | 70.52 | 0.446 | 0.054 | 60.00 | 0.007 |
+| test-seen | context | A5 global top-K | 0.100 | 63.99 | 0.100 | 0.000 | 54.30 | 0.007 |
+| test-seen | context | A5 global top-K | 0.200 | 66.42 | 0.200 | 0.000 | 67.80 | 0.010 |
+| test-seen | context | A5 global top-K | 0.300 | 68.64 | 0.300 | 0.000 | 74.10 | 0.009 |
+| test-seen | context | A5 global top-K | 0.500 | 72.26 | 0.500 | 0.000 | 94.00 | 0.012 |
+| test-seen | context | A6 oracle allocation | 0.100 | 64.36 | 0.100 | 0.000 | 27.30 | 0.000 |
+| test-seen | context | A6 oracle allocation | 0.200 | 66.81 | 0.200 | 0.000 | 53.40 | 0.003 |
+| test-seen | context | A6 oracle allocation | 0.300 | 69.04 | 0.300 | 0.000 | 80.70 | 0.009 |
+| test-seen | context | A6 oracle allocation | 0.500 | 72.54 | 0.500 | 0.000 | 94.20 | 0.008 |
+
+**Refine-all building IoU by what the refiner is given**
+
+| split | prediction | building_iou |
+|---|---|---|
+| val | coarse | 59.44 |
+| val | context | 72.71 |
+| val | uniform context | 73.73 |
+| val | context-free | 74.05 |
+| test-unseen | coarse | 43.13 |
+| test-unseen | context | 60.12 |
+| test-unseen | uniform context | 67.88 |
+| test-unseen | context-free | 69.50 |
+
+**Same tiles, binned by coarse-model IoU on the tile**
+
+| split | coarse_tile_iou_bin | tiles | iou coarse | wrong pixels coarse | iou context | wrong pixels context | iou uniform context | wrong pixels uniform context | iou context-free | wrong pixels context-free | context minus context-free |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| val | no building (truth or coarse) | 334 |  | 0 |  | 0 | 0.000 | 1708 | 0.000 | 1418 |  |
+| val | 0-20 | 124 | 4.62 | 934541 | 19.78 | 675857 | 26.49 | 666703 | 27.29 | 625817 | -7.51 |
+| val | 20-40 | 69 | 32.94 | 856182 | 54.30 | 510765 | 60.05 | 470844 | 63.21 | 420509 | -8.92 |
+| val | 40-60 | 487 | 54.41 | 11341212 | 69.33 | 6946149 | 70.95 | 6602348 | 70.97 | 6595169 | -1.642 |
+| val | 60-80 | 462 | 65.91 | 9013840 | 77.32 | 5580305 | 77.58 | 5505423 | 77.97 | 5405766 | -0.652 |
+| val | 80-100 | 24 | 85.52 | 229608 | 90.91 | 140543 | 91.46 | 132085 | 91.09 | 137747 | -0.173 |
+| val | all tiles | 1500 | 59.44 | 22375383 | 72.71 | 13853619 | 73.73 | 13379111 | 74.05 | 13186426 | -1.341 |
+| test-unseen | no building (truth or coarse) | 1481 |  | 0 | 0.000 | 621688 | 0.000 | 1075699 | 0.000 | 66138 | 0.000 |
+| test-unseen | 0-20 | 1123 | 11.63 | 20001797 | 36.92 | 14152760 | 53.02 | 11272817 | 54.84 | 10629087 | -17.92 |
+| test-unseen | 20-40 | 1434 | 32.06 | 83036583 | 53.08 | 56840524 | 65.42 | 44124079 | 67.24 | 41552747 | -14.15 |
+| test-unseen | 40-60 | 2092 | 48.86 | 79425105 | 64.30 | 53858057 | 69.81 | 47029305 | 71.09 | 44541469 | -6.79 |
+| test-unseen | 60-80 | 1022 | 66.16 | 15778136 | 76.12 | 10591229 | 76.66 | 10511959 | 77.35 | 10049261 | -1.230 |
+| test-unseen | 80-100 | 48 | 84.37 | 388939 | 88.51 | 283758 | 87.21 | 319422 | 88.03 | 295203 | 0.479 |
+| test-unseen | all tiles | 7200 | 43.13 | 198630560 | 60.12 | 136348016 | 67.88 | 114333281 | 69.50 | 107133905 | -9.39 |
+
+**3x dense model, test-unseen**
+
+| model | building_iou |
+|---|---|
+| inria_dense3x_coarse | 60.48 |
+
+**3x dense model, test-seen**
+
+| model | building_iou |
+|---|---|
+| inria_dense3x_coarse | 71.58 |
 
 ## 7c. DeepGlobe 2x dense model (optional)
 
@@ -2930,7 +3362,6 @@ results, including that the context-free refiner on every tile beats context ref
 ## 13. Not done
 
 - DeepGlobe 2x dense model (optional)
-- E9 (context-free refiner)
 - E3, E4, E5, E10 as test experiments (val / CV only; the selector track was stopped by its rule)
 - C5 (not built: no learned encoder after the stop rule)
 - E8 robustness and the B2 coarse model

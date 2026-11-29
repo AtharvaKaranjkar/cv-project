@@ -1,0 +1,9 @@
+split,prediction,building_iou
+val,coarse,59.43900839780336
+val,context,72.70596798826755
+val,uniform context,73.72513772340173
+val,context-free,74.04664709593311
+test-unseen,coarse,43.12876963386867
+test-unseen,context,60.11865643083855
+test-unseen,uniform context,67.884179117206
+test-unseen,context-free,69.50473058521109

@@ -1,0 +1,7 @@
+image_id,region,prediction,building_iou
+vienna31,whole,coarse,43.83484192108799
+vienna31,whole,context refiner,61.92917976904925
+vienna31,whole,context-free refiner,68.85074179891211
+vienna31,tiles r1-2 c8-9,coarse,23.955364657399077
+vienna31,tiles r1-2 c8-9,context refiner,48.35744220629985
+vienna31,tiles r1-2 c8-9,context-free refiner,67.26865736514974

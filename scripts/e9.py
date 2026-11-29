@@ -350,14 +350,15 @@ def figure_cost():
 
 
 def figure_scatter():
+    from matplotlib.colors import ListedColormap
     data = pd.read_csv(OUT / "context_tiles.csv")
     data = data.dropna(subset=["iou context", "iou context-free", "iou coarse"])
     figure, axes = plt.subplots(1, 2, figsize=(11, 4.8))
     for axis, split in zip(axes, ("val", "test-unseen")):
         part = data[data.split == split]
         points = axis.scatter(part["iou context-free"], part["iou context"],
-                              c=part["iou coarse"], cmap="Blues", vmin=-30, vmax=100, s=8,
-                              lw=0, alpha=0.7)
+                              c=part["iou coarse"], vmin=0, vmax=100, s=8, lw=0, alpha=0.7,
+                              cmap=ListedColormap(plt.get_cmap("Blues")(np.linspace(0.25, 1, 256))))
         axis.plot([0, 100], [0, 100], color=MUTED, lw=1, ls="--")
         below = float((part["iou context"] < part["iou context-free"]).mean())
         axis.set_title(f"{split}: context below context-free on {100 * below:.0f}% of tiles",
