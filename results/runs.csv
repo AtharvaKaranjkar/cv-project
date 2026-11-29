@@ -319,3 +319,8 @@ strong_base_dense,2026-11-29,strong_base,inria,configs/pipeline_inria.yaml,effb8
 strong_base_evaluate,2026-11-29,strong_base,inria,configs/pipeline_inria.yaml,effb87fc09beb9152a0a3a2e554d9cb4f0f09e84-dirty,0,,2026-11-29T09:20:06,2026-11-29T09:20:26,complete,
 figures_a,2026-11-29,figures,inria,results/final_configs/inria.yaml,effb87fc09beb9152a0a3a2e554d9cb4f0f09e84-dirty,0,,2026-11-29T09:21:00,2026-11-29T09:21:16,complete,
 figures_ab,2026-11-29,figures,inria,results/final_configs/inria.yaml,effb87fc09beb9152a0a3a2e554d9cb4f0f09e84-dirty,0,,2026-11-29T09:21:31,2026-11-29T09:21:58,complete,
+inria_dense3x_coarse,2026-11-29,strong_base,inria,results/run_configs/inria_dense3x_coarse.yaml,effb87fc09beb9152a0a3a2e554d9cb4f0f09e84-dirty,0,NVIDIA RTX 4500 Ada Generation,2026-11-29T08:54:46,2026-11-29T13:47:54,complete,
+strong_base_dense,2026-11-29,strong_base,inria,configs/pipeline_inria.yaml,bb1de436dba517f599602d639d8075e1a44a4e62,0,,2026-11-29T13:48:10,2026-11-29T13:48:49,complete,
+strong_base_evaluate,2026-11-29,strong_base,inria,configs/pipeline_inria.yaml,bb1de436dba517f599602d639d8075e1a44a4e62,0,,2026-11-29T13:48:55,2026-11-29T13:49:13,complete,
+timing_inria,2026-11-29,timing,inria,configs/pipeline_inria.yaml,bb1de436dba517f599602d639d8075e1a44a4e62,0,,2026-11-29T13:49:20,2026-11-29T13:56:31,complete,
+figures_a,2026-11-29,figures,inria,results/final_configs/inria.yaml,bb1de436dba517f599602d639d8075e1a44a4e62,0,,2026-11-29T13:56:38,2026-11-29T13:56:52,complete,

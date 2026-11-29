@@ -102,6 +102,7 @@ Shared lab PC. PyTorch 2.14.1+cu130, transformers 5.24.1.
 | deepglobe_refiner_A | 2026-11-28T20:52:20 | 1.206 | complete |
 | deepglobe_refiner_B | 2026-11-28T22:05:53 | 1.186 | complete |
 | inria_dense2x_coarse | 2026-11-28T23:43:52 | 3.47 | complete |
+| inria_dense3x_coarse | 2026-11-29T08:54:46 | 4.89 | complete |
 
 **Training throughput measured in Phase 0**
 
@@ -1470,9 +1471,11 @@ Pre-registered in docs/gates.md before any test run. **Rule not met.** The stron
 | val | thumbnail coarse (1024) | 43.98 | 59.44 |
 | val | dense 2x (2048) | 375.62 | 68.52 |
 | val | full resolution, context-free | 1321.72 | 74.05 |
+| val | dense 3x (3072) | 1594.10 | 71.10 |
 | fold2 | thumbnail coarse (1024) | 43.98 | 60.35 |
 | fold2 | dense 2x (2048) | 375.62 | 70.63 |
 | fold2 | full resolution, context-free | 1321.72 | 76.19 |
+| fold2 | dense 3x (3072) | 1594.10 | 72.73 |
 
 **Strong base against the dense line (difference with 95% interval)**
 
@@ -2378,7 +2381,25 @@ Selector build-up and variant tables are in `results/selector/`; the main ones f
 
 ## 9. Wall-clock time and peak memory
 
-**Not measured yet.**
+Batch of 1 image, refiner tiles in batches of 8, 20 warm-up images, GPU synchronised, median of 5 passes over the 15 val images; disk decoding excluded.
+
+**results/tables/timing_inria.csv**
+
+| method | ms_per_image | ms_min_pass | ms_max_pass | peak_memory_gib | images | gpu |
+|---|---|---|---|---|---|---|
+| coarse only (1024) | 90.84 | 90.63 | 91.04 | 0.780 | 15 | NVIDIA RTX 4500 Ada Generation |
+| pipeline, 10 tiles | 293.41 | 292.99 | 330.52 | 2.26 | 15 | NVIDIA RTX 4500 Ada Generation |
+| pipeline, 20 tiles | 342.34 | 341.01 | 342.41 | 2.38 | 15 | NVIDIA RTX 4500 Ada Generation |
+| pipeline, 30 tiles | 391.70 | 391.53 | 392.56 | 2.38 | 15 | NVIDIA RTX 4500 Ada Generation |
+| pipeline, refine all | 607.00 | 606.02 | 607.39 | 2.38 | 15 | NVIDIA RTX 4500 Ada Generation |
+| dense 2x (2048) | 135.92 | 135.62 | 135.99 | 2.86 | 15 | NVIDIA RTX 4500 Ada Generation |
+| dense 3x (3072) | 300.92 | 300.80 | 301.16 | 6.34 | 15 | NVIDIA RTX 4500 Ada Generation |
+| full resolution, context-free | 479.17 | 478.14 | 479.75 | 2.38 | 15 | NVIDIA RTX 4500 Ada Generation |
+| strong base, 10 tiles | 339.09 | 338.79 | 339.53 | 2.86 | 15 | NVIDIA RTX 4500 Ada Generation |
+| strong base, 20 tiles | 387.37 | 387.15 | 387.65 | 2.86 | 15 | NVIDIA RTX 4500 Ada Generation |
+| strong base, 30 tiles | 436.86 | 436.54 | 437.27 | 2.86 | 15 | NVIDIA RTX 4500 Ada Generation |
+| strong base, 50 tiles | 545.26 | 545.23 | 546.10 | 2.86 | 15 | NVIDIA RTX 4500 Ada Generation |
+| component: residual cue | 97.90 | 97.83 | 98.01 | 1.393 | 15 | NVIDIA RTX 4500 Ada Generation |
 
 ## 10. Figures (results/figures/, each with a CSV of its data)
 
@@ -2910,8 +2931,6 @@ results, including that the context-free refiner on every tile beats context ref
 
 - DeepGlobe 2x dense model (optional)
 - E9 (context-free refiner)
-- Wall-clock time and peak memory
-- 3x dense point (training not finished)
 - E3, E4, E5, E10 as test experiments (val / CV only; the selector track was stopped by its rule)
 - C5 (not built: no learned encoder after the stop rule)
 - E8 robustness and the B2 coarse model
