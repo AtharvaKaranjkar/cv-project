@@ -132,7 +132,7 @@ def freeze():
              "results/rnp_val_grid.csv. Val, rho = 0.2, image order 0.", "",
              f"Decoder forward: {config['decoder_gflops']:.2f} GFLOPs (fvcore).", "", "```",
              top[["S", "lr", "tau", "beta", "params", "val_iou", "sbcf_same_tiles_iou",
-                  "damage_rate_pct", "total_gflops"]].round(3).to_string(index=False), "```", "",
+                  "damage_rate_pct", "total_gflops"]].round(3).astype({"lr": object}).assign(lr=top.lr.map("{:g}".format)).to_string(index=False), "```", "",
              f"SB-CF with the same tiles: {best.sbcf_same_tiles_iou:.2f}. Range of val IoU over "
              f"the grid: {table.val_iou.min():.2f} to {table.val_iou.max():.2f}.", "",
              f"**Frozen RnP config: S = {config['S']}, L = {config['lr']:g}, tau = "

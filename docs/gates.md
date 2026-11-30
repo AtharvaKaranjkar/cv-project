@@ -320,3 +320,17 @@ Decoder forward: 74.22 GFLOPs (fvcore).
 SB-CF with the same tiles: 70.57. Range of val IoU over the grid: 68.89 to 70.56.
 
 **Frozen RnP config: S = 5, L = 0.0001, tau = 0, beta = 0, params = classifier.**
+
+Formatting note: the L column above was rounded to 3 decimals and shows 0.0. The same rows with L written out:
+
+```
+ S     lr  tau  beta     params val_iou
+ 5 0.0001  0.0   0.1 classifier  70.562
+ 5 0.0001  0.0   0.0 classifier  70.562
+10 0.0001  0.0   0.1 classifier  70.557
+10 0.0001  0.0   0.0 classifier  70.557
+ 5 0.0003  0.0   0.1 classifier  70.549
+ 5 0.0003  0.0   0.0 classifier  70.549
+ 5 0.0001  0.9   0.1 classifier  70.547
+ 5 0.0001  0.9   0.0 classifier  70.547
+```
