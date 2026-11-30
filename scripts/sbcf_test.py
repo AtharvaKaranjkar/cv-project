@@ -43,6 +43,9 @@ def final():
 
 
 def interval(point, boot):
+    if np.isnan(point):         # a curve ends before this cost: nothing is compared
+        return {"difference": np.nan, "ci_low": np.nan, "ci_high": np.nan, "p_value": np.nan,
+                "resamples_used": 0}
     boot = boot[~np.isnan(boot)]
     p = 2 * min((boot <= 0).sum() + 1, (boot >= 0).sum() + 1) / (len(boot) + 1)
     return {"difference": float(point), "ci_low": float(np.quantile(boot, 0.025)),
@@ -160,7 +163,9 @@ def score_split(split, cfg, splits, out):
                          "other_gflops": float(rival_cost[j]), "other_iou": float(values[j]),
                          **interval(sbcf[j] - values[j], sbcf_boot[:, j] - resampled[:, j])})
     frame = pd.DataFrame(rows)
-    frame["p_holm"] = frame.groupby("gflops")["p_value"].transform(lambda p: holm(p))
+    frame["p_holm"] = np.nan
+    for _, index in frame[frame.p_value.notna()].groupby("gflops").groups.items():
+        frame.loc[index, "p_holm"] = holm(frame.loc[index, "p_value"])
     frame.to_csv(out / f"inria_{split}_sbcf_vs.csv", index=False)
     pd.concat(curves).to_csv(out / f"inria_{split}_sbcf_curves.csv", index=False)
 
