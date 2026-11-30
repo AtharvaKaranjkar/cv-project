@@ -32,11 +32,15 @@ COST_GRID = COST_GRID[(COST_GRID >= 450) & (COST_GRID <= 1300)]
 CHOICE_COSTS = BASE + THUMB + np.array([10, 20, 30]) * TILE
 
 
+def ids_of(split, allow_test=False):
+    return resolve_ids(split, ROOT / "splits" / "inria.json", allow_test=allow_test)
+
+
 def table_of(split, allow_test=False):
     if split.startswith("test") and not allow_test:
         raise PermissionError("test tables are read only after the second freeze")
     scalars, arrays = load_table(TABLES, "inria", split)
-    ids = resolve_ids(split, ROOT / "splits" / "inria.json", allow_test=allow_test)
+    ids = ids_of(split, allow_test)
     if list(dict.fromkeys(scalars.image_id)) != ids:
         raise AssertionError(f"{split}: unexpected image order")
     folder = TABLES / "shards" / f"inria_{split}"

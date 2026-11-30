@@ -35,6 +35,8 @@ SPLITS = ["val", "fold2", "test-seen", "test-unseen"]
 THUMB_RUN, BASE_RUN, REFINER_RUN = ("inria_coarse_A", "inria_dense2x_coarse",
                                     "inria_gate0_refiner_nocontext")
 THUMB_SIDE, BASE_SIDE = 1024, 2048
+NOCONTEXT_DIR = ROOT / "gain_tables" / "nocontext"      # reproduce script redirects these
+MODEL_ARGS = {}
 
 
 def settings():
@@ -98,13 +100,13 @@ def tables(splits):
     set_seed(0)
     _, geometry, weights = settings()
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    thumb = load_segmenter(checkpoint_dir(THUMB_RUN), geometry, False, device)
-    base = load_segmenter(checkpoint_dir(BASE_RUN), geometry, False, device)
+    thumb = load_segmenter(checkpoint_dir(THUMB_RUN), geometry, False, device, **MODEL_ARGS)
+    base = load_segmenter(checkpoint_dir(BASE_RUN), geometry, False, device, **MODEL_ARGS)
     store = _LazyStore(ROOT / "data" / "inria", STORES["inria"])
     for split in splits:
         ids = ids_of(split)
         # refined side: the E9 tables of the same refiner, tiles and image order
-        refined, arrays = load_table(ROOT / "gain_tables" / "nocontext", "inria", split)
+        refined, arrays = load_table(NOCONTEXT_DIR, "inria", split)
         if list(dict.fromkeys(refined.image_id)) != ids:
             raise AssertionError(f"{split}: E9 table has another image order")
         fingerprint = {"split": split, "ids": ids, "thumb": file_hash(

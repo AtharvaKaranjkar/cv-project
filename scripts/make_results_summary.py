@@ -510,6 +510,9 @@ def main():
     for section in (plain_words, datasets, hardware, settings, test_results, e12, strong_base,
                     e9_section, dg_dense, validation, timing, figures, appendices, unfinished):
         section()
+    second = ROOT / "docs" / "second_freeze_section.md"    # make_second_freeze_section.py
+    if second.exists():
+        out += ["", second.read_text(encoding="utf-8").rstrip()]
     with atomic_write(ROOT / "RESULTS_SUMMARY.md") as tmp:
         tmp.write_text("\n".join(out) + "\n", encoding="utf-8")
     print("wrote RESULTS_SUMMARY.md,", len(out), "lines")
