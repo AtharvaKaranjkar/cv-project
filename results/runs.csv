@@ -333,3 +333,6 @@ deepglobe_dense2x_coarse,2026-11-29,optional,deepglobe,results/run_configs/deepg
 dg_dense_train,2026-11-29,optional,deepglobe,configs/pipeline_deepglobe.yaml,6f44f0e04613502441c1c21c1269801bd468477a,0,,2026-11-29T14:11:14,2026-11-29T15:34:43,complete,
 dg_dense_score,2026-11-29,optional,deepglobe,configs/pipeline_deepglobe.yaml,388e57191d868a6f6bfc0da6347dd9bf60dbc52f,0,,2026-11-29T15:35:02,2026-11-29T15:38:57,complete,
 dg_dense_compare,2026-11-29,optional,deepglobe,configs/pipeline_deepglobe.yaml,388e57191d868a6f6bfc0da6347dd9bf60dbc52f,0,,2026-11-29T15:39:04,2026-11-29T15:41:20,complete,
+second_freeze_tables,2026-11-30,second_freeze,inria,configs/pipeline_inria.yaml,75928738558edcc9fcf2378c55de0a84cff8bd60-dirty,0,,2026-11-30T09:28:03,2026-11-30T09:28:45,complete,
+second_freeze_tables,2026-11-30,second_freeze,inria,configs/pipeline_inria.yaml,75928738558edcc9fcf2378c55de0a84cff8bd60-dirty,0,,2026-11-30T09:28:56,2026-11-30T09:34:00,complete,
+second_freeze_check,2026-11-30,second_freeze,inria,configs/pipeline_inria.yaml,75928738558edcc9fcf2378c55de0a84cff8bd60-dirty,0,,2026-11-30T09:34:07,2026-11-30T09:34:07,complete,
