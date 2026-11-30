@@ -1,0 +1,53 @@
+label: second freeze, designed after the first test run
+dataset: inria
+method: SB-CF
+code_commit: 7b8c90d12f9331830427d43d68e2f2900265c6e4
+gate3_commit: e16e0b5
+preregistration_commit: '7592873'
+test_splits:
+- test-unseen
+- test-seen
+metric: building_iou
+stage1:
+  run_id: inria_dense2x_coarse
+  long_side: 2048
+refiner:
+  run_id: inria_gate0_refiner_nocontext
+  tile_core: 500
+  border: 70
+score: b
+score_name: q90 entropy of the 2x output
+column: entropy_q90
+allocation: A4 controller, image head
+controller:
+  eta: 0.1
+  k_max_fraction: 0.6
+image_orders: 5
+fitted_on: fold2 (isotonic estimate, A4 image head)
+calibrated_on: val (running-mean start, thresholds)
+reported_gflops: 789.682
+secondary_gflops:
+- 551.8
+- 684.0
+- 816.1
+operating_target: 0.31
+comparisons:
+- dense frontier (matched cost)
+- dense 2x
+- full resolution, context-free
+- dense 3x
+- coarse 1024
+- first-freeze pipeline (context) A4, A2
+- context-free pipeline (E9) A4, A2
+- random tiles
+statistics: paired bootstrap over images, 10000, seed 0; Holm over the comparisons
+  at each cost within a split
+qualitative_example: test-unseen image with the lower-median per-image IoU gain of
+  SB-CF over dense 2x (operating target, image order 0)
+rnp: 'not frozen: Gate 4 failed, RnP is never run on test'
+checkpoints:
+  inria_dense2x_coarse: 73d6bd9897d07714e27c8654e5664ea6d1e133069ddc4f4384f04912ab8b8d9a
+  inria_gate0_refiner_nocontext: 6a25bdf78c05e8cffdde35f2d7c173ca916989570747cdf763acb5ef7793f701
+  inria_coarse_A: 8a17a5d9e8baf95ce114eb71c0537bcafe303587e571198a388f427d27857c53
+  inria_dense3x_coarse: df8f1b8dbe3399aeae939b9b862e9f7b50b6f597a04de905d2cb691bc4ad74ee
+  inria_refiner_A: af565a674b59ea96e657e33a4885f8d40866ebd239fa8e3ff0dc704eee9e405a

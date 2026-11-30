@@ -372,3 +372,7 @@ Budgets with both margins >= 0.3: 0 of 3 (need 2). Both intervals above zero at 
 Not part of the rule: with the same tiles and the adaptation cost ignored, RnP minus SB-CF is
   +0.008 (rho 0.1), +0.005 (rho 0.2), +0.003 (rho 0.3),
 far below 0.3, so the verdict does not depend on how the cost was counted. Entropy-only adaptation (iii) is as good as RnP to within 0.013. RnP is not run on test; its val and CV numbers are exploratory.
+
+## SB-CF second freeze (2026-11-30T09:54)
+
+Second freeze, designed after the first test run. results/final_configs/inria_sbcf.yaml, code commit 7b8c90d12f9331830427d43d68e2f2900265c6e4. test-seen and test-unseen are run once. RnP is not frozen and is not run on test.
