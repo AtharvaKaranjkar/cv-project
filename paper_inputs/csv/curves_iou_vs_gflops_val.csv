@@ -1,0 +1,993 @@
+split,method,gflops,building_iou
+val,coarse 1024,43.977,59.43900839780336
+val,dense 2x,375.624,68.51599343864825
+val,"full resolution, context-free",1321.71776,74.04664709593311
+val,dense 3x,1594.1,71.09703282904732
+val,dense frontier,43.977,59.43900839780336
+val,dense frontier,70.4114,60.16250251463153
+val,dense frontier,96.8457,60.88599389451799
+val,dense frontier,123.2801,61.60948801134615
+val,dense frontier,149.7144,62.33297939123262
+val,dense frontier,176.1488,63.05647350806078
+val,dense frontier,202.5831,63.779964887947244
+val,dense frontier,229.0175,64.50345900477541
+val,dense frontier,255.4518,65.22695038466188
+val,dense frontier,281.8862,65.95044450149004
+val,dense frontier,308.3206,66.6739386183182
+val,dense frontier,334.7549,67.39742999820467
+val,dense frontier,361.1893,68.12092411503284
+val,dense frontier,375.624,68.51599343864825
+val,dense frontier,387.6236,68.58614043087232
+val,dense frontier,414.058,68.74067005279703
+val,dense frontier,440.4923,68.89519909014399
+val,dense frontier,466.9267,69.0497287120687
+val,dense frontier,472.4697,69.08213185699836
+val,dense frontier,493.361,69.20425774941566
+val,dense frontier,498.9041,69.23666147892308
+val,dense frontier,507.7958,69.28864037911632
+val,dense frontier,519.7954,69.35878737134037
+val,dense frontier,525.3384,69.39119051627004
+val,dense frontier,546.2297,69.51331640868733
+val,dense frontier,551.7728,69.54572013819475
+val,dense frontier,551.8,69.54587914334397
+val,dense frontier,572.6641,69.66784603061205
+val,dense frontier,578.2071,69.70024917554171
+val,dense frontier,599.0985,69.82237565253676
+val,dense frontier,604.6415,69.85477879746642
+val,dense frontier,625.5328,69.97690468988372
+val,dense frontier,631.0758,70.00930783481338
+val,dense frontier,639.9676,70.06128731958437
+val,dense frontier,651.9672,70.13143431180843
+val,dense frontier,657.5102,70.1638374567381
+val,dense frontier,678.4015,70.2859633491554
+val,dense frontier,683.9446,70.31836707866282
+val,dense frontier,684.0,70.31869093473878
+val,dense frontier,704.8359,70.4404929710801
+val,dense frontier,710.3789,70.47289611600978
+val,dense frontier,731.2702,70.59502200842707
+val,dense frontier,736.8133,70.62742573793449
+val,dense frontier,757.7046,70.74955163035177
+val,dense frontier,763.2476,70.78195477528145
+val,dense frontier,772.1393,70.83393367547468
+val,dense frontier,784.1389,70.90408066769874
+val,dense frontier,789.682,70.93648439720616
+val,dense frontier,810.5733,71.05861028962346
+val,dense frontier,816.1,71.09091814837915
+val,dense frontier,816.1163,71.09101343455312
+val,dense frontier,837.0077,71.21313991154817
+val,dense frontier,842.5507,71.24554305647783
+val,dense frontier,863.442,71.36766894889513
+val,dense frontier,868.985,71.40007209382479
+val,dense frontier,889.8764,71.52219857081984
+val,dense frontier,895.4194,71.5546017157495
+val,dense frontier,904.3111,71.60658061594273
+val,dense frontier,916.3107,71.6767276081668
+val,dense frontier,921.8537,71.70913075309646
+val,dense frontier,942.7451,71.83125723009151
+val,dense frontier,948.2881,71.86366037502118
+val,dense frontier,969.1794,71.98578626743847
+val,dense frontier,974.7225,72.01818999694589
+val,dense frontier,995.6138,72.1403158893632
+val,dense frontier,1001.1568,72.17271903429285
+val,dense frontier,1022.0481,72.29484492671014
+val,dense frontier,1027.5912,72.32724865621756
+val,dense frontier,1036.4829,72.3792275564108
+val,dense frontier,1048.4825,72.44937454863486
+val,dense frontier,1054.0255,72.48177769356452
+val,dense frontier,1074.9169,72.60390417055957
+val,dense frontier,1080.4599,72.63630731548923
+val,dense frontier,1101.3512,72.75843320790653
+val,dense frontier,1106.8942,72.7908363528362
+val,dense frontier,1127.7856,72.91296282983124
+val,dense frontier,1133.3286,72.9453659747609
+val,dense frontier,1154.2199,73.0674918671782
+val,dense frontier,1159.7629,73.09989501210786
+val,dense frontier,1180.6543,73.22202148910291
+val,dense frontier,1186.1973,73.25442463403259
+val,dense frontier,1207.0886,73.37655052644988
+val,dense frontier,1212.6317,73.4089542559573
+val,dense frontier,1233.523,73.5310801483746
+val,dense frontier,1239.066,73.56348329330426
+val,dense frontier,1259.9573,73.68560918572155
+val,dense frontier,1265.5004,73.71801291522897
+val,dense frontier,1286.3917,73.84013880764627
+val,dense frontier,1291.9347,73.87254195257593
+val,dense frontier,1312.826,73.99466784499323
+val,dense frontier,1321.71776,74.04664709593311
+val,dense frontier,1339.2604,73.85667868528034
+val,dense frontier,1365.6948,73.57042183029388
+val,dense frontier,1594.1,71.09703282904732
+val,SB-CF (A4),375.624,68.51573684461198
+val,SB-CF (A4),402.0584,68.78454338548141
+val,SB-CF (A4),428.4927,69.01237211509574
+val,SB-CF (A4),440.4923,69.1228424558579
+val,SB-CF (A4),454.9271,69.25675294484306
+val,SB-CF (A4),472.4697,69.39082897407418
+val,SB-CF (A4),481.3614,69.45749060134688
+val,SB-CF (A4),498.9041,69.58027871601954
+val,SB-CF (A4),507.7958,69.64180724297782
+val,SB-CF (A4),525.3384,69.78011364074618
+val,SB-CF (A4),534.2301,69.85396739597874
+val,SB-CF (A4),551.7728,70.00389781574161
+val,SB-CF (A4),551.8,70.00413179403256
+val,SB-CF (A4),560.6645,70.07237282736838
+val,SB-CF (A4),572.6641,70.14673186964677
+val,SB-CF (A4),578.2071,70.18009324389108
+val,SB-CF (A4),587.0988,70.23732740976948
+val,SB-CF (A4),604.6415,70.35091116463609
+val,SB-CF (A4),613.5332,70.40619326429349
+val,SB-CF (A4),631.0758,70.51105924029248
+val,SB-CF (A4),639.9676,70.56484238375704
+val,SB-CF (A4),657.5102,70.67292974416738
+val,SB-CF (A4),666.4019,70.72513388344858
+val,SB-CF (A4),683.9446,70.83336333288636
+val,SB-CF (A4),684.0,70.83370581263547
+val,SB-CF (A4),692.8363,70.88934268275027
+val,SB-CF (A4),704.8359,70.9637042320155
+val,SB-CF (A4),710.3789,70.99928458655452
+val,SB-CF (A4),719.2706,71.0568613525545
+val,SB-CF (A4),736.8133,71.16409360639744
+val,SB-CF (A4),745.705,71.21649451620294
+val,SB-CF (A4),763.2476,71.31548787852114
+val,SB-CF (A4),772.1393,71.36600914281634
+val,SB-CF (A4),789.682,71.45647301356075
+val,SB-CF (A4),798.5737,71.49854410964672
+val,SB-CF (A4),816.1,71.58040309213258
+val,SB-CF (A4),816.1163,71.5804834824298
+val,SB-CF (A4),825.008,71.62263691237064
+val,SB-CF (A4),842.5507,71.70855364313203
+val,SB-CF (A4),851.4424,71.75646144956144
+val,SB-CF (A4),868.985,71.85227134542427
+val,SB-CF (A4),877.8767,71.8972996342557
+val,SB-CF (A4),895.4194,71.97905606619705
+val,SB-CF (A4),904.3111,72.01886025573982
+val,SB-CF (A4),921.8537,72.08438317483132
+val,SB-CF (A4),930.7455,72.11429307470446
+val,SB-CF (A4),948.2881,72.17633907084937
+val,SB-CF (A4),957.1798,72.20828852473478
+val,SB-CF (A4),974.7225,72.26224391281777
+val,SB-CF (A4),983.6142,72.28748517988933
+val,SB-CF (A4),1001.1568,72.34043774949768
+val,SB-CF (A4),1010.0485,72.36521794128652
+val,SB-CF (A4),1027.5912,72.4154349129456
+val,SB-CF (A4),1036.4829,72.44289986660638
+val,SB-CF (A4),1054.0255,72.50191462545199
+val,SB-CF (A4),1062.9172,72.53260585526802
+val,SB-CF (A4),1080.4599,72.5855606443732
+val,SB-CF (A4),1089.3516,72.61365549201629
+val,SB-CF (A4),1106.8942,72.64991170500402
+val,SB-CF (A4),1115.7859,72.65631782586456
+val,SB-CF (A4),1133.3286,72.66902978849023
+val,SB-CF (A4),1142.2203,72.67663098941807
+val,"first-freeze context, A1",70.4114,59.91727598509207
+val,"first-freeze context, A1",96.8457,60.3568383468206
+val,"first-freeze context, A1",123.2801,60.81906212701118
+val,"first-freeze context, A1",149.7144,61.26028784315746
+val,"first-freeze context, A1",176.1488,61.64366506664613
+val,"first-freeze context, A1",202.5831,62.02900030848774
+val,"first-freeze context, A1",229.0175,62.4088514729661
+val,"first-freeze context, A1",255.4518,62.774230923863335
+val,"first-freeze context, A1",281.8862,63.15506832257684
+val,"first-freeze context, A1",308.3206,63.50824817728159
+val,"first-freeze context, A1",334.7549,63.832115741529336
+val,"first-freeze context, A1",361.1893,64.16688326845656
+val,"first-freeze context, A1",387.6236,64.4934834596792
+val,"first-freeze context, A1",414.058,64.88681601335867
+val,"first-freeze context, A1",440.4923,65.18708612326172
+val,"first-freeze context, A1",466.9267,65.50490864662184
+val,"first-freeze context, A1",472.4697,65.56648800685869
+val,"first-freeze context, A1",493.361,65.77325202841891
+val,"first-freeze context, A1",498.9041,65.83807815783173
+val,"first-freeze context, A1",507.7958,65.94191488850726
+val,"first-freeze context, A1",519.7954,66.08075965426539
+val,"first-freeze context, A1",525.3384,66.14901668040434
+val,"first-freeze context, A1",546.2297,66.36210152107479
+val,"first-freeze context, A1",551.7728,66.41907886647462
+val,"first-freeze context, A1",551.8,66.41935845470678
+val,"first-freeze context, A1",572.6641,66.63336832523134
+val,"first-freeze context, A1",578.2071,66.6818969208215
+val,"first-freeze context, A1",599.0985,66.89165015388105
+val,"first-freeze context, A1",604.6415,66.95827001969408
+val,"first-freeze context, A1",625.5328,67.19145707897397
+val,"first-freeze context, A1",631.0758,67.26600932459573
+val,"first-freeze context, A1",639.9676,67.3834732830179
+val,"first-freeze context, A1",651.9672,67.52388368104069
+val,"first-freeze context, A1",657.5102,67.5781290631577
+val,"first-freeze context, A1",678.4015,67.77665487121901
+val,"first-freeze context, A1",683.9446,67.82896452764862
+val,"first-freeze context, A1",684.0,67.82948733169363
+val,"first-freeze context, A1",704.8359,68.04383249105426
+val,"first-freeze context, A1",710.3789,68.11143415959589
+val,"first-freeze context, A1",731.2702,68.39362290565076
+val,"first-freeze context, A1",736.8133,68.45305515502345
+val,"first-freeze context, A1",757.7046,68.64617004126028
+val,"first-freeze context, A1",763.2476,68.70638640377014
+val,"first-freeze context, A1",772.1393,68.80351548912031
+val,"first-freeze context, A1",784.1389,68.93913732900239
+val,"first-freeze context, A1",789.682,68.9884298925876
+val,"first-freeze context, A1",810.5733,69.1765658583587
+val,"first-freeze context, A1",816.1,69.23628798325609
+val,"first-freeze context, A1",816.1163,69.23646412284364
+val,"first-freeze context, A1",837.0077,69.47357005451904
+val,"first-freeze context, A1",842.5507,69.51958270914379
+val,"first-freeze context, A1",863.442,69.7149966041424
+val,"first-freeze context, A1",868.985,69.76045223541665
+val,"first-freeze context, A1",889.8764,69.93148935444485
+val,"first-freeze context, A1",895.4194,69.9924884232249
+val,"first-freeze context, A1",904.3111,70.08725003509342
+val,"first-freeze context, A1",916.3107,70.1888594161885
+val,"first-freeze context, A1",921.8537,70.23668297859653
+val,"first-freeze context, A1",942.7451,70.40232540152282
+val,"first-freeze context, A1",948.2881,70.44642361544653
+val,"first-freeze context, A1",969.1794,70.62902705774056
+val,"first-freeze context, A1",974.7225,70.68924784986592
+val,"first-freeze context, A1",995.6138,70.8665121924834
+val,"first-freeze context, A1",1001.1568,70.936260114492
+val,"first-freeze context, A1",1022.0481,71.10700689263835
+val,"first-freeze context, A1",1027.5912,71.15444983984243
+val,"first-freeze context, A1",1036.4829,71.2284149370394
+val,"first-freeze context, A1",1048.4825,71.31004379873126
+val,"first-freeze context, A1",1054.0255,71.35542544171388
+val,"first-freeze context, A1",1074.9169,71.51230521539028
+val,"first-freeze context, A1",1080.4599,71.54510655569544
+val,"first-freeze context, A1",1101.3512,71.64990504347534
+val,"first-freeze context, A1",1106.8942,71.68098589485315
+val,"first-freeze context, A1",1127.7856,71.78550028635517
+val,"first-freeze context, A1",1133.3286,71.82246808902678
+val,"first-freeze context, A1",1154.2199,71.92890137165459
+val,"first-freeze context, A1",1159.7629,71.95251137175983
+val,"first-freeze context, A1",1180.6543,72.06575949704853
+val,"first-freeze context, A1",1186.1973,72.09538232950308
+val,"first-freeze context, A1",1207.0886,72.1966744957611
+val,"first-freeze context, A1",1212.6317,72.22272527403256
+val,"first-freeze context, A1",1233.523,72.31854056469537
+val,"first-freeze context, A1",1239.066,72.35440643998736
+val,"first-freeze context, A1",1259.9573,72.45584158023779
+val,"first-freeze context, A1",1265.5004,72.47879132775248
+val,"first-freeze context, A1",1286.3917,72.55744260362135
+val,"first-freeze context, A1",1291.9347,72.56751553811661
+val,"first-freeze context, A1",1312.826,72.60704654657981
+val,"first-freeze context, A1",1339.2604,72.65469308205728
+val,"first-freeze context, A2",96.8457,60.6080308419496
+val,"first-freeze context, A2",123.2801,61.16956220698272
+val,"first-freeze context, A2",149.7144,61.73281593942128
+val,"first-freeze context, A2",176.1488,62.26388163989068
+val,"first-freeze context, A2",202.5831,62.78594533918038
+val,"first-freeze context, A2",229.0175,63.28347238783166
+val,"first-freeze context, A2",255.4518,63.78411271608214
+val,"first-freeze context, A2",281.8862,64.24923312872086
+val,"first-freeze context, A2",308.3206,64.71829405763641
+val,"first-freeze context, A2",334.7549,65.1703013275637
+val,"first-freeze context, A2",361.1893,65.65485133847044
+val,"first-freeze context, A2",387.6236,66.08723989261625
+val,"first-freeze context, A2",414.058,66.49385881772886
+val,"first-freeze context, A2",440.4923,66.96093117881364
+val,"first-freeze context, A2",466.9267,67.38417864293616
+val,"first-freeze context, A2",472.4697,67.47550979252556
+val,"first-freeze context, A2",493.361,67.80765048591014
+val,"first-freeze context, A2",498.9041,67.91924680159507
+val,"first-freeze context, A2",507.7958,68.06045181601895
+val,"first-freeze context, A2",519.7954,68.25314524878785
+val,"first-freeze context, A2",525.3384,68.3418988835099
+val,"first-freeze context, A2",546.2297,68.65376104368896
+val,"first-freeze context, A2",551.7728,68.73693995838286
+val,"first-freeze context, A2",551.8,68.73734811744181
+val,"first-freeze context, A2",572.6641,69.0759570478368
+val,"first-freeze context, A2",578.2071,69.14379880172966
+val,"first-freeze context, A2",599.0985,69.44686698548865
+val,"first-freeze context, A2",604.6415,69.50192529982195
+val,"first-freeze context, A2",625.5328,69.78326007639983
+val,"first-freeze context, A2",631.0758,69.87034823061717
+val,"first-freeze context, A2",639.9676,69.97149393405243
+val,"first-freeze context, A2",651.9672,70.10092847083588
+val,"first-freeze context, A2",657.5102,70.14488952773763
+val,"first-freeze context, A2",678.4015,70.3498394989028
+val,"first-freeze context, A2",683.9446,70.40503975820448
+val,"first-freeze context, A2",684.0,70.40565177260056
+val,"first-freeze context, A2",704.8359,70.64079022063815
+val,"first-freeze context, A2",710.3789,70.70772422834455
+val,"first-freeze context, A2",731.2702,70.94491541452496
+val,"first-freeze context, A2",736.8133,71.01197084467951
+val,"first-freeze context, A2",757.7046,71.24189607669429
+val,"first-freeze context, A2",763.2476,71.31741412748563
+val,"first-freeze context, A2",772.1393,71.44578089527816
+val,"first-freeze context, A2",784.1389,71.56315738537114
+val,"first-freeze context, A2",789.682,71.58782498483346
+val,"first-freeze context, A2",810.5733,71.82135779481244
+val,"first-freeze context, A2",816.1,71.8819428014087
+val,"first-freeze context, A2",816.1163,71.88209038348627
+val,"first-freeze context, A2",837.0077,72.04632842148473
+val,"first-freeze context, A2",842.5507,72.06957289959561
+val,"first-freeze context, A2",863.442,72.19203920056255
+val,"first-freeze context, A2",868.985,72.23412877478306
+val,"first-freeze context, A2",889.8764,72.36780052993902
+val,"first-freeze context, A2",895.4194,72.40699838559942
+val,"first-freeze context, A2",904.3111,72.43603397189692
+val,"first-freeze context, A2",916.3107,72.45216785671755
+val,"first-freeze context, A2",921.8537,72.46707104102208
+val,"first-freeze context, A2",942.7451,72.51353241213535
+val,"first-freeze context, A2",948.2881,72.51870430943372
+val,"first-freeze context, A2",969.1794,72.55268950950838
+val,"first-freeze context, A2",974.7225,72.55800455207687
+val,"first-freeze context, A2",995.6138,72.57270208956328
+val,"first-freeze context, A2",1001.1568,72.57543580941659
+val,"first-freeze context, A2",1022.0481,72.58967037069786
+val,"first-freeze context, A2",1027.5912,72.59496949698665
+val,"first-freeze context, A2",1036.4829,72.6071918855268
+val,"first-freeze context, A2",1048.4825,72.62368634367616
+val,"first-freeze context, A2",1054.0255,72.63019030702505
+val,"first-freeze context, A2",1074.9169,72.63841856873671
+val,"first-freeze context, A2",1080.4599,72.6406017280591
+val,"first-freeze context, A2",1101.3512,72.64773331346508
+val,"first-freeze context, A2",1106.8942,72.64945656657227
+val,"first-freeze context, A2",1127.7856,72.65595144678664
+val,"first-freeze context, A2",1133.3286,72.65634493791028
+val,"first-freeze context, A2",1154.2199,72.65782798700126
+val,"first-freeze context, A2",1159.7629,72.65822147812489
+val,"first-freeze context, A2",1180.6543,72.65970453431476
+val,"first-freeze context, A2",1186.1973,72.66009802543839
+val,"first-freeze context, A2",1207.0886,72.66230235627962
+val,"first-freeze context, A2",1212.6317,72.66289313446248
+val,"first-freeze context, A2",1233.523,72.66511970816507
+val,"first-freeze context, A2",1239.066,72.66548792833233
+val,"first-freeze context, A2",1259.9573,72.66745579485541
+val,"first-freeze context, A2",1265.5004,72.67131560839745
+val,"first-freeze context, A2",1286.3917,72.69060643411764
+val,"first-freeze context, A2",1291.9347,72.69069743508008
+val,"first-freeze context, A2",1312.826,72.6963652460999
+val,"first-freeze context, A2",1339.2604,72.70057026026512
+val,"first-freeze context, A4",70.4114,60.00669183194615
+val,"first-freeze context, A4",96.8457,60.56646720290162
+val,"first-freeze context, A4",123.2801,61.094674006509216
+val,"first-freeze context, A4",149.7144,61.59456622056596
+val,"first-freeze context, A4",176.1488,62.08994088341099
+val,"first-freeze context, A4",202.5831,62.587066094202065
+val,"first-freeze context, A4",229.0175,63.07123481209338
+val,"first-freeze context, A4",255.4518,63.53832423271147
+val,"first-freeze context, A4",281.8862,64.01444544794663
+val,"first-freeze context, A4",308.3206,64.48703859717583
+val,"first-freeze context, A4",334.7549,64.92583503198222
+val,"first-freeze context, A4",361.1893,65.37157697995582
+val,"first-freeze context, A4",387.6236,65.8168127756039
+val,"first-freeze context, A4",414.058,66.23008225259689
+val,"first-freeze context, A4",440.4923,66.61584495073187
+val,"first-freeze context, A4",466.9267,66.99839872354107
+val,"first-freeze context, A4",472.4697,67.07509305009015
+val,"first-freeze context, A4",493.361,67.35407964508315
+val,"first-freeze context, A4",498.9041,67.43901930277764
+val,"first-freeze context, A4",507.7958,67.56322144277325
+val,"first-freeze context, A4",519.7954,67.7259029258701
+val,"first-freeze context, A4",525.3384,67.79322452032204
+val,"first-freeze context, A4",546.2297,68.03853571127937
+val,"first-freeze context, A4",551.7728,68.11161919055057
+val,"first-freeze context, A4",551.8,68.11197576206499
+val,"first-freeze context, A4",572.6641,68.34468127962904
+val,"first-freeze context, A4",578.2071,68.4118385763114
+val,"first-freeze context, A4",599.0985,68.62911376813292
+val,"first-freeze context, A4",604.6415,68.69391111586883
+val,"first-freeze context, A4",625.5328,68.8953822696692
+val,"first-freeze context, A4",631.0758,68.9495536628294
+val,"first-freeze context, A4",639.9676,69.02729265939584
+val,"first-freeze context, A4",651.9672,69.12087039688258
+val,"first-freeze context, A4",657.5102,69.15215876386968
+val,"first-freeze context, A4",678.4015,69.27073020064935
+val,"first-freeze context, A4",683.9446,69.28648761120463
+val,"first-freeze context, A4",684.0,69.28664907195032
+val,"first-freeze context, A4",704.8359,69.34794626074924
+val,"first-freeze context, A4",710.3789,69.35697793097897
+val,"first-freeze context, A4",731.2702,69.39453551035169
+val,"first-freeze context, A4",736.8133,69.39982417461218
+val,"first-freeze context, A5",70.4114,60.01096133803974
+val,"first-freeze context, A5",96.8457,60.62763266061189
+val,"first-freeze context, A5",123.2801,61.17091926386545
+val,"first-freeze context, A5",149.7144,61.73139013891211
+val,"first-freeze context, A5",176.1488,62.27311210425636
+val,"first-freeze context, A5",202.5831,62.7938230839151
+val,"first-freeze context, A5",229.0175,63.28601301081552
+val,"first-freeze context, A5",255.4518,63.783782388539755
+val,"first-freeze context, A5",281.8862,64.25022744487745
+val,"first-freeze context, A5",308.3206,64.7419984410246
+val,"first-freeze context, A5",334.7549,65.17269679353471
+val,"first-freeze context, A5",361.1893,65.64109168079001
+val,"first-freeze context, A5",387.6236,66.10038003260699
+val,"first-freeze context, A5",414.058,66.48746383332117
+val,"first-freeze context, A5",440.4923,66.97003716087201
+val,"first-freeze context, A5",466.9267,67.39257394970637
+val,"first-freeze context, A5",472.4697,67.48019971765878
+val,"first-freeze context, A5",493.361,67.79983773852516
+val,"first-freeze context, A5",498.9041,67.89627887349442
+val,"first-freeze context, A5",507.7958,68.04997321217904
+val,"first-freeze context, A5",519.7954,68.24882053995911
+val,"first-freeze context, A5",525.3384,68.33928164158348
+val,"first-freeze context, A5",546.2297,68.66115411386039
+val,"first-freeze context, A5",551.7728,68.75558308919165
+val,"first-freeze context, A5",551.8,68.75604645283185
+val,"first-freeze context, A5",572.6641,69.07142533723439
+val,"first-freeze context, A5",578.2071,69.14601043758142
+val,"first-freeze context, A5",599.0985,69.44686698030438
+val,"first-freeze context, A5",604.6415,69.50122097065051
+val,"first-freeze context, A5",625.5328,69.79314283335601
+val,"first-freeze context, A5",631.0758,69.86240811569182
+val,"first-freeze context, A5",639.9676,69.97159004498634
+val,"first-freeze context, A5",651.9672,70.10251803950972
+val,"first-freeze context, A5",657.5102,70.14562044709518
+val,"first-freeze context, A5",678.4015,70.35489671940218
+val,"first-freeze context, A5",683.9446,70.41492316707011
+val,"first-freeze context, A5",684.0,70.41552309572519
+val,"first-freeze context, A5",704.8359,70.64548574769414
+val,"first-freeze context, A5",710.3789,70.70827612771342
+val,"first-freeze context, A5",731.2702,70.93999558976924
+val,"first-freeze context, A5",736.8133,71.01384997560675
+val,"first-freeze context, A5",757.7046,71.23498425514953
+val,"first-freeze context, A5",763.2476,71.32605216479092
+val,"first-freeze context, A5",772.1393,71.46236102935161
+val,"first-freeze context, A5",784.1389,71.56315739785312
+val,"first-freeze context, A5",789.682,71.59177864115874
+val,"first-freeze context, A5",810.5733,71.8264026475374
+val,"first-freeze context, A5",816.1,71.87940266133484
+val,"first-freeze context, A5",816.1163,71.87955897525771
+val,"first-freeze context, A5",837.0077,72.04705217469684
+val,"first-freeze context, A5",842.5507,72.07347479638013
+val,"first-freeze context, A5",863.442,72.19103815401361
+val,"first-freeze context, A5",868.985,72.22295865731873
+val,"first-freeze context, A5",889.8764,72.3823065768884
+val,"first-freeze context, A5",895.4194,72.40330112364734
+val,"first-freeze context, A5",904.3111,72.43403205500812
+val,"first-freeze context, A5",916.3107,72.45043659909359
+val,"first-freeze context, A5",921.8537,72.46727099808334
+val,"first-freeze context, A5",942.7451,72.5141748491858
+val,"first-freeze context, A5",948.2881,72.52274336789311
+val,"first-freeze context, A5",969.1794,72.5494937795212
+val,"first-freeze context, A5",974.7225,72.55260236668474
+val,"first-freeze context, A5",995.6138,72.5765153882923
+val,"first-freeze context, A5",1001.1568,72.57702421109879
+val,"first-freeze context, A5",1022.0481,72.59113739814123
+val,"first-freeze context, A5",1027.5912,72.59749983475703
+val,"first-freeze context, A5",1036.4829,72.60674439201796
+val,"first-freeze context, A5",1048.4825,72.61104231062477
+val,"first-freeze context, A5",1054.0255,72.62044299786174
+val,"first-freeze context, A5",1074.9169,72.63933215735719
+val,"first-freeze context, A5",1080.4599,72.64113217589409
+val,"first-freeze context, A5",1101.3512,72.64452886623015
+val,"first-freeze context, A5",1106.8942,72.64530823453407
+val,"first-freeze context, A5",1127.7856,72.65595144417425
+val,"first-freeze context, A5",1133.3286,72.65595144417425
+val,"first-freeze context, A5",1154.2199,72.65822393064964
+val,"first-freeze context, A5",1159.7629,72.65823956942916
+val,"first-freeze context, A5",1180.6543,72.6582612205219
+val,"first-freeze context, A5",1186.1973,72.65905014526356
+val,"first-freeze context, A5",1207.0886,72.66265269883147
+val,"first-freeze context, A5",1212.6317,72.6626527043014
+val,"first-freeze context, A5",1233.523,72.66511970754445
+val,"first-freeze context, A5",1239.066,72.6652729200011
+val,"first-freeze context, A5",1259.9573,72.66807664229546
+val,"first-freeze context, A5",1265.5004,72.67282048163808
+val,"first-freeze context, A5",1286.3917,72.69060643311516
+val,"first-freeze context, A5",1291.9347,72.6897051574672
+val,"first-freeze context, A5",1312.826,72.69534602932521
+val,"first-freeze context, A5",1339.2604,72.7005923251218
+val,"first-freeze context, A6 (oracle, upper bound)",70.4114,60.21167893693664
+val,"first-freeze context, A6 (oracle, upper bound)",96.8457,60.83986885182217
+val,"first-freeze context, A6 (oracle, upper bound)",123.2801,61.41909022942875
+val,"first-freeze context, A6 (oracle, upper bound)",149.7144,61.97154954775959
+val,"first-freeze context, A6 (oracle, upper bound)",176.1488,62.47075242439379
+val,"first-freeze context, A6 (oracle, upper bound)",202.5831,63.030332531793256
+val,"first-freeze context, A6 (oracle, upper bound)",229.0175,63.5348193614251
+val,"first-freeze context, A6 (oracle, upper bound)",255.4518,64.0511004506347
+val,"first-freeze context, A6 (oracle, upper bound)",281.8862,64.57207264137739
+val,"first-freeze context, A6 (oracle, upper bound)",308.3206,65.09627552508654
+val,"first-freeze context, A6 (oracle, upper bound)",334.7549,65.56211085014607
+val,"first-freeze context, A6 (oracle, upper bound)",361.1893,66.04623358735229
+val,"first-freeze context, A6 (oracle, upper bound)",387.6236,66.49735556118254
+val,"first-freeze context, A6 (oracle, upper bound)",414.058,66.9873020388361
+val,"first-freeze context, A6 (oracle, upper bound)",440.4923,67.44672974229307
+val,"first-freeze context, A6 (oracle, upper bound)",466.9267,67.88606649324335
+val,"first-freeze context, A6 (oracle, upper bound)",472.4697,67.95534077365744
+val,"first-freeze context, A6 (oracle, upper bound)",493.361,68.27357499489639
+val,"first-freeze context, A6 (oracle, upper bound)",498.9041,68.3526377345216
+val,"first-freeze context, A6 (oracle, upper bound)",507.7958,68.47898473612426
+val,"first-freeze context, A6 (oracle, upper bound)",519.7954,68.64543147951989
+val,"first-freeze context, A6 (oracle, upper bound)",525.3384,68.71255364693081
+val,"first-freeze context, A6 (oracle, upper bound)",546.2297,69.02892371630017
+val,"first-freeze context, A6 (oracle, upper bound)",551.7728,69.10636551701994
+val,"first-freeze context, A6 (oracle, upper bound)",551.8,69.1067455233493
+val,"first-freeze context, A6 (oracle, upper bound)",572.6641,69.3825503317695
+val,"first-freeze context, A6 (oracle, upper bound)",578.2071,69.44834346009613
+val,"first-freeze context, A6 (oracle, upper bound)",599.0985,69.70027574881813
+val,"first-freeze context, A6 (oracle, upper bound)",604.6415,69.76557766001108
+val,"first-freeze context, A6 (oracle, upper bound)",625.5328,70.01664503205025
+val,"first-freeze context, A6 (oracle, upper bound)",631.0758,70.08420257752056
+val,"first-freeze context, A6 (oracle, upper bound)",639.9676,70.19321812908395
+val,"first-freeze context, A6 (oracle, upper bound)",651.9672,70.34580638796999
+val,"first-freeze context, A6 (oracle, upper bound)",657.5102,70.40808385278162
+val,"first-freeze context, A6 (oracle, upper bound)",678.4015,70.64681188240529
+val,"first-freeze context, A6 (oracle, upper bound)",683.9446,70.71324021250956
+val,"first-freeze context, A6 (oracle, upper bound)",684.0,70.71390412441802
+val,"first-freeze context, A6 (oracle, upper bound)",704.8359,70.96590809851963
+val,"first-freeze context, A6 (oracle, upper bound)",710.3789,71.02773743888018
+val,"first-freeze context, A6 (oracle, upper bound)",731.2702,71.24268723565135
+val,"first-freeze context, A6 (oracle, upper bound)",736.8133,71.2968288534679
+val,"first-freeze context, A6 (oracle, upper bound)",757.7046,71.51595246753494
+val,"first-freeze context, A6 (oracle, upper bound)",763.2476,71.56799620185026
+val,"first-freeze context, A6 (oracle, upper bound)",772.1393,71.65055214632213
+val,"first-freeze context, A6 (oracle, upper bound)",784.1389,71.75406116623857
+val,"first-freeze context, A6 (oracle, upper bound)",789.682,71.80058737505259
+val,"first-freeze context, A6 (oracle, upper bound)",810.5733,71.95865523870063
+val,"first-freeze context, A6 (oracle, upper bound)",816.1,71.99887163650524
+val,"first-freeze context, A6 (oracle, upper bound)",816.1163,71.99899024748227
+val,"first-freeze context, A6 (oracle, upper bound)",837.0077,72.14645582192752
+val,"first-freeze context, A6 (oracle, upper bound)",842.5507,72.18149801855647
+val,"first-freeze context, A6 (oracle, upper bound)",863.442,72.31054723871765
+val,"first-freeze context, A6 (oracle, upper bound)",868.985,72.3412281623756
+val,"first-freeze context, A6 (oracle, upper bound)",889.8764,72.43939238531864
+val,"first-freeze context, A6 (oracle, upper bound)",895.4194,72.459440042952
+val,"first-freeze context, A6 (oracle, upper bound)",904.3111,72.49100314079564
+val,"first-freeze context, A6 (oracle, upper bound)",916.3107,72.52852907110034
+val,"first-freeze context, A6 (oracle, upper bound)",921.8537,72.54172338823481
+val,"first-freeze context, A6 (oracle, upper bound)",942.7451,72.58911714370835
+val,"first-freeze context, A6 (oracle, upper bound)",948.2881,72.59734846242202
+val,"first-freeze context, A6 (oracle, upper bound)",969.1794,72.62281915092711
+val,"first-freeze context, A6 (oracle, upper bound)",974.7225,72.62931143578817
+val,"first-freeze context, A6 (oracle, upper bound)",995.6138,72.65204647364203
+val,"first-freeze context, A6 (oracle, upper bound)",1001.1568,72.65348069029392
+val,"first-freeze context, A6 (oracle, upper bound)",1022.0481,72.67062922185387
+val,"first-freeze context, A6 (oracle, upper bound)",1027.5912,72.67412460314185
+val,"first-freeze context, A6 (oracle, upper bound)",1036.4829,72.67958657704803
+val,"first-freeze context, A6 (oracle, upper bound)",1048.4825,72.68572483617206
+val,"first-freeze context, A6 (oracle, upper bound)",1054.0255,72.6880866158065
+val,"first-freeze context, A6 (oracle, upper bound)",1074.9169,72.69362471643211
+val,"first-freeze context, A6 (oracle, upper bound)",1080.4599,72.69462725460734
+val,"first-freeze context, A6 (oracle, upper bound)",1101.3512,72.69745009501521
+val,"first-freeze context, A6 (oracle, upper bound)",1106.8942,72.69748547699307
+val,"first-freeze context, A6 (oracle, upper bound)",1127.7856,72.69975536924484
+val,"first-freeze context, A6 (oracle, upper bound)",1133.3286,72.70023352670532
+val,"first-freeze context, A6 (oracle, upper bound)",1154.2199,72.70249323306402
+val,"first-freeze context, A6 (oracle, upper bound)",1159.7629,72.70290614239478
+val,"first-freeze context, A6 (oracle, upper bound)",1180.6543,72.70441314306498
+val,"first-freeze context, A6 (oracle, upper bound)",1186.1973,72.70507862856448
+val,"first-freeze context, A6 (oracle, upper bound)",1207.0886,72.70541666834811
+val,"first-freeze context, A6 (oracle, upper bound)",1212.6317,72.70559018569216
+val,"first-freeze context, A6 (oracle, upper bound)",1233.523,72.70571908118994
+val,"first-freeze context, A6 (oracle, upper bound)",1239.066,72.70577438224888
+val,"first-freeze context, A6 (oracle, upper bound)",1259.9573,72.70593414748997
+val,"first-freeze context, A6 (oracle, upper bound)",1265.5004,72.70595543592069
+val,"coarse 1024 + context-free, A1",70.4114,59.986145284143575
+val,"coarse 1024 + context-free, A1",96.8457,60.48174451814118
+val,"coarse 1024 + context-free, A1",123.2801,60.99914036625906
+val,"coarse 1024 + context-free, A1",149.7144,61.49545824017326
+val,"coarse 1024 + context-free, A1",176.1488,61.91443059974178
+val,"coarse 1024 + context-free, A1",202.5831,62.33169306704243
+val,"coarse 1024 + context-free, A1",229.0175,62.74889844070555
+val,"coarse 1024 + context-free, A1",255.4518,63.14665340086922
+val,"coarse 1024 + context-free, A1",281.8862,63.55627486217233
+val,"coarse 1024 + context-free, A1",308.3206,63.94032457268051
+val,"coarse 1024 + context-free, A1",334.7549,64.28770658294219
+val,"coarse 1024 + context-free, A1",361.1893,64.68433413917121
+val,"coarse 1024 + context-free, A1",387.6236,65.03577005717449
+val,"coarse 1024 + context-free, A1",414.058,65.46688829480483
+val,"coarse 1024 + context-free, A1",440.4923,65.79757337234956
+val,"coarse 1024 + context-free, A1",466.9267,66.13199591631201
+val,"coarse 1024 + context-free, A1",472.4697,66.19650870962288
+val,"coarse 1024 + context-free, A1",493.361,66.40489883261463
+val,"coarse 1024 + context-free, A1",498.9041,66.47494710847816
+val,"coarse 1024 + context-free, A1",507.7958,66.58744874370842
+val,"coarse 1024 + context-free, A1",519.7954,66.7404364974917
+val,"coarse 1024 + context-free, A1",525.3384,66.8125038027082
+val,"coarse 1024 + context-free, A1",546.2297,67.03178595893107
+val,"coarse 1024 + context-free, A1",551.7728,67.0892171230441
+val,"coarse 1024 + context-free, A1",551.8,67.08949893816826
+val,"coarse 1024 + context-free, A1",572.6641,67.31005073474869
+val,"coarse 1024 + context-free, A1",578.2071,67.36250751124659
+val,"coarse 1024 + context-free, A1",599.0985,67.59221025196881
+val,"coarse 1024 + context-free, A1",604.6415,67.66615188022053
+val,"coarse 1024 + context-free, A1",625.5328,67.92879406073554
+val,"coarse 1024 + context-free, A1",631.0758,68.00974268390065
+val,"coarse 1024 + context-free, A1",639.9676,68.13743053389652
+val,"coarse 1024 + context-free, A1",651.9672,68.29132479648582
+val,"coarse 1024 + context-free, A1",657.5102,68.34964674771474
+val,"coarse 1024 + context-free, A1",678.4015,68.56751613725118
+val,"coarse 1024 + context-free, A1",683.9446,68.62082726068742
+val,"coarse 1024 + context-free, A1",684.0,68.6213600735896
+val,"coarse 1024 + context-free, A1",704.8359,68.84944128030013
+val,"coarse 1024 + context-free, A1",710.3789,68.92675369848276
+val,"coarse 1024 + context-free, A1",731.2702,69.23607835016965
+val,"coarse 1024 + context-free, A1",736.8133,69.30375028294065
+val,"coarse 1024 + context-free, A1",757.7046,69.51958092935531
+val,"coarse 1024 + context-free, A1",763.2476,69.58552874903816
+val,"coarse 1024 + context-free, A1",772.1393,69.69227165140408
+val,"coarse 1024 + context-free, A1",784.1389,69.84443854829155
+val,"coarse 1024 + context-free, A1",789.682,69.89538424575838
+val,"coarse 1024 + context-free, A1",810.5733,70.08812674999778
+val,"coarse 1024 + context-free, A1",816.1,70.15538341327712
+val,"coarse 1024 + context-free, A1",816.1163,70.15558177462287
+val,"coarse 1024 + context-free, A1",837.0077,70.41289646879653
+val,"coarse 1024 + context-free, A1",842.5507,70.4678359457633
+val,"coarse 1024 + context-free, A1",863.442,70.69634082266876
+val,"coarse 1024 + context-free, A1",868.985,70.74971442710346
+val,"coarse 1024 + context-free, A1",889.8764,70.95873016662904
+val,"coarse 1024 + context-free, A1",895.4194,71.03236464677974
+val,"coarse 1024 + context-free, A1",904.3111,71.14683430244068
+val,"coarse 1024 + context-free, A1",916.3107,71.270269974129
+val,"coarse 1024 + context-free, A1",921.8537,71.31887960489559
+val,"coarse 1024 + context-free, A1",942.7451,71.50335748256728
+val,"coarse 1024 + context-free, A1",948.2881,71.55115788458731
+val,"coarse 1024 + context-free, A1",969.1794,71.75447717073466
+val,"coarse 1024 + context-free, A1",974.7225,71.82332912176622
+val,"coarse 1024 + context-free, A1",995.6138,71.99198032684973
+val,"coarse 1024 + context-free, A1",1001.1568,72.06208251398088
+val,"coarse 1024 + context-free, A1",1022.0481,72.24201740568242
+val,"coarse 1024 + context-free, A1",1027.5912,72.29980096553895
+val,"coarse 1024 + context-free, A1",1036.4829,72.38936874491978
+val,"coarse 1024 + context-free, A1",1048.4825,72.48367738053366
+val,"coarse 1024 + context-free, A1",1054.0255,72.52975022014975
+val,"coarse 1024 + context-free, A1",1074.9169,72.71131021706462
+val,"coarse 1024 + context-free, A1",1080.4599,72.74544029420909
+val,"coarse 1024 + context-free, A1",1101.3512,72.85182694050285
+val,"coarse 1024 + context-free, A1",1106.8942,72.88490410969153
+val,"coarse 1024 + context-free, A1",1127.7856,72.9854852564657
+val,"coarse 1024 + context-free, A1",1133.3286,73.02868093883785
+val,"coarse 1024 + context-free, A1",1154.2199,73.1466452499721
+val,"coarse 1024 + context-free, A1",1159.7629,73.17376090375892
+val,"coarse 1024 + context-free, A1",1180.6543,73.30081713721468
+val,"coarse 1024 + context-free, A1",1186.1973,73.33782319392691
+val,"coarse 1024 + context-free, A1",1207.0886,73.45258991374892
+val,"coarse 1024 + context-free, A1",1212.6317,73.48553229399454
+val,"coarse 1024 + context-free, A1",1233.523,73.6126764956333
+val,"coarse 1024 + context-free, A1",1239.066,73.65522163587579
+val,"coarse 1024 + context-free, A1",1259.9573,73.77061739193975
+val,"coarse 1024 + context-free, A1",1265.5004,73.79723533422519
+val,"coarse 1024 + context-free, A1",1286.3917,73.88211656505086
+val,"coarse 1024 + context-free, A1",1291.9347,73.8886012893973
+val,"coarse 1024 + context-free, A1",1312.826,73.92724733353512
+val,"coarse 1024 + context-free, A1",1339.2604,73.98341198639146
+val,"coarse 1024 + context-free, A2",96.8457,60.54600038959633
+val,"coarse 1024 + context-free, A2",123.2801,61.1099781463705
+val,"coarse 1024 + context-free, A2",149.7144,61.73292012735136
+val,"coarse 1024 + context-free, A2",176.1488,62.31259560993465
+val,"coarse 1024 + context-free, A2",202.5831,62.88227684143601
+val,"coarse 1024 + context-free, A2",229.0175,63.40468837364031
+val,"coarse 1024 + context-free, A2",255.4518,63.949154987094765
+val,"coarse 1024 + context-free, A2",281.8862,64.46154836140416
+val,"coarse 1024 + context-free, A2",308.3206,64.98487574866775
+val,"coarse 1024 + context-free, A2",334.7549,65.4795888229712
+val,"coarse 1024 + context-free, A2",361.1893,66.01266511484654
+val,"coarse 1024 + context-free, A2",387.6236,66.5133854541818
+val,"coarse 1024 + context-free, A2",414.058,66.94305714897148
+val,"coarse 1024 + context-free, A2",440.4923,67.45458461718292
+val,"coarse 1024 + context-free, A2",466.9267,67.91288932630185
+val,"coarse 1024 + context-free, A2",472.4697,68.01410822384422
+val,"coarse 1024 + context-free, A2",493.361,68.38292951819909
+val,"coarse 1024 + context-free, A2",498.9041,68.51944193545913
+val,"coarse 1024 + context-free, A2",507.7958,68.69004736981846
+val,"coarse 1024 + context-free, A2",519.7954,68.90546199124934
+val,"coarse 1024 + context-free, A2",525.3384,69.00133905656135
+val,"coarse 1024 + context-free, A2",546.2297,69.35165652409862
+val,"coarse 1024 + context-free, A2",551.7728,69.44672852035617
+val,"coarse 1024 + context-free, A2",551.8,69.44719503878416
+val,"coarse 1024 + context-free, A2",572.6641,69.83595327511435
+val,"coarse 1024 + context-free, A2",578.2071,69.91190352820084
+val,"coarse 1024 + context-free, A2",599.0985,70.26816053269951
+val,"coarse 1024 + context-free, A2",604.6415,70.33467750889592
+val,"coarse 1024 + context-free, A2",625.5328,70.65835343258472
+val,"coarse 1024 + context-free, A2",631.0758,70.75634091601955
+val,"coarse 1024 + context-free, A2",639.9676,70.86826942534755
+val,"coarse 1024 + context-free, A2",651.9672,71.01089278236562
+val,"coarse 1024 + context-free, A2",657.5102,71.05140810704007
+val,"coarse 1024 + context-free, A2",678.4015,71.26350358497118
+val,"coarse 1024 + context-free, A2",683.9446,71.32897146770651
+val,"coarse 1024 + context-free, A2",684.0,71.32961589629315
+val,"coarse 1024 + context-free, A2",704.8359,71.58545036773913
+val,"coarse 1024 + context-free, A2",710.3789,71.66255025568579
+val,"coarse 1024 + context-free, A2",731.2702,71.92400313562196
+val,"coarse 1024 + context-free, A2",736.8133,72.0037153066613
+val,"coarse 1024 + context-free, A2",757.7046,72.27028141833489
+val,"coarse 1024 + context-free, A2",763.2476,72.35607600560255
+val,"coarse 1024 + context-free, A2",772.1393,72.49929111035983
+val,"coarse 1024 + context-free, A2",784.1389,72.64686821108941
+val,"coarse 1024 + context-free, A2",789.682,72.67664622284492
+val,"coarse 1024 + context-free, A2",810.5733,72.95651402651865
+val,"coarse 1024 + context-free, A2",816.1,73.03701225851692
+val,"coarse 1024 + context-free, A2",816.1163,73.03723013103628
+val,"coarse 1024 + context-free, A2",837.0077,73.26306167926676
+val,"coarse 1024 + context-free, A2",842.5507,73.28968714491488
+val,"coarse 1024 + context-free, A2",863.442,73.44975548089654
+val,"coarse 1024 + context-free, A2",868.985,73.50503752296105
+val,"coarse 1024 + context-free, A2",889.8764,73.64435193817394
+val,"coarse 1024 + context-free, A2",895.4194,73.69331765278983
+val,"coarse 1024 + context-free, A2",904.3111,73.7221844083374
+val,"coarse 1024 + context-free, A2",916.3107,73.73476078364283
+val,"coarse 1024 + context-free, A2",921.8537,73.75464224388182
+val,"coarse 1024 + context-free, A2",942.7451,73.80299690925584
+val,"coarse 1024 + context-free, A2",948.2881,73.80873745453022
+val,"coarse 1024 + context-free, A2",969.1794,73.85341611968828
+val,"coarse 1024 + context-free, A2",974.7225,73.8606598899705
+val,"coarse 1024 + context-free, A2",995.6138,73.87963875916346
+val,"coarse 1024 + context-free, A2",1001.1568,73.88285537313799
+val,"coarse 1024 + context-free, A2",1022.0481,73.90083614165755
+val,"coarse 1024 + context-free, A2",1027.5912,73.90773638491983
+val,"coarse 1024 + context-free, A2",1036.4829,73.92396223568117
+val,"coarse 1024 + context-free, A2",1048.4825,73.9458594790425
+val,"coarse 1024 + context-free, A2",1054.0255,73.95450881418161
+val,"coarse 1024 + context-free, A2",1074.9169,73.96570759071805
+val,"coarse 1024 + context-free, A2",1080.4599,73.96867890036421
+val,"coarse 1024 + context-free, A2",1101.3512,73.97677426018039
+val,"coarse 1024 + context-free, A2",1106.8942,73.97844408529771
+val,"coarse 1024 + context-free, A2",1127.7856,73.98473759771763
+val,"coarse 1024 + context-free, A2",1133.3286,73.98518154891215
+val,"coarse 1024 + context-free, A2",1154.2199,73.98685477957969
+val,"coarse 1024 + context-free, A2",1159.7629,73.9872987307742
+val,"coarse 1024 + context-free, A2",1180.6543,73.98897196945096
+val,"coarse 1024 + context-free, A2",1186.1973,73.98941592064547
+val,"coarse 1024 + context-free, A2",1207.0886,73.99299381716196
+val,"coarse 1024 + context-free, A2",1212.6317,73.99395872730202
+val,"coarse 1024 + context-free, A2",1233.523,73.99759535458243
+val,"coarse 1024 + context-free, A2",1239.066,73.99615210659555
+val,"coarse 1024 + context-free, A2",1259.9573,73.99301495135663
+val,"coarse 1024 + context-free, A2",1265.5004,73.99835892086465
+val,"coarse 1024 + context-free, A2",1286.3917,74.02608057259324
+val,"coarse 1024 + context-free, A2",1291.9347,74.0261214374953
+val,"coarse 1024 + context-free, A2",1312.826,74.03575289150545
+val,"coarse 1024 + context-free, A2",1339.2604,74.0398563349703
+val,"coarse 1024 + context-free, A4",70.4114,60.05194871203073
+val,"coarse 1024 + context-free, A4",96.8457,60.67033267067461
+val,"coarse 1024 + context-free, A4",123.2801,61.24363674884031
+val,"coarse 1024 + context-free, A4",149.7144,61.78184079204446
+val,"coarse 1024 + context-free, A4",176.1488,62.313822496499924
+val,"coarse 1024 + context-free, A4",202.5831,62.85165529369497
+val,"coarse 1024 + context-free, A4",229.0175,63.39546671066514
+val,"coarse 1024 + context-free, A4",255.4518,63.903667256958194
+val,"coarse 1024 + context-free, A4",281.8862,64.40776157279225
+val,"coarse 1024 + context-free, A4",308.3206,64.90829695304058
+val,"coarse 1024 + context-free, A4",334.7549,65.39743177598947
+val,"coarse 1024 + context-free, A4",361.1893,65.86315285169982
+val,"coarse 1024 + context-free, A4",387.6236,66.34768704085916
+val,"coarse 1024 + context-free, A4",414.058,66.79167939296387
+val,"coarse 1024 + context-free, A4",440.4923,67.2283238798387
+val,"coarse 1024 + context-free, A4",466.9267,67.62770473392929
+val,"coarse 1024 + context-free, A4",472.4697,67.71546854718031
+val,"coarse 1024 + context-free, A4",493.361,68.02089323926343
+val,"coarse 1024 + context-free, A4",498.9041,68.094929455943
+val,"coarse 1024 + context-free, A4",507.7958,68.21529026861613
+val,"coarse 1024 + context-free, A4",519.7954,68.37377161427825
+val,"coarse 1024 + context-free, A4",525.3384,68.4572654556907
+val,"coarse 1024 + context-free, A4",546.2297,68.77520965184692
+val,"coarse 1024 + context-free, A4",551.7728,68.83714504246907
+val,"coarse 1024 + context-free, A4",551.8,68.83742714964549
+val,"coarse 1024 + context-free, A4",572.6641,69.12831055994404
+val,"coarse 1024 + context-free, A4",578.2071,69.20020171238332
+val,"coarse 1024 + context-free, A4",599.0985,69.47298726624743
+val,"coarse 1024 + context-free, A4",604.6415,69.54378256952324
+val,"coarse 1024 + context-free, A4",625.5328,69.76804927828448
+val,"coarse 1024 + context-free, A4",631.0758,69.82070928688594
+val,"coarse 1024 + context-free, A4",639.9676,69.8950822950423
+val,"coarse 1024 + context-free, A4",651.9672,69.99503254802474
+val,"coarse 1024 + context-free, A4",657.5102,70.03010234114808
+val,"coarse 1024 + context-free, A4",678.4015,70.15807424853242
+val,"coarse 1024 + context-free, A4",683.9446,70.18597036483204
+val,"coarse 1024 + context-free, A4",684.0,70.18624905743
+val,"coarse 1024 + context-free, A4",704.8359,70.24852962691236
+val,"coarse 1024 + context-free, A4",710.3789,70.25900776300662
+val,"coarse 1024 + context-free, A5",70.4114,59.95955833528617
+val,"coarse 1024 + context-free, A5",96.8457,60.57050380200125
+val,"coarse 1024 + context-free, A5",123.2801,61.10995823472082
+val,"coarse 1024 + context-free, A5",149.7144,61.73041299079438
+val,"coarse 1024 + context-free, A5",176.1488,62.324045532855266
+val,"coarse 1024 + context-free, A5",202.5831,62.889625774042486
+val,"coarse 1024 + context-free, A5",229.0175,63.40745333985809
+val,"coarse 1024 + context-free, A5",255.4518,63.95013565277597
+val,"coarse 1024 + context-free, A5",281.8862,64.46237333434053
+val,"coarse 1024 + context-free, A5",308.3206,65.0348194234913
+val,"coarse 1024 + context-free, A5",334.7549,65.47850198808935
+val,"coarse 1024 + context-free, A5",361.1893,65.99903248241179
+val,"coarse 1024 + context-free, A5",387.6236,66.52909826847025
+val,"coarse 1024 + context-free, A5",414.058,66.93892086614242
+val,"coarse 1024 + context-free, A5",440.4923,67.46437780225544
+val,"coarse 1024 + context-free, A5",466.9267,67.92591241620805
+val,"coarse 1024 + context-free, A5",472.4697,68.01985179076541
+val,"coarse 1024 + context-free, A5",493.361,68.37130806763678
+val,"coarse 1024 + context-free, A5",498.9041,68.48742911144481
+val,"coarse 1024 + context-free, A5",507.7958,68.6725832928112
+val,"coarse 1024 + context-free, A5",519.7954,68.91296063651927
+val,"coarse 1024 + context-free, A5",525.3384,69.00705449441453
+val,"coarse 1024 + context-free, A5",546.2297,69.35740852357519
+val,"coarse 1024 + context-free, A5",551.7728,69.46597149547412
+val,"coarse 1024 + context-free, A5",551.8,69.46650421484235
+val,"coarse 1024 + context-free, A5",572.6641,69.8278348249873
+val,"coarse 1024 + context-free, A5",578.2071,69.9141594649139
+val,"coarse 1024 + context-free, A5",599.0985,70.26816053056564
+val,"coarse 1024 + context-free, A5",604.6415,70.33438760399252
+val,"coarse 1024 + context-free, A5",625.5328,70.66871153896281
+val,"coarse 1024 + context-free, A5",631.0758,70.74652902662298
+val,"coarse 1024 + context-free, A5",639.9676,70.86885797935052
+val,"coarse 1024 + context-free, A5",651.9672,71.0126629830615
+val,"coarse 1024 + context-free, A5",657.5102,71.05200817792478
+val,"coarse 1024 + context-free, A5",678.4015,71.26957303999616
+val,"coarse 1024 + context-free, A5",683.9446,71.3376381106798
+val,"coarse 1024 + context-free, A5",684.0,71.3383183807152
+val,"coarse 1024 + context-free, A5",704.8359,71.58791982837977
+val,"coarse 1024 + context-free, A5",710.3789,71.65838142497964
+val,"coarse 1024 + context-free, A5",731.2702,71.9172600618607
+val,"coarse 1024 + context-free, A5",736.8133,72.0024856273253
+val,"coarse 1024 + context-free, A5",757.7046,72.25775614047288
+val,"coarse 1024 + context-free, A5",763.2476,72.36084442175812
+val,"coarse 1024 + context-free, A5",772.1393,72.51676848954638
+val,"coarse 1024 + context-free, A5",784.1389,72.646868236173
+val,"coarse 1024 + context-free, A5",789.682,72.6827074906902
+val,"coarse 1024 + context-free, A5",810.5733,72.96561708535438
+val,"coarse 1024 + context-free, A5",816.1,73.03967157334874
+val,"coarse 1024 + context-free, A5",816.1163,73.03988998362954
+val,"coarse 1024 + context-free, A5",837.0077,73.26279641290365
+val,"coarse 1024 + context-free, A5",842.5507,73.29794926654968
+val,"coarse 1024 + context-free, A5",863.442,73.44738234059794
+val,"coarse 1024 + context-free, A5",868.985,73.47367372261404
+val,"coarse 1024 + context-free, A5",889.8764,73.66265252614615
+val,"coarse 1024 + context-free, A5",895.4194,73.68510808262761
+val,"coarse 1024 + context-free, A5",904.3111,73.71761902515608
+val,"coarse 1024 + context-free, A5",916.3107,73.73163144666107
+val,"coarse 1024 + context-free, A5",921.8537,73.75328367481899
+val,"coarse 1024 + context-free, A5",942.7451,73.80362296331062
+val,"coarse 1024 + context-free, A5",948.2881,73.81589689341642
+val,"coarse 1024 + context-free, A5",969.1794,73.8526845068963
+val,"coarse 1024 + context-free, A5",974.7225,73.85661985730606
+val,"coarse 1024 + context-free, A5",995.6138,73.88553390540095
+val,"coarse 1024 + context-free, A5",1001.1568,73.88555311695934
+val,"coarse 1024 + context-free, A5",1022.0481,73.90276610556033
+val,"coarse 1024 + context-free, A5",1027.5912,73.91188014186909
+val,"coarse 1024 + context-free, A5",1036.4829,73.92508295852113
+val,"coarse 1024 + context-free, A5",1048.4825,73.93084741478364
+val,"coarse 1024 + context-free, A5",1054.0255,73.94230466423514
+val,"coarse 1024 + context-free, A5",1074.9169,73.9674680083715
+val,"coarse 1024 + context-free, A5",1080.4599,73.96970103408174
+val,"coarse 1024 + context-free, A5",1101.3512,73.97398626913109
+val,"coarse 1024 + context-free, A5",1106.8942,73.97409056577257
+val,"coarse 1024 + context-free, A5",1127.7856,73.98473759477024
+val,"coarse 1024 + context-free, A5",1133.3286,73.98473759477024
+val,"coarse 1024 + context-free, A5",1154.2199,73.9875385997713
+val,"coarse 1024 + context-free, A5",1159.7629,73.98759159737088
+val,"coarse 1024 + context-free, A5",1180.6543,73.98766497015318
+val,"coarse 1024 + context-free, A5",1186.1973,73.98842027539271
+val,"coarse 1024 + context-free, A5",1207.0886,73.99166151686015
+val,"coarse 1024 + context-free, A5",1212.6317,73.9916615216442
+val,"coarse 1024 + context-free, A5",1233.523,73.9975953505118
+val,"coarse 1024 + context-free, A5",1239.066,73.99474188567031
+val,"coarse 1024 + context-free, A5",1259.9573,73.99363217317904
+val,"coarse 1024 + context-free, A5",1265.5004,74.00055504150437
+val,"coarse 1024 + context-free, A5",1286.3917,74.02608057218353
+val,"coarse 1024 + context-free, A5",1291.9347,74.02571588529123
+val,"coarse 1024 + context-free, A5",1312.826,74.0333102679855
+val,"coarse 1024 + context-free, A5",1339.2604,74.03808852846586
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",70.4114,60.28592338616072
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",96.8457,60.972967552490246
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",123.2801,61.58208030507851
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",149.7144,62.16304641701765
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",176.1488,62.749050184903474
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",202.5831,63.28785198743604
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",229.0175,63.792078163053496
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",255.4518,64.3356869176405
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",281.8862,64.8513583926776
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",308.3206,65.35392772590563
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",334.7549,65.88585001781128
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",361.1893,66.36780027706747
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",387.6236,66.81080018779448
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",414.058,67.35774879978457
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",440.4923,68.00203019359171
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",466.9267,68.47851102796437
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",472.4697,68.58382038716974
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",493.361,68.94241018799046
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",498.9041,69.03439303686778
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",507.7958,69.18304955028164
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",519.7954,69.39307791192394
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",525.3384,69.4753688655593
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",546.2297,69.7905609679153
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",551.7728,69.87010055871608
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",551.8,69.87049085939698
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",572.6641,70.16471629679579
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",578.2071,70.27449273148167
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",599.0985,70.61743083876887
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",604.6415,70.69297998243583
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",625.5328,70.99031050746211
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",631.0758,71.06833723382749
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",639.9676,71.19178826473323
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",651.9672,71.34379593048293
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",657.5102,71.41453695372188
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",678.4015,71.70170830654531
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",683.9446,71.77183793169954
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",684.0,71.77253883533564
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",704.8359,72.02950391953007
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",710.3789,72.10351758897272
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",731.2702,72.36277423931888
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",736.8133,72.42631831212088
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",757.7046,72.65217243224582
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",763.2476,72.71525619008192
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",772.1393,72.81591147471806
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",784.1389,72.94716084629528
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",789.682,72.99774467535704
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",810.5733,73.20360426890902
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",816.1,73.25289953680388
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",816.1163,73.25304492425914
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",837.0077,73.43047482477216
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",842.5507,73.46893923073193
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",863.442,73.60319768004162
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",868.985,73.6377881609557
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",889.8764,73.77124130077583
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",895.4194,73.79638103589876
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",904.3111,73.83518047762017
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",916.3107,73.87454436391664
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",921.8537,73.89140553151287
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",942.7451,73.94690451739804
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",948.2881,73.94834402321543
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",969.1794,73.96006895791993
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",974.7225,73.96504893826516
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",995.6138,73.98435646564513
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1001.1568,73.99196677055315
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1022.0481,74.01389712336294
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1027.5912,74.01491913827273
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1036.4829,74.01706356443084
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1048.4825,74.024253408139
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1054.0255,74.02395545131722
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1074.9169,74.02687856993896
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1080.4599,74.02778404344552
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1101.3512,74.03540990663906
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1106.8942,74.0359646337587
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1127.7856,74.03908693373181
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1133.3286,74.03965899315074
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1154.2199,74.04146654179883
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1159.7629,74.04256570478817
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1180.6543,74.04534783061898
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1186.1973,74.04599915615866
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1207.0886,74.04704768894311
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1212.6317,74.04707527075593
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1233.523,74.04726640336999
+val,"coarse 1024 + context-free, A6 (oracle, upper bound)",1239.066,74.04731891289354
+val,"SB-CF, random tiles",375.624,68.51573684461201
+val,"SB-CF, random tiles",402.05835520000005,68.6049102257297
+val,"SB-CF, random tiles",428.4927104,68.71222654991512
+val,"SB-CF, random tiles",454.9270656,68.81927842452758
+val,"SB-CF, random tiles",481.3614208,68.93248637147092
+val,"SB-CF, random tiles",507.79577600000005,69.03127806545963
+val,"SB-CF, random tiles",534.2301312,69.13590819800632
+val,"SB-CF, random tiles",560.6644864,69.25616120241725
+val,"SB-CF, random tiles",587.0988416,69.36301630797023
+val,"SB-CF, random tiles",613.5331968,69.47957425443138
+val,"SB-CF, random tiles",639.9675520000001,69.597116789864
+val,"SB-CF, random tiles",666.4019072,69.69560065610814
+val,"SB-CF, random tiles",692.8362624,69.81578688645968
+val,"SB-CF, random tiles",719.2706176,69.92768327672513
+val,"SB-CF, random tiles",745.7049728,70.05129026784255
+val,"SB-CF, random tiles",772.139328,70.16194800059695
+val,"SB-CF, random tiles",798.5736832,70.27503020822702
+val,"SB-CF, random tiles",825.0080384,70.36924430880303
+val,"SB-CF, random tiles",851.4423936000001,70.48665758043731
+val,"SB-CF, random tiles",877.8767488,70.5867829543719
+val,"SB-CF, random tiles",904.311104,70.68639325854826
+val,"SB-CF, random tiles",930.7454592,70.79356031863273
+val,"SB-CF, random tiles",957.1798143999999,70.90879373195548
+val,"SB-CF, random tiles",983.6141696,71.01909765669397
+val,"SB-CF, random tiles",1010.0485248,71.12940145417522
+val,"SB-CF, random tiles",1036.48288,71.23088515940849
+val,"SB-CF, random tiles",1062.9172352,71.3469736077755
+val,"SB-CF, random tiles",1089.3515904,71.45580830668871
+val,"SB-CF, random tiles",1115.7859456,71.56227076927061
+val,"SB-CF, random tiles",1142.2203008000001,71.6730073634775
+val,"SB-CF, random tiles",1168.654656,71.78343876070944
+val,"SB-CF, random tiles",1195.0890112,71.88599633704075
+val,"SB-CF, random tiles",1221.5233664,71.99239174464454
+val,"SB-CF, random tiles",1247.9577216,72.09953132418829
+val,"SB-CF, random tiles",1274.3920768,72.22323558171341
+val,"SB-CF, random tiles",1300.8264319999998,72.33534013498186
+val,"SB-CF, random tiles",1327.2607871999999,72.4563896862364
+val,"SB-CF, random tiles",1353.6951424,72.55895928349291
+val,"SB-CF, random tiles",1380.1294976,72.66616753798918
+val,"SB-CF, random tiles",1406.5638528,72.7756336490594
+val,"SB-CF, random tiles",1432.998208,72.88397566182061
+val,"SB-CF, random tiles",1459.4325632,73.00136506776279
+val,"SB-CF, random tiles",1485.8669184,73.10976329488335
+val,"SB-CF, random tiles",1512.3012736,73.23373101011347
+val,"SB-CF, random tiles",1538.7356287999999,73.34703067542037
+val,"SB-CF, random tiles",1565.1699839999999,73.46390767526566
+val,"SB-CF, random tiles",1591.6043392,73.5821347364012
+val,"SB-CF, random tiles",1618.0386944,73.7111902014889
+val,"SB-CF, random tiles",1644.4730496,73.83374315346248
+val,"SB-CF, random tiles",1670.9074048,73.94050755708209
+val,"SB-CF, random tiles",1697.34176,74.04664709593314
+val,"RnP (chosen config, rho 0.2, one order)",1829.2882996906667,70.56230023521307

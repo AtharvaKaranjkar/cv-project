@@ -1,0 +1,5 @@
+Image,Method,Device,Tiles refined,GFLOPs,2x pass,score + choose,refine,adapt,total
+tyrol-w1 (unseen),sbcf,GPU,13,547,0.08 s,0.30 s,0.15 s,-,0.53 s
+vienna1 (unseen),sbcf,GPU,50,1036,0.08 s,0.15 s,0.20 s,-,0.43 s
+austin1 (val),rnp,GPU,26,1907,0.08 s,0.30 s,0.21 s,0.25 s,0.84 s
+vienna1 (unseen),sbcf,CPU,41,918,1.66 s,4.10 s,2.67 s,-,8.97 s

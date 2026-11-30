@@ -1,0 +1,1002 @@
+split,method,gflops,building_iou
+test-seen,coarse 1024,43.977,61.239199405923614
+test-seen,dense 2x,375.624,69.86359408268808
+test-seen,"full resolution, context-free",1321.71776,74.83191605655804
+test-seen,dense 3x,1594.1,71.57598692503875
+test-seen,dense frontier,43.977,61.239199405923614
+test-seen,dense frontier,70.4114,61.92661915838169
+test-seen,dense frontier,96.8457,62.614036310365556
+test-seen,dense frontier,123.2801,63.30145606282363
+test-seen,dense frontier,149.7144,63.988873214807505
+test-seen,dense frontier,176.1488,64.67629296726558
+test-seen,dense frontier,202.5831,65.36371011924945
+test-seen,dense frontier,229.0175,66.05112987170752
+test-seen,dense frontier,255.4518,66.7385470236914
+test-seen,dense frontier,281.8862,67.42596677614947
+test-seen,dense frontier,308.3206,68.11338652860753
+test-seen,dense frontier,334.7549,68.80080368059141
+test-seen,dense frontier,361.1893,69.48822343304948
+test-seen,dense frontier,375.624,69.86359408268808
+test-seen,dense frontier,387.6236,69.92660884811434
+test-seen,dense frontier,414.058,70.06542660163812
+test-seen,dense frontier,440.4923,70.20424383002135
+test-seen,dense frontier,466.9267,70.34306158354514
+test-seen,dense frontier,472.4697,70.37217012422632
+test-seen,dense frontier,493.361,70.48187881192837
+test-seen,dense frontier,498.9041,70.5109878777501
+test-seen,dense frontier,507.7958,70.55768180002589
+test-seen,dense frontier,519.7954,70.62069656545215
+test-seen,dense frontier,525.3384,70.64980510613333
+test-seen,dense frontier,546.2297,70.75951379383538
+test-seen,dense frontier,551.7728,70.78862285965711
+test-seen,dense frontier,551.8,70.78876569788667
+test-seen,dense frontier,572.6641,70.89833154735916
+test-seen,dense frontier,578.2071,70.92744008804034
+test-seen,dense frontier,599.0985,71.03714930088294
+test-seen,dense frontier,604.6415,71.06625784156412
+test-seen,dense frontier,625.5328,71.17596652926618
+test-seen,dense frontier,631.0758,71.20507506994736
+test-seen,dense frontier,639.9676,71.2517695173637
+test-seen,dense frontier,651.9672,71.31478428278996
+test-seen,dense frontier,657.5102,71.34389282347114
+test-seen,dense frontier,678.4015,71.45360151117319
+test-seen,dense frontier,683.9446,71.48271057699492
+test-seen,dense frontier,684.0,71.48300150485956
+test-seen,dense frontier,704.8359,71.59241926469697
+test-seen,dense frontier,710.3789,71.62152780537815
+test-seen,dense frontier,731.2702,71.7312364930802
+test-seen,dense frontier,736.8133,71.76034555890193
+test-seen,dense frontier,757.7046,71.87005424660398
+test-seen,dense frontier,763.2476,71.89916278728516
+test-seen,dense frontier,772.1393,71.94585670956096
+test-seen,dense frontier,784.1389,72.00887147498722
+test-seen,dense frontier,789.682,72.03798054080895
+test-seen,dense frontier,810.5733,72.147689228511
+test-seen,dense frontier,816.1,72.17671217128255
+test-seen,dense frontier,816.1163,72.17679776919218
+test-seen,dense frontier,837.0077,72.28650698203478
+test-seen,dense frontier,842.5507,72.31561552271596
+test-seen,dense frontier,863.442,72.42532421041801
+test-seen,dense frontier,868.985,72.45443275109919
+test-seen,dense frontier,889.8764,72.56414196394181
+test-seen,dense frontier,895.4194,72.59325050462297
+test-seen,dense frontier,904.3111,72.63994442689877
+test-seen,dense frontier,916.3107,72.70295919232504
+test-seen,dense frontier,921.8537,72.7320677330062
+test-seen,dense frontier,942.7451,72.84177694584882
+test-seen,dense frontier,948.2881,72.87088548652999
+test-seen,dense frontier,969.1794,72.98059417423205
+test-seen,dense frontier,974.7225,73.00970324005377
+test-seen,dense frontier,995.6138,73.11941192775583
+test-seen,dense frontier,1001.1568,73.148520468437
+test-seen,dense frontier,1022.0481,73.25822915613907
+test-seen,dense frontier,1027.5912,73.28733822196078
+test-seen,dense frontier,1036.4829,73.33403214423659
+test-seen,dense frontier,1048.4825,73.39704690966285
+test-seen,dense frontier,1054.0255,73.42615545034401
+test-seen,dense frontier,1074.9169,73.53586466318663
+test-seen,dense frontier,1080.4599,73.5649732038678
+test-seen,dense frontier,1101.3512,73.67468189156986
+test-seen,dense frontier,1106.8942,73.70379043225103
+test-seen,dense frontier,1127.7856,73.81349964509364
+test-seen,dense frontier,1133.3286,73.84260818577481
+test-seen,dense frontier,1154.2199,73.95231687347687
+test-seen,dense frontier,1159.7629,73.98142541415804
+test-seen,dense frontier,1180.6543,74.09113462700066
+test-seen,dense frontier,1186.1973,74.12024316768182
+test-seen,dense frontier,1207.0886,74.22995185538389
+test-seen,dense frontier,1212.6317,74.2590609212056
+test-seen,dense frontier,1233.523,74.36876960890767
+test-seen,dense frontier,1239.066,74.39787814958883
+test-seen,dense frontier,1259.9573,74.5075868372909
+test-seen,dense frontier,1265.5004,74.53669590311262
+test-seen,dense frontier,1286.3917,74.64640459081468
+test-seen,dense frontier,1291.9347,74.67551313149585
+test-seen,dense frontier,1312.826,74.78522181919791
+test-seen,dense frontier,1321.71776,74.83191605655804
+test-seen,dense frontier,1339.2604,74.62221959242824
+test-seen,dense frontier,1365.6948,74.3062352131448
+test-seen,dense frontier,1594.1,71.57598692503875
+test-seen,SB-CF (A4),375.624,69.86353384003927
+test-seen,SB-CF (A4),402.0584,70.11089103004596
+test-seen,SB-CF (A4),428.4927,70.33881834426418
+test-seen,SB-CF (A4),440.4923,70.42352453921974
+test-seen,SB-CF (A4),454.9271,70.51955328049993
+test-seen,SB-CF (A4),472.4697,70.635116856222
+test-seen,SB-CF (A4),481.3614,70.69486398803167
+test-seen,SB-CF (A4),498.9041,70.81691441045155
+test-seen,SB-CF (A4),507.7958,70.87636112072047
+test-seen,SB-CF (A4),525.3384,71.0022746534722
+test-seen,SB-CF (A4),534.2301,71.0735140606052
+test-seen,SB-CF (A4),551.7728,71.191416663826
+test-seen,SB-CF (A4),551.8,71.19156699662759
+test-seen,SB-CF (A4),560.6645,71.24056056429556
+test-seen,SB-CF (A4),572.6641,71.30580448469543
+test-seen,SB-CF (A4),578.2071,71.33723679841691
+test-seen,SB-CF (A4),587.0988,71.38815009556575
+test-seen,SB-CF (A4),604.6415,71.50730695153251
+test-seen,SB-CF (A4),613.5332,71.56878521921291
+test-seen,SB-CF (A4),631.0758,71.6772739748534
+test-seen,SB-CF (A4),639.9676,71.73239720949678
+test-seen,SB-CF (A4),657.5102,71.84797207554553
+test-seen,SB-CF (A4),666.4019,71.90717427991959
+test-seen,SB-CF (A4),683.9446,72.03485061998886
+test-seen,SB-CF (A4),684.0,72.0352664804707
+test-seen,SB-CF (A4),692.8363,72.10158585737516
+test-seen,SB-CF (A4),704.8359,72.18863057476932
+test-seen,SB-CF (A4),710.3789,72.2296232938715
+test-seen,SB-CF (A4),719.2706,72.29046853857749
+test-seen,SB-CF (A4),736.8133,72.40282837308044
+test-seen,SB-CF (A4),745.705,72.46365704906819
+test-seen,SB-CF (A4),763.2476,72.60162116567042
+test-seen,SB-CF (A4),772.1393,72.67263214228751
+test-seen,SB-CF (A4),789.682,72.80515125186659
+test-seen,SB-CF (A4),798.5737,72.86567004703195
+test-seen,SB-CF (A4),816.1,72.97745904970758
+test-seen,SB-CF (A4),816.1163,72.977567523612
+test-seen,SB-CF (A4),825.008,73.03795909450358
+test-seen,SB-CF (A4),842.5507,73.13633027093843
+test-seen,SB-CF (A4),851.4424,73.17403895654337
+test-seen,SB-CF (A4),868.985,73.25783059800878
+test-seen,SB-CF (A4),877.8767,73.30442186271952
+test-seen,SB-CF (A4),895.4194,73.39536068854383
+test-seen,SB-CF (A4),904.3111,73.45319464478916
+test-seen,SB-CF (A4),921.8537,73.54621532683039
+test-seen,SB-CF (A4),930.7455,73.584579389429
+test-seen,SB-CF (A4),948.2881,73.67193812105204
+test-seen,SB-CF (A4),957.1798,73.71272742177199
+test-seen,SB-CF (A4),974.7225,73.769164428295
+test-seen,SB-CF (A4),983.6142,73.79592360855246
+test-seen,SB-CF (A4),1001.1568,73.8426608516198
+test-seen,SB-CF (A4),1010.0485,73.86292459363725
+test-seen,SB-CF (A4),1027.5912,73.89939079753745
+test-seen,SB-CF (A4),1036.4829,73.91354539769202
+test-seen,SB-CF (A4),1054.0255,73.93605385162019
+test-seen,SB-CF (A4),1062.9172,73.94568308010693
+test-seen,SB-CF (A4),1080.4599,73.95669433886799
+test-seen,SB-CF (A4),1089.3516,73.96543165470673
+test-seen,SB-CF (A4),1106.8942,73.97534911924294
+test-seen,SB-CF (A4),1115.7859,73.97925053605893
+test-seen,SB-CF (A4),1133.3286,73.98526023358029
+test-seen,"first-freeze context, A1",70.4114,61.79164837950584
+test-seen,"first-freeze context, A1",96.8457,62.2671196796262
+test-seen,"first-freeze context, A1",123.2801,62.70360852009308
+test-seen,"first-freeze context, A1",149.7144,63.14621138312672
+test-seen,"first-freeze context, A1",176.1488,63.53458742153306
+test-seen,"first-freeze context, A1",202.5831,63.90925996695214
+test-seen,"first-freeze context, A1",229.0175,64.30389220934846
+test-seen,"first-freeze context, A1",255.4518,64.64148225061167
+test-seen,"first-freeze context, A1",281.8862,64.98633254497675
+test-seen,"first-freeze context, A1",308.3206,65.33935422692146
+test-seen,"first-freeze context, A1",334.7549,65.70567796316632
+test-seen,"first-freeze context, A1",361.1893,66.04916401765516
+test-seen,"first-freeze context, A1",387.6236,66.35932686800209
+test-seen,"first-freeze context, A1",414.058,66.69176000163381
+test-seen,"first-freeze context, A1",440.4923,67.03395314273968
+test-seen,"first-freeze context, A1",466.9267,67.32165413733593
+test-seen,"first-freeze context, A1",472.4697,67.3901839073127
+test-seen,"first-freeze context, A1",493.361,67.62182253139316
+test-seen,"first-freeze context, A1",498.9041,67.69009518419257
+test-seen,"first-freeze context, A1",507.7958,67.79857871356887
+test-seen,"first-freeze context, A1",519.7954,67.93619457192045
+test-seen,"first-freeze context, A1",525.3384,67.99320940420841
+test-seen,"first-freeze context, A1",546.2297,68.19242005545645
+test-seen,"first-freeze context, A1",551.7728,68.24334612964252
+test-seen,"first-freeze context, A1",551.8,68.24359602398573
+test-seen,"first-freeze context, A1",572.6641,68.4453459337847
+test-seen,"first-freeze context, A1",578.2071,68.50359829736782
+test-seen,"first-freeze context, A1",599.0985,68.70694405426048
+test-seen,"first-freeze context, A1",604.6415,68.75776284941736
+test-seen,"first-freeze context, A1",625.5328,68.95254845114766
+test-seen,"first-freeze context, A1",631.0758,68.99369617118712
+test-seen,"first-freeze context, A1",639.9676,69.06346727981331
+test-seen,"first-freeze context, A1",651.9672,69.1896397527842
+test-seen,"first-freeze context, A1",657.5102,69.25146959316479
+test-seen,"first-freeze context, A1",678.4015,69.4825576835463
+test-seen,"first-freeze context, A1",683.9446,69.53827061452391
+test-seen,"first-freeze context, A1",684.0,69.5388274320199
+test-seen,"first-freeze context, A1",704.8359,69.72830246022822
+test-seen,"first-freeze context, A1",710.3789,69.77832777077379
+test-seen,"first-freeze context, A1",731.2702,69.97244357329619
+test-seen,"first-freeze context, A1",736.8133,70.03130728390846
+test-seen,"first-freeze context, A1",757.7046,70.33027081454532
+test-seen,"first-freeze context, A1",763.2476,70.37497576037761
+test-seen,"first-freeze context, A1",772.1393,70.44596538999085
+test-seen,"first-freeze context, A1",784.1389,70.53561816702526
+test-seen,"first-freeze context, A1",789.682,70.56827642060524
+test-seen,"first-freeze context, A1",810.5733,70.80788557027081
+test-seen,"first-freeze context, A1",816.1,70.85003593202376
+test-seen,"first-freeze context, A1",816.1163,70.85016024685977
+test-seen,"first-freeze context, A1",837.0077,71.00357089792894
+test-seen,"first-freeze context, A1",842.5507,71.04262373012676
+test-seen,"first-freeze context, A1",863.442,71.19023495690111
+test-seen,"first-freeze context, A1",868.985,71.21647638904955
+test-seen,"first-freeze context, A1",889.8764,71.33970021451869
+test-seen,"first-freeze context, A1",895.4194,71.37608758238042
+test-seen,"first-freeze context, A1",904.3111,71.43712421645944
+test-seen,"first-freeze context, A1",916.3107,71.54217614398858
+test-seen,"first-freeze context, A1",921.8537,71.58811176921014
+test-seen,"first-freeze context, A1",942.7451,71.75279561720936
+test-seen,"first-freeze context, A1",948.2881,71.79309930357574
+test-seen,"first-freeze context, A1",969.1794,71.93940924724146
+test-seen,"first-freeze context, A1",974.7225,71.97288086310468
+test-seen,"first-freeze context, A1",995.6138,72.11396623061368
+test-seen,"first-freeze context, A1",1001.1568,72.15762864260789
+test-seen,"first-freeze context, A1",1022.0481,72.26827002006672
+test-seen,"first-freeze context, A1",1027.5912,72.29952839259366
+test-seen,"first-freeze context, A1",1036.4829,72.34936164756277
+test-seen,"first-freeze context, A1",1048.4825,72.41398899575287
+test-seen,"first-freeze context, A1",1054.0255,72.43549227108703
+test-seen,"first-freeze context, A1",1074.9169,72.54047433424469
+test-seen,"first-freeze context, A1",1080.4599,72.56117535407815
+test-seen,"first-freeze context, A1",1101.3512,72.66506511584339
+test-seen,"first-freeze context, A1",1106.8942,72.6868986302303
+test-seen,"first-freeze context, A1",1127.7856,72.78695473455414
+test-seen,"first-freeze context, A1",1133.3286,72.81040104275513
+test-seen,"first-freeze context, A1",1154.2199,72.93712004983274
+test-seen,"first-freeze context, A1",1159.7629,72.95653041750789
+test-seen,"first-freeze context, A1",1180.6543,73.05315107350052
+test-seen,"first-freeze context, A1",1186.1973,73.08900263944359
+test-seen,"first-freeze context, A1",1207.0886,73.20473256265304
+test-seen,"first-freeze context, A1",1212.6317,73.23638525416399
+test-seen,"first-freeze context, A1",1233.523,73.35415909273087
+test-seen,"first-freeze context, A1",1239.066,73.3740588953568
+test-seen,"first-freeze context, A1",1259.9573,73.44437332092087
+test-seen,"first-freeze context, A1",1265.5004,73.46105679606097
+test-seen,"first-freeze context, A1",1286.3917,73.52215111961837
+test-seen,"first-freeze context, A1",1291.9347,73.52969866441236
+test-seen,"first-freeze context, A1",1312.826,73.57071109279298
+test-seen,"first-freeze context, A1",1339.2604,73.6203040526654
+test-seen,"first-freeze context, A2",70.4114,61.90874269863741
+test-seen,"first-freeze context, A2",96.8457,62.476022279198574
+test-seen,"first-freeze context, A2",123.2801,62.9896192392595
+test-seen,"first-freeze context, A2",149.7144,63.500031043474
+test-seen,"first-freeze context, A2",176.1488,63.98233479911486
+test-seen,"first-freeze context, A2",202.5831,64.46414986385689
+test-seen,"first-freeze context, A2",229.0175,64.94027240222438
+test-seen,"first-freeze context, A2",255.4518,65.42236961785804
+test-seen,"first-freeze context, A2",281.8862,65.9527597525161
+test-seen,"first-freeze context, A2",308.3206,66.4092608757602
+test-seen,"first-freeze context, A2",334.7549,66.8335193186415
+test-seen,"first-freeze context, A2",361.1893,67.25922505434124
+test-seen,"first-freeze context, A2",387.6236,67.64882340540942
+test-seen,"first-freeze context, A2",414.058,68.09642890630917
+test-seen,"first-freeze context, A2",440.4923,68.60140645252751
+test-seen,"first-freeze context, A2",466.9267,69.00670573838117
+test-seen,"first-freeze context, A2",472.4697,69.11090465807477
+test-seen,"first-freeze context, A2",493.361,69.50228606508608
+test-seen,"first-freeze context, A2",498.9041,69.57669516648656
+test-seen,"first-freeze context, A2",507.7958,69.69653217605018
+test-seen,"first-freeze context, A2",519.7954,69.90229437661756
+test-seen,"first-freeze context, A2",525.3384,70.02112325237755
+test-seen,"first-freeze context, A2",546.2297,70.3999339325296
+test-seen,"first-freeze context, A2",551.7728,70.49118927642209
+test-seen,"first-freeze context, A2",551.8,70.4916370669037
+test-seen,"first-freeze context, A2",572.6641,70.82517873079426
+test-seen,"first-freeze context, A2",578.2071,70.8985045751742
+test-seen,"first-freeze context, A2",599.0985,71.15696281333658
+test-seen,"first-freeze context, A2",604.6415,71.23892901506385
+test-seen,"first-freeze context, A2",625.5328,71.4839383594589
+test-seen,"first-freeze context, A2",631.0758,71.54953977422069
+test-seen,"first-freeze context, A2",639.9676,71.68409975164516
+test-seen,"first-freeze context, A2",651.9672,71.81201310015084
+test-seen,"first-freeze context, A2",657.5102,71.83805284292127
+test-seen,"first-freeze context, A2",678.4015,72.05739603297783
+test-seen,"first-freeze context, A2",683.9446,72.11443385820094
+test-seen,"first-freeze context, A2",684.0,72.11500391746694
+test-seen,"first-freeze context, A2",704.8359,72.25816056344057
+test-seen,"first-freeze context, A2",710.3789,72.30687945476524
+test-seen,"first-freeze context, A2",731.2702,72.50846600837644
+test-seen,"first-freeze context, A2",736.8133,72.55073473678635
+test-seen,"first-freeze context, A2",757.7046,72.70367131685498
+test-seen,"first-freeze context, A2",763.2476,72.73957187347398
+test-seen,"first-freeze context, A2",772.1393,72.79656849060983
+test-seen,"first-freeze context, A2",784.1389,72.86844636938653
+test-seen,"first-freeze context, A2",789.682,72.90105248792527
+test-seen,"first-freeze context, A2",810.5733,72.98290247478162
+test-seen,"first-freeze context, A2",816.1,73.00554796729854
+test-seen,"first-freeze context, A2",816.1163,73.00561475607448
+test-seen,"first-freeze context, A2",837.0077,73.0967030098232
+test-seen,"first-freeze context, A2",842.5507,73.1213326667265
+test-seen,"first-freeze context, A2",863.442,73.1982940170897
+test-seen,"first-freeze context, A2",868.985,73.21612123044528
+test-seen,"first-freeze context, A2",889.8764,73.28120694201255
+test-seen,"first-freeze context, A2",895.4194,73.29572447524174
+test-seen,"first-freeze context, A2",904.3111,73.31901250522805
+test-seen,"first-freeze context, A2",916.3107,73.35047267599076
+test-seen,"first-freeze context, A2",921.8537,73.36502409231096
+test-seen,"first-freeze context, A2",942.7451,73.41896942793919
+test-seen,"first-freeze context, A2",948.2881,73.43069475038179
+test-seen,"first-freeze context, A2",969.1794,73.46050177794264
+test-seen,"first-freeze context, A2",974.7225,73.46964383933208
+test-seen,"first-freeze context, A2",995.6138,73.513280313271
+test-seen,"first-freeze context, A2",1001.1568,73.5237810346068
+test-seen,"first-freeze context, A2",1022.0481,73.55061305530579
+test-seen,"first-freeze context, A2",1027.5912,73.55523673374225
+test-seen,"first-freeze context, A2",1036.4829,73.56040857285277
+test-seen,"first-freeze context, A2",1048.4825,73.56615782078046
+test-seen,"first-freeze context, A2",1054.0255,73.57039010850491
+test-seen,"first-freeze context, A2",1074.9169,73.58209421304356
+test-seen,"first-freeze context, A2",1080.4599,73.5833846055307
+test-seen,"first-freeze context, A2",1101.3512,73.59647955963963
+test-seen,"first-freeze context, A2",1106.8942,73.60001343997753
+test-seen,"first-freeze context, A2",1127.7856,73.61673022125002
+test-seen,"first-freeze context, A2",1133.3286,73.6198033974593
+test-seen,"first-freeze context, A2",1154.2199,73.62232015946482
+test-seen,"first-freeze context, A2",1159.7629,73.62204201641413
+test-seen,"first-freeze context, A2",1180.6543,73.62557244693564
+test-seen,"first-freeze context, A2",1186.1973,73.6258265709723
+test-seen,"first-freeze context, A2",1207.0886,73.62652173822762
+test-seen,"first-freeze context, A2",1212.6317,73.62656613222426
+test-seen,"first-freeze context, A2",1233.523,73.62673513728434
+test-seen,"first-freeze context, A2",1239.066,73.62706107797383
+test-seen,"first-freeze context, A2",1259.9573,73.62828953273237
+test-seen,"first-freeze context, A2",1265.5004,73.62898500267869
+test-seen,"first-freeze context, A2",1286.3917,73.63352114667987
+test-seen,"first-freeze context, A2",1291.9347,73.63658327512367
+test-seen,"first-freeze context, A2",1312.826,73.64041512526218
+test-seen,"first-freeze context, A2",1339.2604,73.64474712157752
+test-seen,"first-freeze context, A4",70.4114,61.906584373499506
+test-seen,"first-freeze context, A4",96.8457,62.466310900415735
+test-seen,"first-freeze context, A4",123.2801,63.04083186427626
+test-seen,"first-freeze context, A4",149.7144,63.544045470687465
+test-seen,"first-freeze context, A4",176.1488,64.03032212662143
+test-seen,"first-freeze context, A4",202.5831,64.49950049844041
+test-seen,"first-freeze context, A4",229.0175,64.9496127224811
+test-seen,"first-freeze context, A4",255.4518,65.39854224793673
+test-seen,"first-freeze context, A4",281.8862,65.84107196363684
+test-seen,"first-freeze context, A4",308.3206,66.27158786730953
+test-seen,"first-freeze context, A4",334.7549,66.69413685431088
+test-seen,"first-freeze context, A4",361.1893,67.10550054769843
+test-seen,"first-freeze context, A4",387.6236,67.54442929430991
+test-seen,"first-freeze context, A4",414.058,67.9817795389692
+test-seen,"first-freeze context, A4",440.4923,68.36509881033453
+test-seen,"first-freeze context, A4",466.9267,68.71873282348527
+test-seen,"first-freeze context, A4",472.4697,68.80082850351779
+test-seen,"first-freeze context, A4",493.361,69.07462068393241
+test-seen,"first-freeze context, A4",498.9041,69.15095489481452
+test-seen,"first-freeze context, A4",507.7958,69.27653502186394
+test-seen,"first-freeze context, A4",519.7954,69.44650717110817
+test-seen,"first-freeze context, A4",525.3384,69.5263241772183
+test-seen,"first-freeze context, A4",546.2297,69.78663036564441
+test-seen,"first-freeze context, A4",551.7728,69.85830470674084
+test-seen,"first-freeze context, A4",551.8,69.85864830251165
+test-seen,"first-freeze context, A4",572.6641,70.0601634607314
+test-seen,"first-freeze context, A4",578.2071,70.1148527361381
+test-seen,"first-freeze context, A4",599.0985,70.28292621607466
+test-seen,"first-freeze context, A4",604.6415,70.32167193091593
+test-seen,"first-freeze context, A4",625.5328,70.47262805910309
+test-seen,"first-freeze context, A4",631.0758,70.50698569418344
+test-seen,"first-freeze context, A4",639.9676,70.5580827295976
+test-seen,"first-freeze context, A4",651.9672,70.62924698333907
+test-seen,"first-freeze context, A4",657.5102,70.66328066101187
+test-seen,"first-freeze context, A4",678.4015,70.76387764995602
+test-seen,"first-freeze context, A4",683.9446,70.78473718263476
+test-seen,"first-freeze context, A4",684.0,70.78492616270009
+test-seen,"first-freeze context, A4",704.8359,70.85216595975196
+test-seen,"first-freeze context, A4",710.3789,70.86307654112757
+test-seen,"first-freeze context, A4",731.2702,70.89760770958011
+test-seen,"first-freeze context, A4",736.8133,70.9043714687416
+test-seen,"first-freeze context, A4",757.7046,70.93551439642816
+test-seen,"first-freeze context, A4",763.2476,70.94047129599541
+test-seen,"first-freeze context, A4",772.1393,70.95215114859447
+test-seen,"first-freeze context, A4",784.1389,70.96663581235559
+test-seen,"first-freeze context, A4",789.682,70.97257397736085
+test-seen,"first-freeze context, A5",70.4114,61.897819742451006
+test-seen,"first-freeze context, A5",96.8457,62.46526079410401
+test-seen,"first-freeze context, A5",123.2801,62.994006990425696
+test-seen,"first-freeze context, A5",149.7144,63.494068621159684
+test-seen,"first-freeze context, A5",176.1488,63.99007201076884
+test-seen,"first-freeze context, A5",202.5831,64.46548805276042
+test-seen,"first-freeze context, A5",229.0175,64.93371423000569
+test-seen,"first-freeze context, A5",255.4518,65.42236953835305
+test-seen,"first-freeze context, A5",281.8862,65.9635478902749
+test-seen,"first-freeze context, A5",308.3206,66.42260493953279
+test-seen,"first-freeze context, A5",334.7549,66.83569589081037
+test-seen,"first-freeze context, A5",361.1893,67.25614754517201
+test-seen,"first-freeze context, A5",387.6236,67.63737083469535
+test-seen,"first-freeze context, A5",414.058,68.09575511220926
+test-seen,"first-freeze context, A5",440.4923,68.64396924770023
+test-seen,"first-freeze context, A5",466.9267,69.0179578232668
+test-seen,"first-freeze context, A5",472.4697,69.12591492417543
+test-seen,"first-freeze context, A5",493.361,69.50228606508608
+test-seen,"first-freeze context, A5",498.9041,69.58849140723242
+test-seen,"first-freeze context, A5",507.7958,69.72395594943009
+test-seen,"first-freeze context, A5",519.7954,69.88280390286445
+test-seen,"first-freeze context, A5",525.3384,70.02306215151438
+test-seen,"first-freeze context, A5",546.2297,70.3999339854935
+test-seen,"first-freeze context, A5",551.7728,70.50214941105449
+test-seen,"first-freeze context, A5",551.8,70.50265098340664
+test-seen,"first-freeze context, A5",572.6641,70.82154195437296
+test-seen,"first-freeze context, A5",578.2071,70.88959382580006
+test-seen,"first-freeze context, A5",599.0985,71.15456434343919
+test-seen,"first-freeze context, A5",604.6415,71.23241483263438
+test-seen,"first-freeze context, A5",625.5328,71.47690408911663
+test-seen,"first-freeze context, A5",631.0758,71.55899726808279
+test-seen,"first-freeze context, A5",639.9676,71.68551220292953
+test-seen,"first-freeze context, A5",651.9672,71.81223041880862
+test-seen,"first-freeze context, A5",657.5102,71.85892268436517
+test-seen,"first-freeze context, A5",678.4015,72.04793572674416
+test-seen,"first-freeze context, A5",683.9446,72.10208720158926
+test-seen,"first-freeze context, A5",684.0,72.10262841358262
+test-seen,"first-freeze context, A5",704.8359,72.26299415508801
+test-seen,"first-freeze context, A5",710.3789,72.31467066411182
+test-seen,"first-freeze context, A5",731.2702,72.52277908451214
+test-seen,"first-freeze context, A5",736.8133,72.55087524578181
+test-seen,"first-freeze context, A5",757.7046,72.70367131685498
+test-seen,"first-freeze context, A5",763.2476,72.73957187347398
+test-seen,"first-freeze context, A5",772.1393,72.79732821914656
+test-seen,"first-freeze context, A5",784.1389,72.87669373566037
+test-seen,"first-freeze context, A5",789.682,72.89858561225262
+test-seen,"first-freeze context, A5",810.5733,72.97601979686847
+test-seen,"first-freeze context, A5",816.1,72.99967389073258
+test-seen,"first-freeze context, A5",816.1163,72.99974365419709
+test-seen,"first-freeze context, A5",837.0077,73.08335768880953
+test-seen,"first-freeze context, A5",842.5507,73.1113892603907
+test-seen,"first-freeze context, A5",863.442,73.20232016099406
+test-seen,"first-freeze context, A5",868.985,73.21686638029226
+test-seen,"first-freeze context, A5",889.8764,73.28952532294117
+test-seen,"first-freeze context, A5",895.4194,73.30132118693447
+test-seen,"first-freeze context, A5",904.3111,73.32177088315945
+test-seen,"first-freeze context, A5",916.3107,73.36236185823411
+test-seen,"first-freeze context, A5",921.8537,73.37763320585637
+test-seen,"first-freeze context, A5",942.7451,73.41678577373321
+test-seen,"first-freeze context, A5",948.2881,73.42891943931129
+test-seen,"first-freeze context, A5",969.1794,73.46278491303536
+test-seen,"first-freeze context, A5",974.7225,73.47462123949205
+test-seen,"first-freeze context, A5",995.6138,73.52314198632673
+test-seen,"first-freeze context, A5",1001.1568,73.52950693009034
+test-seen,"first-freeze context, A5",1022.0481,73.54948490973025
+test-seen,"first-freeze context, A5",1027.5912,73.55436996972085
+test-seen,"first-freeze context, A5",1036.4829,73.56190596301677
+test-seen,"first-freeze context, A5",1048.4825,73.56952303138618
+test-seen,"first-freeze context, A5",1054.0255,73.57084442449035
+test-seen,"first-freeze context, A5",1074.9169,73.58286604636126
+test-seen,"first-freeze context, A5",1080.4599,73.58754504802594
+test-seen,"first-freeze context, A5",1101.3512,73.59654208248011
+test-seen,"first-freeze context, A5",1106.8942,73.60086125080947
+test-seen,"first-freeze context, A5",1127.7856,73.61793687292898
+test-seen,"first-freeze context, A5",1133.3286,73.61882139637581
+test-seen,"first-freeze context, A5",1154.2199,73.62198685392993
+test-seen,"first-freeze context, A5",1159.7629,73.6219782933519
+test-seen,"first-freeze context, A5",1180.6543,73.62557244665635
+test-seen,"first-freeze context, A5",1186.1973,73.62576793170847
+test-seen,"first-freeze context, A5",1207.0886,73.62663630173923
+test-seen,"first-freeze context, A5",1212.6317,73.62660019242307
+test-seen,"first-freeze context, A5",1233.523,73.62701527878687
+test-seen,"first-freeze context, A5",1239.066,73.62719362571846
+test-seen,"first-freeze context, A5",1259.9573,73.62802399853197
+test-seen,"first-freeze context, A5",1265.5004,73.62858230890684
+test-seen,"first-freeze context, A5",1286.3917,73.63524942127908
+test-seen,"first-freeze context, A5",1291.9347,73.63637532050429
+test-seen,"first-freeze context, A5",1312.826,73.64202237195482
+test-seen,"first-freeze context, A5",1339.2604,73.64434035966997
+test-seen,"first-freeze context, A6 (oracle, upper bound)",70.4114,62.058587127754656
+test-seen,"first-freeze context, A6 (oracle, upper bound)",96.8457,62.70176849336292
+test-seen,"first-freeze context, A6 (oracle, upper bound)",123.2801,63.26621829220706
+test-seen,"first-freeze context, A6 (oracle, upper bound)",149.7144,63.825666380124716
+test-seen,"first-freeze context, A6 (oracle, upper bound)",176.1488,64.35898882071275
+test-seen,"first-freeze context, A6 (oracle, upper bound)",202.5831,64.87093406220464
+test-seen,"first-freeze context, A6 (oracle, upper bound)",229.0175,65.35199429741576
+test-seen,"first-freeze context, A6 (oracle, upper bound)",255.4518,65.83620088102865
+test-seen,"first-freeze context, A6 (oracle, upper bound)",281.8862,66.32412233239788
+test-seen,"first-freeze context, A6 (oracle, upper bound)",308.3206,66.80753099493857
+test-seen,"first-freeze context, A6 (oracle, upper bound)",334.7549,67.28940591795624
+test-seen,"first-freeze context, A6 (oracle, upper bound)",361.1893,67.7600815032657
+test-seen,"first-freeze context, A6 (oracle, upper bound)",387.6236,68.18722158946457
+test-seen,"first-freeze context, A6 (oracle, upper bound)",414.058,68.62505815708619
+test-seen,"first-freeze context, A6 (oracle, upper bound)",440.4923,69.03997648608492
+test-seen,"first-freeze context, A6 (oracle, upper bound)",466.9267,69.45789857665478
+test-seen,"first-freeze context, A6 (oracle, upper bound)",472.4697,69.55123749071214
+test-seen,"first-freeze context, A6 (oracle, upper bound)",493.361,69.88353986707328
+test-seen,"first-freeze context, A6 (oracle, upper bound)",498.9041,69.96834206970101
+test-seen,"first-freeze context, A6 (oracle, upper bound)",507.7958,70.10194401643054
+test-seen,"first-freeze context, A6 (oracle, upper bound)",519.7954,70.26157924966783
+test-seen,"first-freeze context, A6 (oracle, upper bound)",525.3384,70.34173066680027
+test-seen,"first-freeze context, A6 (oracle, upper bound)",546.2297,70.64680879263992
+test-seen,"first-freeze context, A6 (oracle, upper bound)",551.7728,70.75598405460981
+test-seen,"first-freeze context, A6 (oracle, upper bound)",551.8,70.75651977898336
+test-seen,"first-freeze context, A6 (oracle, upper bound)",572.6641,71.10009131859715
+test-seen,"first-freeze context, A6 (oracle, upper bound)",578.2071,71.18036611587685
+test-seen,"first-freeze context, A6 (oracle, upper bound)",599.0985,71.46405004041888
+test-seen,"first-freeze context, A6 (oracle, upper bound)",604.6415,71.53647570219393
+test-seen,"first-freeze context, A6 (oracle, upper bound)",625.5328,71.79809702110686
+test-seen,"first-freeze context, A6 (oracle, upper bound)",631.0758,71.86422858223378
+test-seen,"first-freeze context, A6 (oracle, upper bound)",639.9676,71.96755531304119
+test-seen,"first-freeze context, A6 (oracle, upper bound)",651.9672,72.08353635813846
+test-seen,"first-freeze context, A6 (oracle, upper bound)",657.5102,72.13360726693617
+test-seen,"first-freeze context, A6 (oracle, upper bound)",678.4015,72.31635852215858
+test-seen,"first-freeze context, A6 (oracle, upper bound)",683.9446,72.36692118030747
+test-seen,"first-freeze context, A6 (oracle, upper bound)",684.0,72.36742652424914
+test-seen,"first-freeze context, A6 (oracle, upper bound)",704.8359,72.54496457054421
+test-seen,"first-freeze context, A6 (oracle, upper bound)",710.3789,72.58970813206099
+test-seen,"first-freeze context, A6 (oracle, upper bound)",731.2702,72.73789088982275
+test-seen,"first-freeze context, A6 (oracle, upper bound)",736.8133,72.76872730027273
+test-seen,"first-freeze context, A6 (oracle, upper bound)",757.7046,72.88126054750565
+test-seen,"first-freeze context, A6 (oracle, upper bound)",763.2476,72.90825989750131
+test-seen,"first-freeze context, A6 (oracle, upper bound)",772.1393,72.95070084942886
+test-seen,"first-freeze context, A6 (oracle, upper bound)",784.1389,73.00057957868772
+test-seen,"first-freeze context, A6 (oracle, upper bound)",789.682,73.02753127949977
+test-seen,"first-freeze context, A6 (oracle, upper bound)",810.5733,73.1208308755588
+test-seen,"first-freeze context, A6 (oracle, upper bound)",816.1,73.13872160525962
+test-seen,"first-freeze context, A6 (oracle, upper bound)",816.1163,73.13877437072202
+test-seen,"first-freeze context, A6 (oracle, upper bound)",837.0077,73.2131030258039
+test-seen,"first-freeze context, A6 (oracle, upper bound)",842.5507,73.22976665440547
+test-seen,"first-freeze context, A6 (oracle, upper bound)",863.442,73.2918597981034
+test-seen,"first-freeze context, A6 (oracle, upper bound)",868.985,73.30736634353839
+test-seen,"first-freeze context, A6 (oracle, upper bound)",889.8764,73.37725843620078
+test-seen,"first-freeze context, A6 (oracle, upper bound)",895.4194,73.39071211383563
+test-seen,"first-freeze context, A6 (oracle, upper bound)",904.3111,73.41281311750994
+test-seen,"first-freeze context, A6 (oracle, upper bound)",916.3107,73.44705820933373
+test-seen,"first-freeze context, A6 (oracle, upper bound)",921.8537,73.45998282901938
+test-seen,"first-freeze context, A6 (oracle, upper bound)",942.7451,73.5072429254055
+test-seen,"first-freeze context, A6 (oracle, upper bound)",948.2881,73.51756498464806
+test-seen,"first-freeze context, A6 (oracle, upper bound)",969.1794,73.54882440425862
+test-seen,"first-freeze context, A6 (oracle, upper bound)",974.7225,73.55391904959419
+test-seen,"first-freeze context, A6 (oracle, upper bound)",995.6138,73.57277144559446
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1001.1568,73.57804077187062
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1022.0481,73.59516204878747
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1027.5912,73.59951478340457
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1036.4829,73.60625521846406
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1048.4825,73.61329493446131
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1054.0255,73.61563231648587
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1074.9169,73.62291068455048
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1080.4599,73.62456102475159
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1101.3512,73.63038562176438
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1106.8942,73.63118327614053
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1127.7856,73.63678259175217
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1133.3286,73.63770865850509
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1154.2199,73.64004014292244
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1159.7629,73.64093606962476
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1180.6543,73.6431585542358
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1186.1973,73.64329075444502
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1207.0886,73.64424609920867
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1212.6317,73.64445856337167
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1233.523,73.64545236286523
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1239.066,73.64551489319342
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1259.9573,73.64624035944499
+test-seen,"first-freeze context, A6 (oracle, upper bound)",1265.5004,73.64606894763793
+test-seen,"coarse 1024 + context-free, A1",70.4114,61.85992988911858
+test-seen,"coarse 1024 + context-free, A1",96.8457,62.37281063464028
+test-seen,"coarse 1024 + context-free, A1",123.2801,62.834755628997726
+test-seen,"coarse 1024 + context-free, A1",149.7144,63.31725001014985
+test-seen,"coarse 1024 + context-free, A1",176.1488,63.75011756241453
+test-seen,"coarse 1024 + context-free, A1",202.5831,64.17039573869313
+test-seen,"coarse 1024 + context-free, A1",229.0175,64.6157551151685
+test-seen,"coarse 1024 + context-free, A1",255.4518,64.97660227067094
+test-seen,"coarse 1024 + context-free, A1",281.8862,65.37261001942439
+test-seen,"coarse 1024 + context-free, A1",308.3206,65.75424025155957
+test-seen,"coarse 1024 + context-free, A1",334.7549,66.15731930130872
+test-seen,"coarse 1024 + context-free, A1",361.1893,66.53999176972846
+test-seen,"coarse 1024 + context-free, A1",387.6236,66.8944940411326
+test-seen,"coarse 1024 + context-free, A1",414.058,67.26588049576935
+test-seen,"coarse 1024 + context-free, A1",440.4923,67.63893530698752
+test-seen,"coarse 1024 + context-free, A1",466.9267,67.96254147099603
+test-seen,"coarse 1024 + context-free, A1",472.4697,68.04078427793267
+test-seen,"coarse 1024 + context-free, A1",493.361,68.30147182256404
+test-seen,"coarse 1024 + context-free, A1",498.9041,68.37487496677952
+test-seen,"coarse 1024 + context-free, A1",507.7958,68.49109655278731
+test-seen,"coarse 1024 + context-free, A1",519.7954,68.63497235126937
+test-seen,"coarse 1024 + context-free, A1",525.3384,68.69569173402844
+test-seen,"coarse 1024 + context-free, A1",546.2297,68.90777252181118
+test-seen,"coarse 1024 + context-free, A1",551.7728,68.96507720570891
+test-seen,"coarse 1024 + context-free, A1",551.8,68.96535840003483
+test-seen,"coarse 1024 + context-free, A1",572.6641,69.1879223620363
+test-seen,"coarse 1024 + context-free, A1",578.2071,69.2788141932204
+test-seen,"coarse 1024 + context-free, A1",599.0985,69.54959676660857
+test-seen,"coarse 1024 + context-free, A1",604.6415,69.60712392419089
+test-seen,"coarse 1024 + context-free, A1",625.5328,69.81762493130556
+test-seen,"coarse 1024 + context-free, A1",631.0758,69.85890277171127
+test-seen,"coarse 1024 + context-free, A1",639.9676,69.9297453352726
+test-seen,"coarse 1024 + context-free, A1",651.9672,70.06470180547197
+test-seen,"coarse 1024 + context-free, A1",657.5102,70.1374565527481
+test-seen,"coarse 1024 + context-free, A1",678.4015,70.40524850239166
+test-seen,"coarse 1024 + context-free, A1",683.9446,70.46074090312958
+test-seen,"coarse 1024 + context-free, A1",684.0,70.46129551614196
+test-seen,"coarse 1024 + context-free, A1",704.8359,70.65366957018762
+test-seen,"coarse 1024 + context-free, A1",710.3789,70.70479068805345
+test-seen,"coarse 1024 + context-free, A1",731.2702,70.91751124758846
+test-seen,"coarse 1024 + context-free, A1",736.8133,70.98065457732872
+test-seen,"coarse 1024 + context-free, A1",757.7046,71.29277694215791
+test-seen,"coarse 1024 + context-free, A1",763.2476,71.34003106784267
+test-seen,"coarse 1024 + context-free, A1",772.1393,71.41540080936556
+test-seen,"coarse 1024 + context-free, A1",784.1389,71.51343904643468
+test-seen,"coarse 1024 + context-free, A1",789.682,71.5434907209517
+test-seen,"coarse 1024 + context-free, A1",810.5733,71.80169810190094
+test-seen,"coarse 1024 + context-free, A1",816.1,71.84765527338402
+test-seen,"coarse 1024 + context-free, A1",816.1163,71.84779081571305
+test-seen,"coarse 1024 + context-free, A1",837.0077,72.02543909308409
+test-seen,"coarse 1024 + context-free, A1",842.5507,72.06756293579556
+test-seen,"coarse 1024 + context-free, A1",863.442,72.23418283937234
+test-seen,"coarse 1024 + context-free, A1",868.985,72.26391278550045
+test-seen,"coarse 1024 + context-free, A1",889.8764,72.4092845431901
+test-seen,"coarse 1024 + context-free, A1",895.4194,72.44514654363556
+test-seen,"coarse 1024 + context-free, A1",904.3111,72.50685501362453
+test-seen,"coarse 1024 + context-free, A1",916.3107,72.62569666978509
+test-seen,"coarse 1024 + context-free, A1",921.8537,72.67407811089831
+test-seen,"coarse 1024 + context-free, A1",942.7451,72.84315275366473
+test-seen,"coarse 1024 + context-free, A1",948.2881,72.890005749361
+test-seen,"coarse 1024 + context-free, A1",969.1794,73.04590987642308
+test-seen,"coarse 1024 + context-free, A1",974.7225,73.08421963760647
+test-seen,"coarse 1024 + context-free, A1",995.6138,73.22613308398853
+test-seen,"coarse 1024 + context-free, A1",1001.1568,73.27420753871134
+test-seen,"coarse 1024 + context-free, A1",1022.0481,73.39466958989541
+test-seen,"coarse 1024 + context-free, A1",1027.5912,73.42786890909692
+test-seen,"coarse 1024 + context-free, A1",1036.4829,73.48162284548876
+test-seen,"coarse 1024 + context-free, A1",1048.4825,73.55840710790122
+test-seen,"coarse 1024 + context-free, A1",1054.0255,73.58565219544494
+test-seen,"coarse 1024 + context-free, A1",1074.9169,73.71071210446068
+test-seen,"coarse 1024 + context-free, A1",1080.4599,73.72761296439607
+test-seen,"coarse 1024 + context-free, A1",1101.3512,73.82941349486696
+test-seen,"coarse 1024 + context-free, A1",1106.8942,73.85638445618152
+test-seen,"coarse 1024 + context-free, A1",1127.7856,73.97166216467886
+test-seen,"coarse 1024 + context-free, A1",1133.3286,73.9955084503173
+test-seen,"coarse 1024 + context-free, A1",1154.2199,74.12905348774716
+test-seen,"coarse 1024 + context-free, A1",1159.7629,74.15044034050405
+test-seen,"coarse 1024 + context-free, A1",1180.6543,74.2604815390534
+test-seen,"coarse 1024 + context-free, A1",1186.1973,74.29735867677758
+test-seen,"coarse 1024 + context-free, A1",1207.0886,74.41394300025728
+test-seen,"coarse 1024 + context-free, A1",1212.6317,74.45413122401827
+test-seen,"coarse 1024 + context-free, A1",1233.523,74.5804470490803
+test-seen,"coarse 1024 + context-free, A1",1239.066,74.59966620161458
+test-seen,"coarse 1024 + context-free, A1",1259.9573,74.67258948374791
+test-seen,"coarse 1024 + context-free, A1",1265.5004,74.69171883507319
+test-seen,"coarse 1024 + context-free, A1",1286.3917,74.7015426598102
+test-seen,"coarse 1024 + context-free, A1",1291.9347,74.70894266856055
+test-seen,"coarse 1024 + context-free, A1",1312.826,74.75327058144778
+test-seen,"coarse 1024 + context-free, A1",1339.2604,74.80504594390848
+test-seen,"coarse 1024 + context-free, A2",70.4114,61.96010579155955
+test-seen,"coarse 1024 + context-free, A2",96.8457,62.55036039531904
+test-seen,"coarse 1024 + context-free, A2",123.2801,63.07863453573804
+test-seen,"coarse 1024 + context-free, A2",149.7144,63.60426098412997
+test-seen,"coarse 1024 + context-free, A2",176.1488,64.11045027014339
+test-seen,"coarse 1024 + context-free, A2",202.5831,64.64288719445953
+test-seen,"coarse 1024 + context-free, A2",229.0175,65.156092628015
+test-seen,"coarse 1024 + context-free, A2",255.4518,65.68127674743656
+test-seen,"coarse 1024 + context-free, A2",281.8862,66.29497054407547
+test-seen,"coarse 1024 + context-free, A2",308.3206,66.79688263272706
+test-seen,"coarse 1024 + context-free, A2",334.7549,67.24503940800578
+test-seen,"coarse 1024 + context-free, A2",361.1893,67.73419032192092
+test-seen,"coarse 1024 + context-free, A2",387.6236,68.1664480222108
+test-seen,"coarse 1024 + context-free, A2",414.058,68.65697773436601
+test-seen,"coarse 1024 + context-free, A2",440.4923,69.21151241178525
+test-seen,"coarse 1024 + context-free, A2",466.9267,69.65763094681509
+test-seen,"coarse 1024 + context-free, A2",472.4697,69.76936533546078
+test-seen,"coarse 1024 + context-free, A2",493.361,70.21784815036018
+test-seen,"coarse 1024 + context-free, A2",498.9041,70.30482114854298
+test-seen,"coarse 1024 + context-free, A2",507.7958,70.42094692418402
+test-seen,"coarse 1024 + context-free, A2",519.7954,70.63409491484498
+test-seen,"coarse 1024 + context-free, A2",525.3384,70.76213431472338
+test-seen,"coarse 1024 + context-free, A2",546.2297,71.17955007265533
+test-seen,"coarse 1024 + context-free, A2",551.7728,71.27520342881685
+test-seen,"coarse 1024 + context-free, A2",551.8,71.27567280005523
+test-seen,"coarse 1024 + context-free, A2",572.6641,71.63276988011766
+test-seen,"coarse 1024 + context-free, A2",578.2071,71.71206909380679
+test-seen,"coarse 1024 + context-free, A2",599.0985,71.99227592472062
+test-seen,"coarse 1024 + context-free, A2",604.6415,72.0804055298378
+test-seen,"coarse 1024 + context-free, A2",625.5328,72.33785829875578
+test-seen,"coarse 1024 + context-free, A2",631.0758,72.40981738393009
+test-seen,"coarse 1024 + context-free, A2",639.9676,72.55449094477757
+test-seen,"coarse 1024 + context-free, A2",651.9672,72.69542706604814
+test-seen,"coarse 1024 + context-free, A2",657.5102,72.7319875782874
+test-seen,"coarse 1024 + context-free, A2",678.4015,73.02849968053795
+test-seen,"coarse 1024 + context-free, A2",683.9446,73.11684881650783
+test-seen,"coarse 1024 + context-free, A2",684.0,73.11773181377157
+test-seen,"coarse 1024 + context-free, A2",704.8359,73.30579788853039
+test-seen,"coarse 1024 + context-free, A2",710.3789,73.35553701132702
+test-seen,"coarse 1024 + context-free, A2",731.2702,73.56195386850574
+test-seen,"coarse 1024 + context-free, A2",736.8133,73.60777656773735
+test-seen,"coarse 1024 + context-free, A2",757.7046,73.77652641939166
+test-seen,"coarse 1024 + context-free, A2",763.2476,73.81669748459905
+test-seen,"coarse 1024 + context-free, A2",772.1393,73.88028447817814
+test-seen,"coarse 1024 + context-free, A2",784.1389,73.95884397540321
+test-seen,"coarse 1024 + context-free, A2",789.682,73.99480549650146
+test-seen,"coarse 1024 + context-free, A2",810.5733,74.1063598369972
+test-seen,"coarse 1024 + context-free, A2",816.1,74.1361560159134
+test-seen,"coarse 1024 + context-free, A2",816.1163,74.13624389434291
+test-seen,"coarse 1024 + context-free, A2",837.0077,74.24091543933173
+test-seen,"coarse 1024 + context-free, A2",842.5507,74.2680174289847
+test-seen,"coarse 1024 + context-free, A2",863.442,74.35646508003808
+test-seen,"coarse 1024 + context-free, A2",868.985,74.36491137057263
+test-seen,"coarse 1024 + context-free, A2",889.8764,74.40166664606599
+test-seen,"coarse 1024 + context-free, A2",895.4194,74.41785269355432
+test-seen,"coarse 1024 + context-free, A2",904.3111,74.44381723954962
+test-seen,"coarse 1024 + context-free, A2",916.3107,74.47900390702839
+test-seen,"coarse 1024 + context-free, A2",921.8537,74.49534384624431
+test-seen,"coarse 1024 + context-free, A2",942.7451,74.55591780121594
+test-seen,"coarse 1024 + context-free, A2",948.2881,74.56907852539474
+test-seen,"coarse 1024 + context-free, A2",969.1794,74.60910907812668
+test-seen,"coarse 1024 + context-free, A2",974.7225,74.62244685166688
+test-seen,"coarse 1024 + context-free, A2",995.6138,74.68248990102474
+test-seen,"coarse 1024 + context-free, A2",1001.1568,74.69547365378487
+test-seen,"coarse 1024 + context-free, A2",1022.0481,74.73324763104966
+test-seen,"coarse 1024 + context-free, A2",1027.5912,74.73810580957041
+test-seen,"coarse 1024 + context-free, A2",1036.4829,74.74346170047276
+test-seen,"coarse 1024 + context-free, A2",1048.4825,74.75092462793492
+test-seen,"coarse 1024 + context-free, A2",1054.0255,74.75738558328072
+test-seen,"coarse 1024 + context-free, A2",1074.9169,74.7708132952646
+test-seen,"coarse 1024 + context-free, A2",1080.4599,74.7727374632514
+test-seen,"coarse 1024 + context-free, A2",1101.3512,74.7912658824636
+test-seen,"coarse 1024 + context-free, A2",1106.8942,74.79710753307846
+test-seen,"coarse 1024 + context-free, A2",1127.7856,74.8193299551591
+test-seen,"coarse 1024 + context-free, A2",1133.3286,74.82261690051807
+test-seen,"coarse 1024 + context-free, A2",1154.2199,74.82548126221049
+test-seen,"coarse 1024 + context-free, A2",1159.7629,74.82513357527279
+test-seen,"coarse 1024 + context-free, A2",1180.6543,74.82685038312454
+test-seen,"coarse 1024 + context-free, A2",1186.1973,74.8270338817446
+test-seen,"coarse 1024 + context-free, A2",1207.0886,74.82440016699171
+test-seen,"coarse 1024 + context-free, A2",1212.6317,74.82442905132228
+test-seen,"coarse 1024 + context-free, A2",1233.523,74.8250846687849
+test-seen,"coarse 1024 + context-free, A2",1239.066,74.8251996780285
+test-seen,"coarse 1024 + context-free, A2",1259.9573,74.82563314232776
+test-seen,"coarse 1024 + context-free, A2",1265.5004,74.82598455696069
+test-seen,"coarse 1024 + context-free, A2",1286.3917,74.8290124746216
+test-seen,"coarse 1024 + context-free, A2",1291.9347,74.83238254156161
+test-seen,"coarse 1024 + context-free, A2",1312.826,74.83262617055671
+test-seen,"coarse 1024 + context-free, A2",1339.2604,74.83299075218633
+test-seen,"coarse 1024 + context-free, A4",70.4114,61.98670902486813
+test-seen,"coarse 1024 + context-free, A4",96.8457,62.60946685052416
+test-seen,"coarse 1024 + context-free, A4",123.2801,63.235887426774
+test-seen,"coarse 1024 + context-free, A4",149.7144,63.80271088468602
+test-seen,"coarse 1024 + context-free, A4",176.1488,64.33929794865564
+test-seen,"coarse 1024 + context-free, A4",202.5831,64.85691213583748
+test-seen,"coarse 1024 + context-free, A4",229.0175,65.37204254880038
+test-seen,"coarse 1024 + context-free, A4",255.4518,65.87084937907173
+test-seen,"coarse 1024 + context-free, A4",281.8862,66.35087870750586
+test-seen,"coarse 1024 + context-free, A4",308.3206,66.83594817154601
+test-seen,"coarse 1024 + context-free, A4",334.7549,67.29000674164656
+test-seen,"coarse 1024 + context-free, A4",361.1893,67.75276994790313
+test-seen,"coarse 1024 + context-free, A4",387.6236,68.24430294049348
+test-seen,"coarse 1024 + context-free, A4",414.058,68.70114068588418
+test-seen,"coarse 1024 + context-free, A4",440.4923,69.13826817163307
+test-seen,"coarse 1024 + context-free, A4",466.9267,69.54370839226792
+test-seen,"coarse 1024 + context-free, A4",472.4697,69.62968745534643
+test-seen,"coarse 1024 + context-free, A4",493.361,69.94315945972883
+test-seen,"coarse 1024 + context-free, A4",498.9041,70.02186496679057
+test-seen,"coarse 1024 + context-free, A4",507.7958,70.15562326498534
+test-seen,"coarse 1024 + context-free, A4",519.7954,70.37066827401671
+test-seen,"coarse 1024 + context-free, A4",525.3384,70.44825919359309
+test-seen,"coarse 1024 + context-free, A4",546.2297,70.70910549849982
+test-seen,"coarse 1024 + context-free, A4",551.7728,70.76882360894717
+test-seen,"coarse 1024 + context-free, A4",551.8,70.76911156145025
+test-seen,"coarse 1024 + context-free, A4",572.6641,70.99383897151344
+test-seen,"coarse 1024 + context-free, A4",578.2071,71.05643363251875
+test-seen,"coarse 1024 + context-free, A4",599.0985,71.23390737231202
+test-seen,"coarse 1024 + context-free, A4",604.6415,71.27754299264907
+test-seen,"coarse 1024 + context-free, A4",625.5328,71.43146281338531
+test-seen,"coarse 1024 + context-free, A4",631.0758,71.47062346756579
+test-seen,"coarse 1024 + context-free, A4",639.9676,71.53450604466119
+test-seen,"coarse 1024 + context-free, A4",651.9672,71.61394837137526
+test-seen,"coarse 1024 + context-free, A4",657.5102,71.644337837498
+test-seen,"coarse 1024 + context-free, A4",678.4015,71.733978126173
+test-seen,"coarse 1024 + context-free, A4",683.9446,71.75083853244962
+test-seen,"coarse 1024 + context-free, A4",684.0,71.750982484712
+test-seen,"coarse 1024 + context-free, A4",704.8359,71.81874271316744
+test-seen,"coarse 1024 + context-free, A4",710.3789,71.83395558604316
+test-seen,"coarse 1024 + context-free, A4",731.2702,71.87752365708889
+test-seen,"coarse 1024 + context-free, A4",736.8133,71.88866117875185
+test-seen,"coarse 1024 + context-free, A4",757.7046,71.92724324943309
+test-seen,"coarse 1024 + context-free, A4",763.2476,71.9433505377375
+test-seen,"coarse 1024 + context-free, A5",70.4114,61.9507131424081
+test-seen,"coarse 1024 + context-free, A5",96.8457,62.531895264777646
+test-seen,"coarse 1024 + context-free, A5",123.2801,63.08386064762601
+test-seen,"coarse 1024 + context-free, A5",149.7144,63.59583629227098
+test-seen,"coarse 1024 + context-free, A5",176.1488,64.11732216463778
+test-seen,"coarse 1024 + context-free, A5",202.5831,64.63798717461816
+test-seen,"coarse 1024 + context-free, A5",229.0175,65.14887805857728
+test-seen,"coarse 1024 + context-free, A5",255.4518,65.68127669382997
+test-seen,"coarse 1024 + context-free, A5",281.8862,66.31399537465482
+test-seen,"coarse 1024 + context-free, A5",308.3206,66.81270734818473
+test-seen,"coarse 1024 + context-free, A5",334.7549,67.25223763533965
+test-seen,"coarse 1024 + context-free, A5",361.1893,67.73350060154357
+test-seen,"coarse 1024 + context-free, A5",387.6236,68.15501106874824
+test-seen,"coarse 1024 + context-free, A5",414.058,68.66702185383232
+test-seen,"coarse 1024 + context-free, A5",440.4923,69.2626694754061
+test-seen,"coarse 1024 + context-free, A5",466.9267,69.66708669171862
+test-seen,"coarse 1024 + context-free, A5",472.4697,69.78499742630893
+test-seen,"coarse 1024 + context-free, A5",493.361,70.21784815036018
+test-seen,"coarse 1024 + context-free, A5",498.9041,70.31161497390625
+test-seen,"coarse 1024 + context-free, A5",507.7958,70.45782035168457
+test-seen,"coarse 1024 + context-free, A5",519.7954,70.61935368343697
+test-seen,"coarse 1024 + context-free, A5",525.3384,70.76704708362715
+test-seen,"coarse 1024 + context-free, A5",546.2297,71.17955013111566
+test-seen,"coarse 1024 + context-free, A5",551.7728,71.28542011170961
+test-seen,"coarse 1024 + context-free, A5",551.8,71.28593961666762
+test-seen,"coarse 1024 + context-free, A5",572.6641,71.62838256021121
+test-seen,"coarse 1024 + context-free, A5",578.2071,71.70299980181635
+test-seen,"coarse 1024 + context-free, A5",599.0985,71.98283822910501
+test-seen,"coarse 1024 + context-free, A5",604.6415,72.06664335180824
+test-seen,"coarse 1024 + context-free, A5",625.5328,72.34040953903191
+test-seen,"coarse 1024 + context-free, A5",631.0758,72.42490612707273
+test-seen,"coarse 1024 + context-free, A5",639.9676,72.55567795491962
+test-seen,"coarse 1024 + context-free, A5",651.9672,72.69155586863441
+test-seen,"coarse 1024 + context-free, A5",657.5102,72.75182938405342
+test-seen,"coarse 1024 + context-free, A5",678.4015,73.05199829729793
+test-seen,"coarse 1024 + context-free, A5",683.9446,73.11594602837289
+test-seen,"coarse 1024 + context-free, A5",684.0,73.11658514684875
+test-seen,"coarse 1024 + context-free, A5",704.8359,73.30409328288725
+test-seen,"coarse 1024 + context-free, A5",710.3789,73.35831557335511
+test-seen,"coarse 1024 + context-free, A5",731.2702,73.58118055822686
+test-seen,"coarse 1024 + context-free, A5",736.8133,73.61110297928164
+test-seen,"coarse 1024 + context-free, A5",757.7046,73.77652641939166
+test-seen,"coarse 1024 + context-free, A5",763.2476,73.81669748459905
+test-seen,"coarse 1024 + context-free, A5",772.1393,73.88105289028721
+test-seen,"coarse 1024 + context-free, A5",784.1389,73.96718560771846
+test-seen,"coarse 1024 + context-free, A5",789.682,73.99587002304227
+test-seen,"coarse 1024 + context-free, A5",810.5733,74.09418373742602
+test-seen,"coarse 1024 + context-free, A5",816.1,74.12475928364056
+test-seen,"coarse 1024 + context-free, A5",816.1163,74.12484946067525
+test-seen,"coarse 1024 + context-free, A5",837.0077,74.22824497269883
+test-seen,"coarse 1024 + context-free, A5",842.5507,74.2611139472894
+test-seen,"coarse 1024 + context-free, A5",863.442,74.31118498334544
+test-seen,"coarse 1024 + context-free, A5",868.985,74.32782826782129
+test-seen,"coarse 1024 + context-free, A5",889.8764,74.41674856735096
+test-seen,"coarse 1024 + context-free, A5",895.4194,74.42771133353979
+test-seen,"coarse 1024 + context-free, A5",904.3111,74.44730020642749
+test-seen,"coarse 1024 + context-free, A5",916.3107,74.49077469424937
+test-seen,"coarse 1024 + context-free, A5",921.8537,74.50794881654504
+test-seen,"coarse 1024 + context-free, A5",942.7451,74.55484790000686
+test-seen,"coarse 1024 + context-free, A5",948.2881,74.56792718497557
+test-seen,"coarse 1024 + context-free, A5",969.1794,74.61301583547255
+test-seen,"coarse 1024 + context-free, A5",974.7225,74.62773379531319
+test-seen,"coarse 1024 + context-free, A5",995.6138,74.69389335934035
+test-seen,"coarse 1024 + context-free, A5",1001.1568,74.70209474232604
+test-seen,"coarse 1024 + context-free, A5",1022.0481,74.73220460733509
+test-seen,"coarse 1024 + context-free, A5",1027.5912,74.73722873409864
+test-seen,"coarse 1024 + context-free, A5",1036.4829,74.74531084492631
+test-seen,"coarse 1024 + context-free, A5",1048.4825,74.75641293331563
+test-seen,"coarse 1024 + context-free, A5",1054.0255,74.75820159650806
+test-seen,"coarse 1024 + context-free, A5",1074.9169,74.77161491219266
+test-seen,"coarse 1024 + context-free, A5",1080.4599,74.77674171321236
+test-seen,"coarse 1024 + context-free, A5",1101.3512,74.79181291420943
+test-seen,"coarse 1024 + context-free, A5",1106.8942,74.79844345620742
+test-seen,"coarse 1024 + context-free, A5",1127.7856,74.82069187080607
+test-seen,"coarse 1024 + context-free, A5",1133.3286,74.82158623107982
+test-seen,"coarse 1024 + context-free, A5",1154.2199,74.8250594371624
+test-seen,"coarse 1024 + context-free, A5",1159.7629,74.82504452692693
+test-seen,"coarse 1024 + context-free, A5",1180.6543,74.82685038155024
+test-seen,"coarse 1024 + context-free, A5",1186.1973,74.82670333995307
+test-seen,"coarse 1024 + context-free, A5",1207.0886,74.82679636739422
+test-seen,"coarse 1024 + context-free, A5",1212.6317,74.82574028147812
+test-seen,"coarse 1024 + context-free, A5",1233.523,74.82547859717437
+test-seen,"coarse 1024 + context-free, A5",1239.066,74.8256757059716
+test-seen,"coarse 1024 + context-free, A5",1259.9573,74.82665731441891
+test-seen,"coarse 1024 + context-free, A5",1265.5004,74.82627516828822
+test-seen,"coarse 1024 + context-free, A5",1286.3917,74.83111118708838
+test-seen,"coarse 1024 + context-free, A5",1291.9347,74.83228874140134
+test-seen,"coarse 1024 + context-free, A5",1312.826,74.8318490042284
+test-seen,"coarse 1024 + context-free, A5",1339.2604,74.83176260292711
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",70.4114,62.15330728533129
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",96.8457,62.888664130014554
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",123.2801,63.51613068999859
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",149.7144,64.10693821720767
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",176.1488,64.67930326314855
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",202.5831,65.27560393757928
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",229.0175,65.83940518588682
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",255.4518,66.36670386666215
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",281.8862,66.8901907403721
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",308.3206,67.42272427878036
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",334.7549,67.93086132559243
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",361.1893,68.4017830704637
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",387.6236,68.85983682584774
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",414.058,69.36044338109257
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",440.4923,69.80631130116925
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",466.9267,70.24765131685258
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",472.4697,70.34284500755209
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",493.361,70.69043427352592
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",498.9041,70.78299258075481
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",507.7958,70.93179280769972
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",519.7954,71.1353859995076
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",525.3384,71.23016325902002
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",546.2297,71.5624237859191
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",551.7728,71.6439166950971
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",551.8,71.64431658080254
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",572.6641,72.05228117895689
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",578.2071,72.13820621319138
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",599.0985,72.44302464892168
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",604.6415,72.51854777691288
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",625.5328,72.81318863394178
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",631.0758,72.88122475855315
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",639.9676,72.99082470608289
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",651.9672,73.14264279622574
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",657.5102,73.1986734792241
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",678.4015,73.39471651689142
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",683.9446,73.44911839722602
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",684.0,73.44966211199569
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",704.8359,73.63801338308005
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",710.3789,73.69312073849147
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",731.2702,73.8679145063282
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",736.8133,73.9040251506282
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",757.7046,74.03085639665082
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",763.2476,74.0590007489733
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",772.1393,74.1038110144249
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",784.1389,74.161417397906
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",789.682,74.18455840815474
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",810.5733,74.27830843858248
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",816.1,74.29924423978909
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",816.1163,74.29930598613831
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",837.0077,74.38590064417411
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",842.5507,74.40778581017982
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",863.442,74.47820277029015
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",868.985,74.496704644069
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",889.8764,74.56356373872269
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",895.4194,74.57918373890519
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",904.3111,74.60367701556707
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",916.3107,74.63194036204014
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",921.8537,74.64839986399052
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",942.7451,74.70430863784301
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",948.2881,74.71356374259831
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",969.1794,74.74803098155503
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",974.7225,74.75431680771514
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",995.6138,74.77809823262307
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1001.1568,74.7853158808702
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1022.0481,74.80842230433223
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1027.5912,74.81393854424769
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1036.4829,74.82240789744694
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1048.4825,74.8306116289923
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1054.0255,74.8348601730931
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1074.9169,74.84714280735899
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1080.4599,74.8489415812229
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1101.3512,74.85383930809493
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1106.8942,74.85643398265833
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1127.7856,74.86372583665779
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1133.3286,74.86530372926525
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1154.2199,74.86960486721563
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1159.7629,74.87003204769653
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1180.6543,74.87149031445541
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1186.1973,74.87178543291026
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1207.0886,74.87292260938553
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1212.6317,74.87305987444567
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1233.523,74.87336154455598
+test-seen,"coarse 1024 + context-free, A6 (oracle, upper bound)",1239.066,74.8734032896588
+test-seen,"SB-CF, random tiles",375.624,69.86353384003927
+test-seen,"SB-CF, random tiles",402.05835520000005,69.96042285464897
+test-seen,"SB-CF, random tiles",428.4927104,70.05313427381046
+test-seen,"SB-CF, random tiles",454.9270656,70.16223775809337
+test-seen,"SB-CF, random tiles",481.3614208,70.24808239212129
+test-seen,"SB-CF, random tiles",507.79577600000005,70.34927201246987
+test-seen,"SB-CF, random tiles",534.2301312,70.45426278538761
+test-seen,"SB-CF, random tiles",560.6644864,70.54719660426807
+test-seen,"SB-CF, random tiles",587.0988416,70.64871240807012
+test-seen,"SB-CF, random tiles",613.5331968,70.74508683028388
+test-seen,"SB-CF, random tiles",639.9675520000001,70.84795825806947
+test-seen,"SB-CF, random tiles",666.4019072,70.94417017597198
+test-seen,"SB-CF, random tiles",692.8362624,71.04759103627677
+test-seen,"SB-CF, random tiles",719.2706176,71.16008897598188
+test-seen,"SB-CF, random tiles",745.7049728,71.2611908787803
+test-seen,"SB-CF, random tiles",772.139328,71.36279839071979
+test-seen,"SB-CF, random tiles",798.5736832,71.4550709774966
+test-seen,"SB-CF, random tiles",825.0080384,71.55343044177619
+test-seen,"SB-CF, random tiles",851.4423936000001,71.64315440999277
+test-seen,"SB-CF, random tiles",877.8767488,71.74331133463993
+test-seen,"SB-CF, random tiles",904.311104,71.82806871754805
+test-seen,"SB-CF, random tiles",930.7454592,71.93169027690482
+test-seen,"SB-CF, random tiles",957.1798143999999,72.03087807130402
+test-seen,"SB-CF, random tiles",983.6141696,72.12727777194684
+test-seen,"SB-CF, random tiles",1010.0485248,72.22507154235474
+test-seen,"SB-CF, random tiles",1036.48288,72.32479845718402
+test-seen,"SB-CF, random tiles",1062.9172352,72.42857029923209
+test-seen,"SB-CF, random tiles",1089.3515904,72.53746878921024
+test-seen,"SB-CF, random tiles",1115.7859456,72.63311912698099
+test-seen,"SB-CF, random tiles",1142.2203008000001,72.73507170487655
+test-seen,"SB-CF, random tiles",1168.654656,72.82328116163237
+test-seen,"SB-CF, random tiles",1195.0890112,72.93283739938116
+test-seen,"SB-CF, random tiles",1221.5233664,73.01818866113666
+test-seen,"SB-CF, random tiles",1247.9577216,73.11092660470705
+test-seen,"SB-CF, random tiles",1274.3920768,73.21070979497067
+test-seen,"SB-CF, random tiles",1300.8264319999998,73.31367564034187
+test-seen,"SB-CF, random tiles",1327.2607871999999,73.41961733015856
+test-seen,"SB-CF, random tiles",1353.6951424,73.51245535171152
+test-seen,"SB-CF, random tiles",1380.1294976,73.62112509689992
+test-seen,"SB-CF, random tiles",1406.5638528,73.72373028173058
+test-seen,"SB-CF, random tiles",1432.998208,73.81437275608374
+test-seen,"SB-CF, random tiles",1459.4325632,73.91544181187888
+test-seen,"SB-CF, random tiles",1485.8669184,74.0089518117264
+test-seen,"SB-CF, random tiles",1512.3012736,74.10936810728113
+test-seen,"SB-CF, random tiles",1538.7356287999999,74.21022648974643
+test-seen,"SB-CF, random tiles",1565.1699839999999,74.31269029330448
+test-seen,"SB-CF, random tiles",1591.6043392,74.43073269728698
+test-seen,"SB-CF, random tiles",1618.0386944,74.53352700652168
+test-seen,"SB-CF, random tiles",1644.4730496,74.63886265978746
+test-seen,"SB-CF, random tiles",1670.9074048,74.7431906262625
+test-seen,"SB-CF, random tiles",1697.34176,74.83191605655801
