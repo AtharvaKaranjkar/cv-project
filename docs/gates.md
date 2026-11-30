@@ -193,3 +193,62 @@ strong base is +0.51 (rho 0.2), +0.62 (0.3) and +0.62 (0.5) above the line on va
 The 3x dense point cannot change the verdict: it costs 1594 GFLOPs, more than full
 resolution (1322), so it neighbours no strong-base budget. The verdict was therefore
 taken before 3x training finished.
+
+# SECOND FREEZE, DESIGNED AFTER THE FIRST TEST RUN
+
+Everything below this line is a "second freeze, designed after the first test run". Test
+splits were already scored in the first freeze (and again for E9 and the 3x dense point).
+
+## Gate 3 and Gate 4: pre-registration (2026-11-30T09:25, team instruction, before any Gate 3/4 number)
+
+Known when this was written: all first-freeze val / CV / test results, E9 (context-free
+refiner), the dense points on all splits, and the strong-base study with the context
+refiner (not met; with A2 it was +0.62 on val above the dense line). No SB-CF or RnP number
+existed. The two gates are the team's text, unchanged.
+
+### Gate 3, SB-CF (strong-base, context-free selective refinement)
+
+- Stage 1: dense 2x model over the whole image = base map. Refiner: context-free refiner on 500-px tiles, 70-px border; refined tile cores replace the base map.
+- Tile score candidates: (a) cross-scale disagreement = fraction of tile pixels whose class differs between the 1024 thumbnail model and the 2x model; (b) q90 entropy of the 2x output; (c) mean of rank-normalised (a) and (b). Random = reference only.
+- Allocation candidates: A2 val threshold, A7 self-correcting threshold, A4 controller (image head refitted on fold-2 SB-CF tables). Keep those with leave-one-city-out budget error <= 0.02 at rho=0.2; among them choose the highest fold-2 CV IoU at matched cost.
+- Cost C = 376 + 44 (only if score uses the thumbnail) + k x 13.22 GFLOPs.
+- Dense frontier = upper envelope of dense points (1024: 44 GF; 2x: 376; full-res context-free: 1322; 3x: 1594), linear between points.
+- SUCCESS: chosen SB-CF is >= 0.5 building IoU above the frontier at >= 1 matched cost in [450, 1300] GFLOPs on BOTH val and fold-2 CV, and the paired bootstrap 95% CI over the 39 fold-2 images excludes zero at that cost. Reported cost point chosen by CV only.
+
+### Gate 4, RnP (Refine-and-Propagate: refined tiles as per-image test-time supervision)
+
+- Start from SB-CF at the Gate 3 chosen score/allocation (if Gate 3 fails, use score (a) with A2 anyway).
+- After refining the selected tiles of an image, freeze the 2x encoder, cache its features once, and adapt ONLY the 2x decoder (SegFormer all-MLP head) on this image for S steps with Adam (lr L). Target = context-free refiner softmax on the refined tile cores, downsampled to the 2x output grid; use only pixels with refiner max-prob >= tau. Regulariser: beta x KL(adapted || original 2x) on unrefined pixels (random 25% subsample per step). Then re-run the adapted decoder over the whole image; refined cores keep refiner output, all other pixels take the adapted 2x output. Reset the decoder to its frozen weights before the next image.
+- Hyperparameter grid, tuned on VAL ONLY: S in {5,10,20}, L in {1e-4,3e-4,1e-3}, tau in {0, 0.9}, beta in {0, 0.1}, params in {classifier layer only, whole decoder}. Pick by val IoU at rho=0.2 (ties -> cheaper).
+- Required controls at the same S, L, params: (i) SB-CF without propagation; (ii) RnP with randomly chosen tiles (same k); (iii) TENT-style decoder adaptation = entropy minimisation on the whole 2x output, no refiner labels.
+- Cost: add adaptation FLOPs (decoder fwd+bwd x S + one full decoder pass) to the SB-CF cost.
+- SUCCESS: on fold-2 CV at rho in {0.1, 0.2, 0.3}, RnP beats SB-CF at matched total cost by >= 0.3 building IoU AND beats control (iii) by >= 0.3, at >= 2 of the 3 budgets; paired bootstrap 95% CI over 39 fold-2 images excludes zero at rho=0.2; RnP damage rate on unrefined pixels (pixels that go from correct to wrong) reported. Val is used only for tuning.
+- If Gate 3 or Gate 4 fails: report val/CV as exploratory, no test run for that method.
+
+### Details fixed here, where the text above leaves them open (same commit)
+
+| Item | Definition |
+|---|---|
+| Checkpoints | Thumbnail model `inria_coarse_A` (the 1024 coarse model of results/final_configs/inria.yaml, fold 1); 2x `inria_dense2x_coarse`; refiner `inria_gate0_refiner_nocontext`; 3x dense `inria_dense3x_coarse` |
+| Scores | Per 500-px tile core, from logits resampled to full resolution. (b) uses the uncalibrated 2x probabilities, as the table builder defines entropy q90. (c): each of (a), (b) is replaced by its empirical CDF over the fitting tiles (ties share the average rank), then the two are averaged |
+| Tile gain g_t | Eq. 1 with the first-freeze class weights: weighted error of the 2x tile minus weighted error of the context-free refined tile |
+| Fitting | val: isotonic estimate, A4 head, thresholds, tau0, running-mean start and CDFs from fold-2. fold-2 CV: 3-fold over whole images, everything from the other two folds. Test (only after a second freeze): isotonic estimate, head and CDFs from fold-2; thresholds, tau0, running-mean start from val |
+| Allocators | As implemented for the first freeze (tiles with zero isotonic gain estimate are skipped). A4: eta 0.1, k_max 0.6, 5 image orders. A7: K = 0.5 x sd of the score over the fitting tiles, 5 image orders |
+| Curves and matched cost | Targets 0, 0.02, ..., 1.00. Each target gives a realised cost C = 376 + extra + 100 x rho x 13.22; IoU at a given cost is linear interpolation per image order, then averaged. No value beyond the end of a curve |
+| Cost grid | C = 419.6 + 26.43 x j (the 2% steps including the thumbnail pass), restricted to [450, 1300]; the same costs for every candidate |
+| Leave-one-city-out | Fold-2 and val images; everything calibrated on two cities, the third is the stream, 5 orders; mean absolute (realised - 0.2) over 3 cities x 5 orders |
+| Choice among the 9 candidates | Score and allocation are chosen jointly. Qualifiers: LOCO error <= 0.02. Among them: highest mean CV IoU at costs 551.8, 684.0, 816.1 (2x + thumbnail + 10 / 20 / 30 tiles). If none qualifies: smallest LOCO error |
+| Frontier | Per split, upper concave hull of the four dense points measured on that split's images |
+| Gate 3 interval | Paired bootstrap over images, 10,000, seed 0; the frontier is resampled with the same images, hull vertices fixed from the point estimate. "Excludes zero" = lower end > 0 |
+| Reported cost point | The grid cost with the largest CV margin over the frontier (val is shown there whatever it is). Success itself: any grid cost meeting all three conditions |
+| Random reference | Fixed k per image, mean of 20 draws |
+| RnP target | Refiner softmax on refined cores, averaged onto the 512 x 512 2x output grid over covered pixels; a cell is supervised if at least half covered and its max-prob >= tau. Loss: mean soft cross-entropy over supervised cells + beta x mean KL over a random 25% of cells with no refined coverage. Final output keeps refiner output on every refined core pixel |
+| RnP numerics | Decoder in eval mode (batch-norm statistics frozen, no dropout), float32; encoder as in inference (fp16 autocast). Fresh Adam per image. Seeds fixed per image. No refined tile: no adaptation and no adaptation cost |
+| RnP parameter sets | "classifier layer only" = the final 1 x 1 convolution; "whole decoder" = all decode_head parameters |
+| RnP cost | F_d = fvcore GFLOPs of one decoder forward at the cached feature sizes; backward counted as 2 x forward. Adaptation = (3S + 1) x F_d per adapted image, the same for both parameter sets (the team's formula; an upper bound for classifier-only). A cheaper classifier-only figure may be listed for information, never used in a gate. By hand, the decoder's fusing convolution alone is about 69 GFLOPs per pass, so adaptation will be expensive; the rule is not softened |
+| RnP stream orders | Val grid: image order 0 only (compute). CV and test: all 5 orders |
+| Val grid ties | Equal after rounding to 0.01 IoU: smaller S, then classifier only, then smaller L, tau 0, beta 0 |
+| SB-CF at matched total cost | The chosen allocator's cost-IoU curve, extended linearly to the refine-every-tile point (376 + extra + 1322) and flat beyond it. RnP at target rho is compared with SB-CF at RnP's own total cost |
+| Controls (ii), (iii) | (ii): the same number of tiles per image as RnP, drawn at random (fixed seed). (iii): same selection and refined cores as RnP; the loss is mean entropy over all 2x output cells; no tau, no beta; same cost as RnP |
+| Gate 4 success, formally | A budget passes if RnP - SB-CF >= 0.3 and RnP - (iii) >= 0.3. Need 2 of 3 budgets, and at rho = 0.2 both paired differences with a 95% lower end > 0 |
+| Damage rate | Unrefined valid pixels correct under 2x and wrong after adaptation, as a share of unrefined valid pixels; the share fixed is reported beside it |

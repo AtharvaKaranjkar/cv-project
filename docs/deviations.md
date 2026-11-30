@@ -311,3 +311,11 @@ results, including that the context-free refiner on every tile beats context ref
 | 2026-11-27 | Pilot simulator test (0.0315 IoU points, limit 0.01) | Validation left models in training mode, so the reference refine-all result used a coarse model in the wrong mode | Gain tables and saved checkpoints were not affected. After the fix the difference was 0.0018 points |
 | 2026-11-29T08:19 | First start of the test run (08:14) | Reading the image features of a test table went through the loader that refuses test splits; the dry run used val and did not reach it | The run stopped after building the Inria test-unseen tables, before any test metric was computed or saved. Fixed in scripts/test_run.py, rehearsed with val data under test names, then re-run |
 | 2026-11-28 | Team review | The selector was trained on raw decoder features of two different segmenter pairs | Val build-up S1 to S5 of the first run is invalid; no test data involved |
+
+## Second freeze, designed after the first test run (2026-11-30, team instruction)
+
+| Time | Entry |
+|---|---|
+| 2026-11-30T09:25 | Gate 3 (SB-CF) and Gate 4 (RnP) pre-registered in docs/gates.md. Not in PLAN.md. Test splits were already used in the first freeze, so any test number from these gates is a second look at the same test sets |
+| 2026-11-30T09:25 | "The 1024 thumbnail coarse model" is read as `inria_coarse_A` (the one in final_configs), not the Gate 0 model |
+| 2026-11-30T09:25 | The team's instruction to work autonomously replaces CLAUDE.md's "wait for the human to confirm" at gates and before the test run, for Gate 3 and Gate 4 on this day only |
