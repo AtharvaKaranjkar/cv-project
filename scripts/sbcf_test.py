@@ -223,21 +223,22 @@ def figures(out, splits_list):
                 dx, dy, ha = offsets[r.series]
                 ax.annotate(r.series.replace("resolution", "res"), (r.gflops, r.building_iou),
                             textcoords="offset points", xytext=(dx, dy), ha=ha, color=BLUE)
-        styles = [("SB-CF", RED, "-", 2.2, "SB-CF (second freeze)"),
-                  ("context-free pipeline (E9), A4", GREEN, "-", 1.5,
-                   "coarse 1024 + context-free refiner, A4"),
+        styles = [("SB-CF", RED, "-", 2.2, "SB-CF (second freeze)", (4, 2)),
+                  ("context-free pipeline (E9), A2", GREEN, "-", 1.8,
+                   "coarse 1024 + context-free refiner, A2", (-165, -9)),
+                  ("context-free pipeline (E9), A4", GREEN, "-.", 1.3,
+                   "coarse 1024 + context-free refiner, A4", (4, -4)),
                   ("first-freeze pipeline (context), A4", GREY, "-", 1.2,
-                   "first-freeze pipeline (context), A4"),
-                  ("random tiles (reference)", GREEN, "--", 1.0, "SB-CF, random tiles")]
+                   "first-freeze pipeline (context), A4", (4, -4)),
+                  ("random tiles (reference)", GREY, "--", 1.0, "SB-CF, random tiles", (4, -6))]
         shown = curves[(curves.gflops >= 370) & (curves.gflops <= 1350)]
-        for i, (series, colour, line, width, label) in enumerate(styles):
+        for series, colour, line, width, label, offset in styles:
             c = shown[shown.series == series].dropna()
             if c.empty:
                 continue
             ax.plot(c.gflops, c.building_iou, color=colour, ls=line, lw=width)
-            x, y = c.gflops.iloc[-1], c.building_iou.iloc[-1]
-            ax.annotate(label, (x, y), textcoords="offset points",
-                        xytext=(4, [4, -4, -4, -10][i]), color=colour, va="center")
+            ax.annotate(label, (c.gflops.iloc[-1], c.building_iou.iloc[-1]),
+                        textcoords="offset points", xytext=offset, color=colour, va="center")
         ax.axvline(cfg["reported_gflops"], color=GREY, lw=0.6, ls=":")
         values = pd.concat([shown.building_iou, dense[dense.gflops > 300].building_iou])
         ax.set_ylim(values.min() - 1, values.max() + 1)
