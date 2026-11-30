@@ -252,3 +252,49 @@ existed. The two gates are the team's text, unchanged.
 | Controls (ii), (iii) | (ii): the same number of tiles per image as RnP, drawn at random (fixed seed). (iii): same selection and refined cores as RnP; the loss is mean entropy over all 2x output cells; no tau, no beta; same cost as RnP |
 | Gate 4 success, formally | A budget passes if RnP - SB-CF >= 0.3 and RnP - (iii) >= 0.3. Need 2 of 3 budgets, and at rho = 0.2 both paired differences with a 95% lower end > 0 |
 | Damage rate | Unrefined valid pixels correct under 2x and wrong after adaptation, as a share of unrefined valid pixels; the share fixed is reported beside it |
+
+## Gate 3 result (second freeze) (2026-11-30T09:36)
+
+Second freeze, designed after the first test run. Val and fold-2 CV only.
+
+Dense points (building IoU):
+
+| split | coarse 1024 | dense 2x | full res ctx-free | dense 3x | hull |
+|---|---|---|---|---|---|
+| val | 59.44 | 68.52 | 74.05 | 71.10 | coarse1024, dense2x, full, dense3x |
+| cv | 60.35 | 70.63 | 76.19 | 72.73 | coarse1024, dense2x, full, dense3x |
+
+Candidates (CV IoU at 552 / 684 / 816 GFLOPs; margins = largest over the [450, 1300] cost grid):
+
+| score | allocation | LOCO error | qualifies | CV IoU 552 | 684 | 816 | mean | max CV margin | max val margin |
+|---|---|---|---|---|---|---|---|---|---|
+| (a) | A2 threshold | 0.2670 | no | 72.19 | 73.29 | 74.19 | 73.23 | +1.00 | +0.87 |
+| (a) | A4 controller, image head | 0.0101 | yes | 72.05 | 73.11 | 74.00 | 73.05 | +0.79 | +0.57 |
+| (a) | A7 self-adjusting threshold | 0.2189 | no | 72.20 | 73.27 | 74.15 | 73.21 | +0.93 | +0.86 |
+| (b) | A2 threshold | 0.2389 | no | 72.52 | 73.54 | 74.43 | 73.50 | +1.22 | +0.89 |
+| (b) | A4 controller, image head | 0.0078 | yes | 72.46 | 73.40 | 74.26 | 73.38 | +1.06 | +0.54 |
+| (b) | A7 self-adjusting threshold | 0.1842 | no | 72.53 | 73.48 | 74.30 | 73.44 | +1.12 | +0.78 |
+| (c) | A2 threshold | 0.2643 | no | 72.21 | 73.33 | 74.26 | 73.27 | +1.07 | +0.80 |
+| (c) | A4 controller, image head | 0.0073 | yes | 72.09 | 73.17 | 74.05 | 73.10 | +0.84 | +0.43 |
+| (c) | A7 self-adjusting threshold | 0.2082 | no | 72.21 | 73.35 | 74.18 | 73.24 | +0.96 | +0.79 |
+
+**Chosen: score (b) 2x entropy q90, A4 controller, image head.**
+
+Chosen candidate against the frontier, every fourth grid cost:
+
+```
+ gflops  val_iou  val_frontier  val_margin  cv_iou  cv_frontier  cv_margin  cv_ci_low  cv_ci_high  passes
+ 472.47    69.39         69.08        0.31   71.76        71.20       0.56       0.40        0.76   False
+ 578.21    70.18         69.70        0.48   72.66        71.82       0.84       0.61        1.12   False
+ 683.94    70.83         70.32        0.51   73.40        72.44       0.96       0.67        1.32    True
+ 789.68    71.46         70.94        0.52   74.12        73.06       1.06       0.71        1.40    True
+ 895.42    71.98         71.55        0.42   74.65        73.68       0.96       0.65        1.29   False
+1001.16    72.34         72.17        0.17   75.01        74.30       0.71       0.42        1.02   False
+1106.89    72.65         72.79       -0.14   75.19        74.92       0.26      -0.01        0.56   False
+1212.63      NaN         73.41         NaN     NaN        75.55        NaN        NaN         NaN   False
+```
+
+Grid costs meeting all three conditions: 7 of 32 (631 to 790 GFLOPs).
+Reported cost point (largest CV margin): **789.7 GFLOPs**. CV 74.12 against 73.06 (+1.06, 95% interval +0.71 to +1.40); val 71.46 against 70.94 (+0.52). Random tiles there: CV 72.33, val 70.24.
+
+## Gate 3 decision: **PASSED**

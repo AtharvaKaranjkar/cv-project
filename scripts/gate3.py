@@ -75,14 +75,14 @@ def figure(frontiers, curves, chosen, reference, path):
         ax.plot(grid, values, color=RED, lw=2)
         i = len(grid) // 3
         ax.annotate(f"SB-CF ({chosen[0]}, {chosen[1].split()[0]})", (grid[i], values[i]),
-                    textcoords="offset points", xytext=(4, 8), color=RED)
+                    textcoords="offset points", xytext=(-70, 10), color=RED)
         x, y = reference[split]
         ax.plot(x, y, color=GREEN, lw=1.2, ls="--")
         ax.annotate("random tiles", (x[25], y[25]), textcoords="offset points", xytext=(4, -12),
                     color=GREEN)
         ax.set_xlim(300, 1750)
         low = front.iou["dense2x"] - 2
-        ax.set_ylim(low, max(values.max(), front.iou["full"]) + 1)
+        ax.set_ylim(low, max(np.nanmax(values), front.iou["full"]) + 1)
         ax.set_title(f"{'val' if split == 'val' else 'fold-2 CV'} (second freeze)")
         ax.set_xlabel("GFLOPs per Inria image")
         ax.set_ylabel("building IoU (%)")

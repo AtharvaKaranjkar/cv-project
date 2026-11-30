@@ -319,3 +319,4 @@ results, including that the context-free refiner on every tile beats context ref
 | 2026-11-30T09:25 | Gate 3 (SB-CF) and Gate 4 (RnP) pre-registered in docs/gates.md. Not in PLAN.md. Test splits were already used in the first freeze, so any test number from these gates is a second look at the same test sets |
 | 2026-11-30T09:25 | "The 1024 thumbnail coarse model" is read as `inria_coarse_A` (the one in final_configs), not the Gate 0 model |
 | 2026-11-30T09:25 | The team's instruction to work autonomously replaces CLAUDE.md's "wait for the human to confirm" at gates and before the test run, for Gate 3 and Gate 4 on this day only |
+| 2026-11-30T09:36 | Gate 3 PASSED: score (b), A4. LOCO 0.0078; at 789.7 GFLOPs CV +1.06 [+0.71, +1.40], val +0.52; 7 grid costs (631-790) meet all conditions. Tables: no tile / every tile within 0.0003 IoU of the full-image runs |
