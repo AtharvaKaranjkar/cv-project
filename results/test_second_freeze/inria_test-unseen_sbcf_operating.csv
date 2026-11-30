@@ -1,0 +1,2 @@
+split,target,rho_realised,building_iou,tile_damage_rate,small_building_recall,gflops
+test-unseen,0.31,0.30930555555555556,66.75343328791693,0.17664275803283747,0.05738372909933961,784.4386460444445

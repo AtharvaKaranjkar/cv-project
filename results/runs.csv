@@ -341,3 +341,4 @@ gate4_grid,2026-11-30,second_freeze,inria,scripts/gate4.py,2e84ed106e3a5e53153d7
 gate4_freeze,2026-11-30,second_freeze,inria,scripts/gate4.py,2e84ed106e3a5e53153d7cb7616d688d08033f92,0,,2026-11-30T09:45:45,2026-11-30T09:45:45,complete,
 gate4_run_cv,2026-11-30,second_freeze,inria,scripts/gate4.py,bdaf8f525b8f3cbbbbe7edcfec31aaf7e11de581,0,,2026-11-30T09:46:01,2026-11-30T09:51:54,complete,
 gate4_decide,2026-11-30,second_freeze,inria,scripts/gate4.py,bdaf8f525b8f3cbbbbe7edcfec31aaf7e11de581,0,,2026-11-30T09:52:01,2026-11-30T09:52:09,complete,
+sbcf_test,2026-11-30,second_freeze_test,inria,results/final_configs/inria_sbcf.yaml,5054b687685a752f6a8c82898bde97eb3dc0e029,0,,2026-11-30T09:54:30,2026-11-30T09:55:10,complete,
