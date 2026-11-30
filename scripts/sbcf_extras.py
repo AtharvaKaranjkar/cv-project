@@ -20,9 +20,9 @@ import torch
 import yaml
 from PIL import Image
 
-import rnp
-import rnp_session as rs
+import rnp_session as rs      # puts src/ on the path
 import second_freeze as sf
+import rnp
 from gainnet.data.images import resolve_ids
 from gainnet.signals.baselines import tile_statistics
 from gainnet.evaluation.segment import tile_logits

@@ -324,3 +324,5 @@ results, including that the context-free refiner on every tile beats context ref
 | 2026-11-30T09:52 | Gate 4 FAILED on fold-2 CV (0 of 3 budgets; matched-cost RnP minus SB-CF -3.95 / -2.91 / -2.06; minus TENT +0.013 / +0.009 / +0.006). No second freeze for RnP, no test run |
 | 2026-11-30T09:54 | The qualitative unseen-city figure has no RnP panel: Gate 4 failed, so RnP is not run on any test image. Controls (ii) and (iii) are not run on test for the same reason |
 | 2026-11-30T09:54 | Where a first-freeze A4 curve does not reach a cost, the cell is left empty and excluded from Holm |
+| 2026-11-30T10:01 | Optional DeepGlobe Gate 3 study not run: no context-free DeepGlobe refiner exists and no new training is allowed today. Not pre-registered |
+| 2026-11-30T10:01 | Wall-clock is in results/second_freeze/timing.csv, measured with new code (label maps assembled on the GPU), so it is not comparable with the first-freeze timing table; dense 2x is 95 ms here and was 136 ms there |
