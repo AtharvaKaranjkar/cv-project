@@ -334,3 +334,41 @@ Formatting note: the L column above was rounded to 3 decimals and shows 0.0. The
  5 0.0001  0.9   0.1 classifier  70.547
  5 0.0001  0.9   0.0 classifier  70.547
 ```
+
+## Gate 4 result (second freeze) (2026-11-30T09:52)
+
+Second freeze, designed after the first test run. Fold-2 CV, 39 images, 5 image orders. Config: {"S": 5, "lr": 0.0001, "tau": 0.0, "beta": 0.0, "params": "classifier", "decoder_gflops": 74.222403584}.
+
+```
+ rho method  building_iou   gflops  sbcf_at_same_cost  minus_sbcf  minus_sbcf_low  minus_sbcf_high  damage_rate_pct  fixed_rate_pct
+ 0.1   sbcf        72.201  520.471             72.201       0.000          -0.000            0.000              NaN             NaN
+ 0.1    rnp        72.208 1683.669             76.157      -3.949          -4.473           -3.397            0.013           0.016
+ 0.1 random        71.368 1683.669             76.157      -4.789          -5.283           -4.310            0.015           0.016
+ 0.1   tent        72.195 1683.669             76.157      -3.962          -4.487           -3.409            0.018           0.023
+ 0.2   sbcf        73.269  664.504             73.269      -0.000          -0.000            0.000              NaN             NaN
+ 0.2    rnp        73.274 1839.882             76.186      -2.912          -3.424           -2.391            0.009           0.012
+ 0.2 random        72.227 1839.882             76.186      -3.959          -4.472           -3.514            0.013           0.015
+ 0.2   tent        73.265 1839.882             76.186      -2.921          -3.437           -2.399            0.015           0.019
+ 0.3   sbcf        74.123  791.186             74.123       0.000          -0.000            0.000              NaN             NaN
+ 0.3    rnp        74.126 1978.744             76.186      -2.060          -2.508           -1.636            0.008           0.009
+ 0.3 random        72.934 1978.744             76.186      -3.252          -3.786           -2.812            0.013           0.014
+ 0.3   tent        74.120 1978.744             76.186      -2.066          -2.515           -1.640            0.013           0.016
+```
+
+RnP against the controls:
+
+```
+     minus_sbcf  minus_sbcf_low  minus_sbcf_high  minus_tent  minus_tent_low  minus_tent_high  minus_random  minus_random_low  minus_random_high
+rho                                                                                                                                             
+0.1      -3.949          -4.473           -3.397       0.013           0.004            0.024         0.840             0.615              1.101
+0.2      -2.912          -3.424           -2.391       0.009           0.004            0.016         1.047             0.778              1.360
+0.3      -2.060          -2.508           -1.636       0.006           0.002            0.010         1.191             0.928              1.495
+```
+
+Budgets with both margins >= 0.3: 0 of 3 (need 2). Both intervals above zero at rho 0.2: no.
+
+## Gate 4 decision: **FAILED**
+
+Not part of the rule: with the same tiles and the adaptation cost ignored, RnP minus SB-CF is
+  +0.008 (rho 0.1), +0.005 (rho 0.2), +0.003 (rho 0.3),
+far below 0.3, so the verdict does not depend on how the cost was counted. Entropy-only adaptation (iii) is as good as RnP to within 0.013. RnP is not run on test; its val and CV numbers are exploratory.

@@ -1,8 +1,8 @@
 # STATUS (second freeze, designed after the first test run)
 
-- Time: 2026-11-30T09:36
-- Current step: 3 (RnP unit tests and val grid)
-- Finished: Step 0 (09:25), Step 1 tables (09:34, check passed), Step 2: Gate 3 PASSED (score b, A4)
+- Time: 2026-11-30T09:52
+- Current step: 4 (second freeze of SB-CF, then the single test run)
+- Finished: Steps 0-3. Gate 3 PASSED, Gate 4 FAILED (RnP: no test run)
 - Running: nothing
-- ETA: Gate 4 decision by 13:00; stop by 22:30
+- ETA: test run and figures by 11:30; stop by 22:30
 - Problems: none
