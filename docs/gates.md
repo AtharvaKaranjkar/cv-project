@@ -298,3 +298,25 @@ Grid costs meeting all three conditions: 7 of 32 (631 to 790 GFLOPs).
 Reported cost point (largest CV margin): **789.7 GFLOPs**. CV 74.12 against 73.06 (+1.06, 95% interval +0.71 to +1.40); val 71.46 against 70.94 (+0.52). Random tiles there: CV 72.33, val 70.24.
 
 ## Gate 3 decision: **PASSED**
+
+## Gate 4 config, chosen on val (second freeze) (2026-11-30T09:45)
+
+Second freeze, designed after the first test run. SB-CF base: score (b), A4 controller, image head. All 72 configs ran (no grid cut); every row is in results/rnp_val_grid.csv. Val, rho = 0.2, image order 0.
+
+Decoder forward: 74.22 GFLOPs (fvcore).
+
+```
+ S  lr  tau  beta     params  val_iou  sbcf_same_tiles_iou  damage_rate_pct  total_gflops
+ 5 0.0  0.0   0.1 classifier   70.562               70.568            0.011      1829.288
+ 5 0.0  0.0   0.0 classifier   70.562               70.568            0.011      1829.288
+10 0.0  0.0   0.1 classifier   70.557               70.568            0.020      2942.624
+10 0.0  0.0   0.0 classifier   70.557               70.568            0.020      2942.624
+ 5 0.0  0.0   0.1 classifier   70.549               70.568            0.031      1829.288
+ 5 0.0  0.0   0.0 classifier   70.549               70.568            0.031      1829.288
+ 5 0.0  0.9   0.1 classifier   70.547               70.568            0.022      1829.288
+ 5 0.0  0.9   0.0 classifier   70.547               70.568            0.022      1829.288
+```
+
+SB-CF with the same tiles: 70.57. Range of val IoU over the grid: 68.89 to 70.56.
+
+**Frozen RnP config: S = 5, L = 0.0001, tau = 0, beta = 0, params = classifier.**
