@@ -186,6 +186,14 @@ measurement and not comparable with the table of Section 1.7.
 | full resolution, context-free | 389 | 2.40 |
 | dense 3x | 259 | 6.34 |
 
+### Reproduction and demo
+
+`scripts/reproduce_main_table.py --splits val` rebuilds the tables from checkpoints and raw
+data and agrees with the committed CSVs with zero difference; the test mode was rehearsed
+on val images but not run on test. `demo.py` takes about 0.4 to 0.55 s per image on the GPU
+and 9 s on the CPU (SB-CF); see `docs/DEMO.md`. Released checkpoints and their SHA-256 are
+listed in `README.md` (the download link is still a placeholder).
+
 ### Limits
 
 One training run per model; the same test splits a second time; bootstrap intervals cover

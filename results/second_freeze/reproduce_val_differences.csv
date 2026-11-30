@@ -1,0 +1,7 @@
+table,split,rows,max_abs_difference,ok
+T1_dense,val,4,0.0,True
+T2_first_freeze,val,24,0.0,True
+T3_context_free,val,15,0.0,True
+T4_sbcf,val,32,0.0,True
+T4_frontier,val,32,0.0,True
+T5_deepglobe,val,24,0.0,True

@@ -152,6 +152,19 @@ repository folder** (it contains `checkpoints/<run_id>/best.pt`).
 
 <!-- checks -->
 
+Run on 2026-11-30 on the lab PC:
+
+- `reproduce_main_table.py --splits val`: all six comparisons (T1, T2, T3, T4 SB-CF, T4
+  frontier, T5) agree with the committed CSVs with a largest difference of 0.00000 IoU
+  points; 21 minutes (`results/second_freeze/reproduce_val_differences.csv`).
+- `reproduce_main_table.py --splits test --rehearse`: ran to the end in 30 minutes. Its
+  rows match the committed test CSVs key for key (checked separately), and its dense values
+  (val images) equal the committed val values.
+- `--splits test`: **not run**. Expect about 30 minutes.
+- Both runs used this PC's data, environment and checkpoints. The installation steps of
+  section 2 and the release zip were not tried on a clean machine.
+- `pytest`: 93 passed.
+
 ## 8. Demo
 
     .venv\Scripts\python demo.py --image data\inria\images\vienna1.tif --budget 0.2 --method sbcf
@@ -161,6 +174,21 @@ Options: `--folder <dir>` (a key press per image), `--method {sbcf,rnp}`, `--dev
 commands for presentation day: `docs/DEMO.md`.
 
 <!-- demo timings -->
+
+Timings measured on 2026-11-30 (lab PC: RTX 4500 Ada; CPU Threadripper PRO 7995WX, 32
+threads), `--budget 0.2`, models loaded once. "total" excludes reading the file (0.1 to
+0.2 s) and drawing the window.
+
+| Image | Method | Device | Tiles refined | GFLOPs | 2x pass | score + choose | refine | adapt | total |
+|---|---|---|---|---|---|---|---|---|---|
+| tyrol-w1 (unseen) | sbcf | GPU | 13 | 547 | 0.08 s | 0.30 s | 0.15 s | - | 0.53 s |
+| vienna1 (unseen) | sbcf | GPU | 50 | 1036 | 0.08 s | 0.15 s | 0.20 s | - | 0.43 s |
+| austin1 (val) | rnp | GPU | 26 | 1907 | 0.08 s | 0.30 s | 0.21 s | 0.25 s | 0.84 s |
+| vienna1 (unseen) | sbcf | CPU | 41 | 918 | 1.66 s | 4.10 s | 2.67 s | - | 8.97 s |
+
+Model loading: about 1.2 s on the GPU (with warm-up), 0.2 s on the CPU, plus a few seconds
+to import PyTorch. `--budget` is a target share for a stream of images: the controller gives
+hard images more tiles (13 against 50 above; 41 when vienna1 is the first image).
 
 ## Working notes
 

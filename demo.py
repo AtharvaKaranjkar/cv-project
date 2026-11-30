@@ -62,6 +62,14 @@ class Demo:
                                    / "inria_sbcf_allocator.npz", budget)
         self.config = json.loads((ROOT / "results" / "second_freeze" / "rnp_chosen.json")
                                  .read_text(encoding="utf-8"))
+        if device == "cuda":            # one-off CUDA start-up, so the first image is typical
+            with torch.no_grad():
+                hidden = rnp.encode(self.base, torch.zeros(3, 2048, 2048, device=device))
+                rnp.decode(self.base, hidden)
+                blank = np.zeros((500, 500, 3), np.uint8)
+                rnp.refine(self.refiner, blank, [(0, 0, 0, 0, 500, 500)] * 8, range(8),
+                           self.geometry, device)
+            torch.cuda.synchronize()
         self.load_seconds = time.perf_counter() - started
 
     def clock(self):
@@ -202,7 +210,7 @@ def main():
     if not paths:
         raise SystemExit(f"no images in {args.folder}")
     demo = Demo(args.method, args.budget, args.device)
-    print(f"models loaded once in {demo.load_seconds:.2f} s on {args.device}")
+    print(f"models loaded once in {demo.load_seconds:.2f} s on {args.device} (includes GPU warm-up)")
     if args.method == "rnp":
         print("note: RnP failed Gate 4 (no gain over SB-CF); shown for demonstration only")
     figure = plt.figure(figsize=(10.5, 10.5))

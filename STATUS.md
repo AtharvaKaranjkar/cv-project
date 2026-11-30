@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-11-30: second freeze finished
+
+See `docs/STATUS.md` and the last section of `RESULTS_SUMMARY.md`. Nothing is running.
+
 ## 2026-11-29 morning (deadline for experiments 20:00)
 
 - First freeze run once on test; results in `results/test/`, summary in `RESULTS_SUMMARY.md`.

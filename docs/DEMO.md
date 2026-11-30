@@ -41,6 +41,14 @@ RnP was never evaluated on test images.
 
     .venv\Scripts\python demo.py --image data\inria\images\austin1.tif --gt data\inria\gt\austin1.tif --method rnp
 
+## Expected timings (rehearsed 2026-11-30, GPU idle)
+
+- Start-up: a few seconds to import PyTorch, then "models loaded once in about 1.2 s".
+- Per image on the GPU: about 0.4 to 0.55 s (SB-CF), about 0.85 s (RnP).
+- Per image on the CPU: about 9 s (SB-CF, 41 tiles).
+- At `--budget 0.2` one image may get 13 tiles and another 50: the budget is an average
+  over a stream, and the controller spends more on hard images.
+
 ## What to say about what is on screen
 
 - Window: input, 2x dense prediction, final map with the refined tiles outlined in red,

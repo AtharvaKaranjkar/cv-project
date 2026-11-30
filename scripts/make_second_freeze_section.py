@@ -245,6 +245,14 @@ measurement and not comparable with the table of Section 1.7.
 {md(timing.rename(columns={'ms_per_image': 'ms per image',
                            'peak_memory_gib': 'peak GPU memory (GiB)'}))}
 
+### Reproduction and demo
+
+`scripts/reproduce_main_table.py --splits val` rebuilds the tables from checkpoints and raw
+data and agrees with the committed CSVs with zero difference; the test mode was rehearsed
+on val images but not run on test. `demo.py` takes about 0.4 to 0.55 s per image on the GPU
+and 9 s on the CPU (SB-CF); see `docs/DEMO.md`. Released checkpoints and their SHA-256 are
+listed in `README.md` (the download link is still a placeholder).
+
 ### Limits
 
 One training run per model; the same test splits a second time; bootstrap intervals cover
@@ -255,6 +263,11 @@ from whole-image passes joined by straight lines. The optional DeepGlobe study w
     path = ROOT / "RESULTS_SUMMARY.md"
     old = path.read_text(encoding="utf-8")
     old = old.split(HEAD)[0].rstrip() + "\n\n"
+    note = ("> A second freeze, designed after the first test run, was added later: see the last "
+            "section.\n> It changes how Sections 1.2, 1.6 and 1.8 should be read.\n")
+    if note not in old:
+        title, rest = old.split("\n", 1)
+        old = title + "\n\n" + note + rest
     path.write_text(old + text, encoding="utf-8")
     (ROOT / "docs" / "second_freeze_section.md").write_text(text, encoding="utf-8")
     print(text[:6000])

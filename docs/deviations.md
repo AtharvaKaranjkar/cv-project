@@ -326,3 +326,6 @@ results, including that the context-free refiner on every tile beats context ref
 | 2026-11-30T09:54 | Where a first-freeze A4 curve does not reach a cost, the cell is left empty and excluded from Holm |
 | 2026-11-30T10:01 | Optional DeepGlobe Gate 3 study not run: no context-free DeepGlobe refiner exists and no new training is allowed today. Not pre-registered |
 | 2026-11-30T10:01 | Wall-clock is in results/second_freeze/timing.csv, measured with new code (label maps assembled on the GPU), so it is not comparable with the first-freeze timing table; dense 2x is 95 ms here and was 136 ms there |
+| 2026-11-30T10:58 | reproduce_main_table.py: val run agrees with zero difference; test mode rehearsed on val images under test names, not run on test. After the rehearsal, deleted the rebuilt tables under results/tmp/reproduce (own output) |
+| 2026-11-30T10:58 | demo.py: SB-CF run on two test-unseen images (tyrol-w1, vienna1) without ground truth, after the frozen test run; RnP and --gt only on a val image, since RnP failed its gate |
+| 2026-11-30T10:58 | The demo models are built without downloading the ImageNet weights (scripts/offline.py); outputs are identical to the usual loading path on all five Inria checkpoints |
