@@ -1,5 +1,25 @@
 # Demo: commands for presentation day
 
+## Main demo (`scripts/demo.py`, SB-CF, any image size)
+
+Run in PowerShell from the repository folder. No network, no training, no download.
+
+    nvidia-smi
+    .venv\Scripts\python scripts\demo.py data\inria\imagesustin1.tif --gt data\inria\gtustin1.tif
+    .venv\Scripts\python scripts\demo.py data\inria\imagesienna1.tif --show
+    .venv\Scripts\python scripts\demo.py <any.jpg or any.png> --show
+
+If the GPU is busy add `--device cpu` (about 11 s for a 5000 px image). The default budget is
+0.31 (the frozen operating point). Output: `demo_out\<name>_sbcf.png`. Say if asked: SB-CF is a
+second freeze designed after the first test run; it beats dense models at equal GFLOPs but is not
+faster in wall-clock time than the dense 2x model.
+
+---
+
+# Earlier demo (`demo.py`, kept for reference; includes the rejected RnP method)
+
+The timings below are for `--budget 0.2`.
+
 Run everything in PowerShell from the repository folder (`C:\work\gainnet` on the lab PC).
 The demo needs no network, no training and no download.
 
@@ -66,7 +86,7 @@ RnP was never evaluated on test images.
 
 | Symptom | Do |
 |---|---|
-| `checkpoint ... not found` | Unzip `release\gainnet_checkpoints.zip` in the repository folder |
+| `checkpoint ... not found` | Copy `weights\*` into `checkpoints\` (`demo.py` looks there) |
 | CUDA out of memory | Someone else is using the GPU: add `--device cpu` |
 | No window appears (remote session) | Add `--save demo_out --no-show` and open the PNG |
 | Image refused | The demo needs a square image with sides a multiple of 500 px (Inria: 5000) |

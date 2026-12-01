@@ -21,3 +21,21 @@ kaggle.json
 /release/checkpoints/
 /demo_images/
 /demo_out/
+
+# more credential files: never commit
+access_token
+*.pem
+*.key
+
+# files that contain Inria / DeepGlobe imagery (kept on disk, never tracked)
+*.tif
+*.tiff
+*_sat.jpg
+/paper_inputs.zip
+/paper_inputs/figures/qualitative_panels/
+/paper_inputs/figures/qualitative_unseen.png
+/results/figures/data_check/
+/results/figures/demo/
+/results/figures/b_examples_unseen.png
+/results/figures/e9_example_unseen.png
+/results/figures/second_freeze_qualitative.png
